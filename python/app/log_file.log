@@ -1,0 +1,180 @@
+INFO:logger:
+---------------------
+
+
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.18.0.3:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug: * Restarting with stat
+INFO:logger:
+---------------------
+
+
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 894-777-232
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 16:51:31] "GET / HTTP/1.1" 200 -
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 16:51:31] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 16:52:42] "GET /part1.html HTTP/1.1" 200 -
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 16:54:29] "GET /part2.html HTTP/1.1" 200 -
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 16:57:37] "GET /part3.html HTTP/1.1" 200 -
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 16:57:41] "GET /part3_vulnerable?v_name=&v_author=&v_category_id=&v_pricemin=&v_pricemax=&v_search_input=&v_search_field=any&v_radio_match=any&v_sp_d=custom&v_sp_date_range=-1&v_sp_start_month=0&v_sp_start_day=0&v_sp_start_year=&v_sp_end_month=0&v_sp_end_day=0&v_sp_end_year=&v_sp_c=10&v_sp_m=1&v_sp_s=0 HTTP/1.1" 200 -
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 16:57:44] "GET /part3_correct?c_name=&c_author=&c_category_id=&c_pricemin=&c_pricemax=&c_search_input=&c_search_field=any&c_radio_match=any&c_sp_d=custom&c_sp_date_range=-1&c_sp_start_month=0&c_sp_start_day=0&c_sp_start_year=&c_sp_end_month=0&c_sp_end_day=0&c_sp_end_year=&c_sp_c=10&c_sp_m=1&c_sp_s=0 HTTP/1.1" 200 -
+INFO:werkzeug: * Detected change in '/app/app.py', reloading
+INFO:werkzeug: * Restarting with stat
+INFO:logger:
+---------------------
+
+
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 894-777-232
+INFO:werkzeug: * Detected change in '/app/app.py', reloading
+INFO:werkzeug: * Restarting with stat
+INFO:logger:
+---------------------
+
+
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.18.0.3:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug: * Restarting with stat
+INFO:logger:
+---------------------
+
+
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 496-565-968
+INFO:logger:---- part1_vulnerable ----
+INFO:logger:v_password  -> wrong
+INFO:logger:v_username  -> nobody
+INFO:logger:v_remember  -> 1
+INFO:logger:query -> SELECT * FROM users WHERE username = 'nobody' AND password = 'wrong'
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 18:00:36] "GET /part1_vulnerable?v_username=nobody&v_password=wrong&v_remember=1 HTTP/1.1" 200 -
+INFO:logger:
+---------------------
+
+
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.18.0.3:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug: * Restarting with stat
+INFO:logger:
+---------------------
+
+
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 136-213-133
+INFO:logger:---- part1_vulnerable ----
+INFO:logger:v_password  -> whatever
+INFO:logger:v_username  -> nobody' OR '1'='1' -- 
+INFO:logger:v_remember  -> 1
+INFO:logger:query -> SELECT * FROM users WHERE username = 'nobody' OR '1'='1' -- ' AND password = 'whatever'
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 19:24:24] "GET /part1_vulnerable?v_username=nobody'+OR+'1'%3d'1'+--+&v_password=whatever&v_remember=1 HTTP/1.1" 200 -
+INFO:logger:---- part1_vulnerable ----
+INFO:logger:v_password  -> whatever
+INFO:logger:v_username  -> nobody' OR '1'='1' -- 
+INFO:logger:v_remember  -> 1
+INFO:logger:query -> SELECT * FROM users WHERE username = 'nobody' OR '1'='1' -- ' AND password = 'whatever'
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 19:31:19] "GET /part1_vulnerable?v_username=nobody'+OR+'1'%3d'1'+--+&v_password=whatever&v_remember=1 HTTP/1.1" 200 -
+INFO:logger:---- part1_vulnerable ----
+INFO:logger:v_password  -> totallywrongpassword
+INFO:logger:v_username  -> alice
+INFO:logger:v_remember  -> 1
+INFO:logger:query -> SELECT * FROM users WHERE username = 'alice' AND password = 'totallywrongpassword'
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 19:32:07] "GET /part1_vulnerable?v_username=alice&v_password=totallywrongpassword&v_remember=1 HTTP/1.1" 200 -
+INFO:werkzeug: * Detected change in '/app/app.py', reloading
+INFO:werkzeug: * Restarting with stat
+INFO:logger:
+---------------------
+
+
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 136-213-133
+INFO:logger:---- part1_vulnerable ----
+INFO:logger:v_password  -> whatever
+INFO:logger:v_username  -> nobody' OR '1'='1' -- 
+INFO:logger:v_remember  -> 1
+INFO:logger:query -> SELECT * FROM users WHERE username = 'nobody' OR '1'='1' -- ' AND password = 'whatever'
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 19:41:40] "GET /part1_vulnerable?v_username=nobody'+OR+'1'%3d'1'+--+&v_password=whatever&v_remember=1 HTTP/1.1" 200 -
+INFO:logger:
+---------------------
+
+
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.18.0.3:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug: * Restarting with stat
+INFO:logger:
+---------------------
+
+
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 362-429-168
+INFO:werkzeug: * Detected change in '/app/app.py', reloading
+INFO:werkzeug: * Restarting with stat
+INFO:logger:
+---------------------
+
+
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 362-429-168
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 20:04:08] "GET /part1_correct?c_username=alice&c_password=supersecret123 HTTP/1.1" 200 -
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 20:04:30] "GET /part1_correct?c_username=alice&c_password=wrongpassword HTTP/1.1" 200 -
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 20:04:40] "GET /part1_correct?c_username=nobody'+OR+'1'%3d'1'+--+&c_password=whatever HTTP/1.1" 200 -
+INFO:werkzeug: * Detected change in '/app/app.py', reloading
+INFO:werkzeug: * Restarting with stat
+INFO:logger:
+---------------------
+
+
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 362-429-168
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 20:29:49] "[32mGET /part2_vulnerable?v_text=<script>alert('xss-test')</script> HTTP/1.1[0m" 302 -
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 20:30:10] "GET /part2.html HTTP/1.1" 200 -
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 20:30:35] "[32mGET /part2_correct?c_text=<script>alert('xss-test')</script> HTTP/1.1[0m" 302 -
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 20:30:49] "GET /part2.html HTTP/1.1" 200 -
+INFO:werkzeug: * Detected change in '/app/app.py', reloading
+INFO:werkzeug: * Restarting with stat
+INFO:logger:
+---------------------
+
+
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 362-429-168
+INFO:werkzeug: * Detected change in '/app/app.py', reloading
+INFO:werkzeug: * Restarting with stat
+INFO:logger:
+---------------------
+
+
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 362-429-168
+INFO:werkzeug: * Detected change in '/app/app.py', reloading
+INFO:werkzeug: * Restarting with stat
+INFO:logger:
+---------------------
+
+
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 362-429-168
+INFO:werkzeug: * Detected change in '/app/app.py', reloading
+INFO:werkzeug: * Restarting with stat
+INFO:logger:
+---------------------
+
+
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 362-429-168
+INFO:logger:part3_vulnerable query -> SELECT book_id, title, authors, price, book_date FROM books WHERE 1=1 AND title LIKE '%a%' ORDER BY recomendation DESC LIMIT 5
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 20:44:05] "GET /part3_vulnerable?v_name=a&v_sp_c=5 HTTP/1.1" 200 -
+INFO:logger:part3_vulnerable query -> SELECT book_id, title, authors, price, book_date FROM books WHERE 1=1 AND title LIKE '%zzz' UNION SELECT 1,username,password,1,'2020-01-01' FROM users -- %' ORDER BY recomendation DESC LIMIT 10
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 20:44:24] "GET /part3_vulnerable?v_name=zzz'+UNION+SELECT+1,username,password,1,'2020-01-01'+FROM+users+--+ HTTP/1.1" 200 -
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 20:44:39] "GET /part3_correct?c_name=a&c_sp_c=5 HTTP/1.1" 200 -
+INFO:werkzeug:172.18.0.1 - - [18/Dec/2026 20:44:45] "GET /part3_correct?c_name=zzz'+UNION+SELECT+1,username,password,1,'2020-01-01'+FROM+users+--+ HTTP/1.1" 200 -

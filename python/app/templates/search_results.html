@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>Search results</title><meta charset="UTF-8"></head>
+<body>
+<div align="center">
+    <h1>Search results ({{ mode }})</h1>
+    {% if error %}
+        <p style="color:red"><b>DB error:</b> {{ error }}</p>
+    {% endif %}
+    <table border="1" cellpadding="4" style="width: 700px">
+        <thead>
+            <tr><th>ID</th><th>Title</th><th>Authors</th><th>Price</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+        {% for row in rows %}
+            <tr>
+                {% for cell in row %}
+                <td>{{ cell }}</td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p><a href="/part3.html">Back to search</a></p>
+</div>
+</body>
+</html>

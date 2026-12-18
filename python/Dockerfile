@@ -10,6 +10,8 @@ run pip install flask==3.0.0
 
 run pip install psycopg2-binary
 
+RUN pip install argon2-cffi
+
 copy . /app
 
 volume ["/app"]
