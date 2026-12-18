@@ -10,6 +10,10 @@ run pip install flask==3.0.0
 
 run pip install psycopg2-binary
 
+RUN pip install argon2-cffi
+
+RUN pip install pyotp
+
 copy . /app
 
 volume ["/app"]
