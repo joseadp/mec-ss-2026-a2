@@ -12,6 +12,8 @@ run pip install psycopg2-binary
 
 RUN pip install argon2-cffi
 
+RUN pip install pyotp
+
 copy . /app
 
 volume ["/app"]

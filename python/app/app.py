@@ -1,5 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+
+import pyotp
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 
@@ -63,15 +65,15 @@ def part1_correct():
     if request.method == 'GET':
         password = request.args.get('c_password')
         username = request.args.get('c_username')
+        totp_code = request.args.get('c_totp', '')
     else:
         password = request.form['c_password']
         username = request.form['c_username']
+        totp_code = request.form.get('c_totp', '')
 
     conn = get_db()
     cur = conn.cursor()
-
-    # Parameterized query: %s placeholders, values passed separately.
-    cur.execute("SELECT username, password FROM users WHERE username = %s", (username,))
+    cur.execute("SELECT username, password, totp_secret FROM users WHERE username = %s", (username,))
     row = cur.fetchone()
     conn.close()
 
@@ -79,14 +81,22 @@ def part1_correct():
 
     if row:
         stored_hash = row[1]
+        totp_secret = row[2]
         try:
             ph.verify(stored_hash, password)
-            return "Login successful. Welcome, " + row[0] + "!"
         except VerifyMismatchError:
-            pass
+            return "Login failed: invalid username or password."
+
+        if totp_secret:
+            if not totp_code:
+                return "Password correct. Enter your 6-digit authenticator code to complete login (c_totp)."
+            totp = pyotp.TOTP(totp_secret)
+            if not totp.verify(totp_code, valid_window=1):
+                return "Login failed: invalid 2FA code."
+
+        return "Login successful. Welcome, " + row[0] + "!"
 
     return "Login failed: invalid username or password."
-
 
 
 
