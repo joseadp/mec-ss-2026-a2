@@ -1,0 +1,24 @@
+<form method="post" action="/part2_correct">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <table  style="width: 500px ; background-color:#f19191" border="1" cellpadding="1" >
+        <thead>
+            <tr>
+                <th><b>Part 2.1 - Correct Form</b></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><textarea style="width: 100%; height: 100px" placeholder="Enter Text" name="c_text" maxlength="256" required></textarea>
+                </td>
+            </tr>
+            <tr>
+                <td align="right"><button type="submit">Submit</button></td>
+            </tr>
+        </tbody>
+    </table>
+</form>
+
+{% if c_message %}
+    <!-- Autoescaped by Jinja -->
+    <p style="width: 500px">{{ c_message }}</p>
+{% endif %}

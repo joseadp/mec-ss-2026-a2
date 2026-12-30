@@ -1,2 +1,4 @@
 /logs/
-/__pycache__/
+log_file.log
+__pycache__/
+*.py[cod]

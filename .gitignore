@@ -1,0 +1,8 @@
+# Local secrets
+.env
+# Local ZAP scan results
+zap-results/
+# Local Bandit scan results
+bandit-results.json
+bandit-results.sarif
+cookies.txt

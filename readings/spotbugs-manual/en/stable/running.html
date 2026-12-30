@@ -1,0 +1,444 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Running SpotBugs &mdash; spotbugs 4.10.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=38071685" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=caf6e356"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Using the SpotBugs GUI" href="gui.html" />
+    <link rel="prev" title="Installing" href="installing.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="spotbugs" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/running.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            spotbugs
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#requirements">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installing.html">Installing</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Running SpotBugs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#executing-spotbugs">Executing SpotBugs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#direct-invocation-of-spotbugs">Direct invocation of SpotBugs</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#choosing-the-user-interface">Choosing the User Interface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#java-virtual-machine-jvm-arguments">Java Virtual Machine (JVM) arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#invocation-of-spotbugs-using-a-wrapper-script">Invocation of SpotBugs using a wrapper script</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#wrapper-script-command-line-options">Wrapper script command line options</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#command-line-options">Command-line Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#common-command-line-options">Common command-line options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui-options">GUI Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#text-ui-options">Text UI Options</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#output-options">Output options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#output-filtering-options">Output filtering options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#detector-visitor-configuration-options">Detector (visitor) configuration options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#project-configuration-options">Project configuration options</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Using the SpotBugs GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Using the SpotBugs Eclipse plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ant.html">Using the SpotBugs Ant task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maven.html">Using the SpotBugs Maven Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gradle.html">Using the SpotBugs Gradle Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html">Filter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysisprops.html">Analysis Properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="effort.html">Effort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="implement-plugin.html">Implement SpotBugs plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-plugin-on-sonarqube.html">Use SpotBugs Plugin on SonarQube</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">SpotBugs FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">SpotBugs Links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bugDescriptions.html">Bug descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detectors.html">Detectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Guide for migration from SpotBugs 3.1 to 4.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html#guide-for-migration-from-findbugs-3-0-to-spotbugs-3-1">Guide for migration from FindBugs 3.0 to SpotBugs 3.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annotations.html">Annotations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">spotbugs</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Running SpotBugs</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/running.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="running-spotbugs">
+<h1>Running SpotBugs<a class="headerlink" href="#running-spotbugs" title="Link to this heading"></a></h1>
+<p>SpotBugs has two user interfaces: a graphical user interface (GUI) and a command line user interface.
+This chapter describes how to run each of these user interfaces.</p>
+<section id="quick-start">
+<h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<p>If you are running SpotBugs on a Windows system, double-click on the file <code class="docutils literal notranslate"><span class="pre">%SPOTBUGS_HOME%\lib\spotbugs.jar</span></code> to start the SpotBugs GUI.</p>
+<p>On a Unix, Linux, or macOS system, run the <code class="docutils literal notranslate"><span class="pre">$SPOTBUGS_HOME/bin/spotbugs</span></code> script, or run the command <code class="docutils literal notranslate"><span class="pre">java</span> <span class="pre">-jar</span> <span class="pre">$SPOTBUGS_HOME/lib/spotbugs.jar</span></code> to run the SpotBugs GUI.</p>
+<p>Refer to <a class="reference internal" href="gui.html"><span class="doc">Using the SpotBugs GUI</span></a> for information on how to use the GUI.</p>
+</section>
+<section id="executing-spotbugs">
+<h2>Executing SpotBugs<a class="headerlink" href="#executing-spotbugs" title="Link to this heading"></a></h2>
+<p>This section describes how to invoke the SpotBugs program.
+There are two ways to invoke SpotBugs: directly, or using a wrapper script.</p>
+<section id="direct-invocation-of-spotbugs">
+<h3>Direct invocation of SpotBugs<a class="headerlink" href="#direct-invocation-of-spotbugs" title="Link to this heading"></a></h3>
+<p>The preferred method of running SpotBugs is to directly execute <code class="docutils literal notranslate"><span class="pre">$SPOTBUGS_HOME/lib/spotbugs.jar</span></code> using the -jar command line switch of the JVM (java) executable.
+(Versions of SpotBugs prior to 1.3.5 required a wrapper script to invoke SpotBugs.)</p>
+<p>The general syntax of invoking SpotBugs directly is the following:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>java<span class="w"> </span><span class="o">[</span>JVM<span class="w"> </span>arguments<span class="o">]</span><span class="w"> </span>-jar<span class="w"> </span><span class="nv">$SPOTBUGS_HOME</span>/lib/spotbugs.jar<span class="w"> </span>options...
+</pre></div>
+</div>
+<section id="choosing-the-user-interface">
+<h4>Choosing the User Interface<a class="headerlink" href="#choosing-the-user-interface" title="Link to this heading"></a></h4>
+<p>The first command line option chooses the SpotBugs user interface to execute. Possible values are:</p>
+<dl class="simple">
+<dt>-gui:</dt><dd><p>runs the graphical user interface (GUI)</p>
+</dd>
+<dt>-textui:</dt><dd><p>runs the command line user interface</p>
+</dd>
+<dt>-version:</dt><dd><p>displays the SpotBugs version number</p>
+</dd>
+<dt>-help:</dt><dd><p>displays help information for the SpotBugs command line user interface</p>
+</dd>
+<dt>-gui1:</dt><dd><p>executes the original (obsolete) SpotBugs graphical user interface</p>
+</dd>
+</dl>
+</section>
+<section id="java-virtual-machine-jvm-arguments">
+<h4>Java Virtual Machine (JVM) arguments<a class="headerlink" href="#java-virtual-machine-jvm-arguments" title="Link to this heading"></a></h4>
+<p>Several Java Virtual Machine arguments are useful when invoking SpotBugs.</p>
+<dl class="simple">
+<dt>-XmxNNm:</dt><dd><p>Set the maximum Java heap size to NN megabytes.
+SpotBugs generally requires a large amount of memory.
+For a very large project, using 1500 megabytes is not unusual.</p>
+</dd>
+<dt>-Dname=value:</dt><dd><p>Set a Java system property.
+For example, you might use the argument <code class="docutils literal notranslate"><span class="pre">-Duser.language=ja</span></code> to display GUI messages in Japanese.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="invocation-of-spotbugs-using-a-wrapper-script">
+<h3>Invocation of SpotBugs using a wrapper script<a class="headerlink" href="#invocation-of-spotbugs-using-a-wrapper-script" title="Link to this heading"></a></h3>
+<p>Another way to run SpotBugs is to use a wrapper script.</p>
+<p>On Unix-like systems, use the following command to invoke the wrapper script:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nv">$SPOTBUGS_HOME</span>/bin/spotbugs<span class="w"> </span>options...
+</pre></div>
+</div>
+<p>On Windows systems, the command to invoke the wrapper script is</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>C:<span class="se">\M</span>y<span class="w"> </span>Directory&gt;%SPOTBUGS_HOME%<span class="se">\b</span>in<span class="se">\s</span>potbugs.bat<span class="w"> </span>options...
+</pre></div>
+</div>
+<p>On both Unix-like and Windows systems, you can simply add the <code class="docutils literal notranslate"><span class="pre">$SPOTBUGS_HOME/bin</span></code> directory to your <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable and then invoke SpotBugs using the <code class="docutils literal notranslate"><span class="pre">spotbugs</span></code> command.</p>
+<section id="wrapper-script-command-line-options">
+<h4>Wrapper script command line options<a class="headerlink" href="#wrapper-script-command-line-options" title="Link to this heading"></a></h4>
+<p>The SpotBugs wrapper scripts support the following command-line options.
+Note that these command line options are not handled by the SpotBugs program per se; rather, they are handled by the wrapper script.</p>
+<dl>
+<dt>-jvmArgs <em>args</em>:</dt><dd><p>Specifies arguments to pass to the JVM. For example, you might want to set a JVM property:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>spotbugs<span class="w"> </span>-textui<span class="w"> </span>-jvmArgs<span class="w"> </span><span class="s2">"-Duser.language=ja"</span><span class="w"> </span>myApp.jar
+</pre></div>
+</div>
+</dd>
+<dt>-javahome <em>directory</em>:</dt><dd><p>Specifies the directory containing the JRE (Java Runtime Environment) to use to execute FindBugs.</p>
+</dd>
+<dt>-maxHeap <em>size</em>:</dt><dd><p>Specifies the maximum Java heap size in megabytes. The default is 256.
+More memory may be required to analyze very large programs or libraries.</p>
+</dd>
+<dt>-debug:</dt><dd><p>Prints a trace of detectors run and classes analyzed to standard output.
+Useful for troubleshooting unexpected analysis failures.</p>
+</dd>
+<dt>-property <em>name=value</em>:</dt><dd><p>This option sets a system property.
+SpotBugs uses system properties to configure analysis options.
+See <a class="reference internal" href="analysisprops.html"><span class="doc">Analysis Properties</span></a>.
+You can use this option multiple times in order to set multiple properties.
+Note: In most versions of Windows, the name=value string must be in quotes.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+<section id="command-line-options">
+<h2>Command-line Options<a class="headerlink" href="#command-line-options" title="Link to this heading"></a></h2>
+<p>This section describes the command line options supported by SpotBugs.
+These command line options may be used when invoking SpotBugs directly, or when using a wrapper script.</p>
+<section id="common-command-line-options">
+<h3>Common command-line options<a class="headerlink" href="#common-command-line-options" title="Link to this heading"></a></h3>
+<p>These options may be used with both the GUI and command-line interfaces.</p>
+<dl class="simple">
+<dt>-effort[:min|less|default|more|max]:</dt><dd><p>Set analysis effort level.
+The -effort:min disables several analyses that increase precision but also increase memory consumption. You may want to try this option if you find that SpotBugs with the -effort:less still runs out of memory, or takes an unusually long time to complete its analysis.
+The -effort:less disables some analyses that increase precision but also increase memory consumption. You may want to try this option if you find that SpotBugs with the -effort:more/-effort:default runs out of memory, or takes an unusually long time to complete its analysis.
+The -effort:more runs several analyses to find bugs, this is the -effort:default.
+The -effort:max enable analyses which increase precision and find more bugs, but which may require more memory and take more time to complete.
+See <a class="reference internal" href="effort.html"><span class="doc">Effort</span></a>.</p>
+</dd>
+<dt>-project <em>project</em>:</dt><dd><p>Specify a project to be analyzed. The project file you specify should be one that was created using the GUI interface.
+It will typically end in the extension .fb or .fbp.</p>
+</dd>
+<dt>-pluginList &lt;jar1[;jar2…]&gt;:</dt><dd><p>Specify list of plugin Jar files to load.</p>
+</dd>
+<dt>-home &lt;home directory&gt;:</dt><dd><p>Specify SpotBugs home directory.</p>
+</dd>
+<dt>-adjustExperimental:</dt><dd><p>Lower priority of experimental Bug Patterns.</p>
+</dd>
+<dt>-workHard:</dt><dd><p>Ensure analysis effort is at least ‘default’.</p>
+</dd>
+<dt>-conserveSpace:</dt><dd><p>Same as -effort:min (for backward compatibility).</p>
+</dd>
+</dl>
+</section>
+<section id="gui-options">
+<h3>GUI Options<a class="headerlink" href="#gui-options" title="Link to this heading"></a></h3>
+<p>These options are only accepted by the Graphical User Interface.</p>
+<dl class="simple">
+<dt>-look:plastic|gtk|native:</dt><dd><p>Set Swing look and feel.</p>
+</dd>
+</dl>
+</section>
+<section id="text-ui-options">
+<h3>Text UI Options<a class="headerlink" href="#text-ui-options" title="Link to this heading"></a></h3>
+<p>These options are only accepted by the Text User Interface.</p>
+<dl>
+<dt>-sortByClass=filepath:</dt><dd><p>Sort reported bug instances by class name.</p>
+<p>From SpotBugs 4.5.0, this option receives a file path like <code class="docutils literal notranslate"><span class="pre">-sortByClass=path/to/spotbugs.txt</span></code>.
+It is also supported to set multiple reports like <code class="docutils literal notranslate"><span class="pre">-xml=spotbugs.xml</span> <span class="pre">-sortByClass=spotbugs.txt</span></code>.</p>
+</dd>
+<dt>-include <em>filterFile.xml</em>:</dt><dd><p>Only report bug instances that match the filter specified by filterFile.xml.
+See <a class="reference internal" href="filter.html"><span class="doc">Filter file</span></a>.</p>
+</dd>
+<dt>-exclude <em>filterFile.xml</em>:</dt><dd><p>Report all bug instances except those matching the filter specified by filterFile.xml.
+See <a class="reference internal" href="filter.html"><span class="doc">Filter file</span></a>.</p>
+</dd>
+<dt>-onlyAnalyze <em>com.foobar.MyClass,com.foobar.mypkg.</em>,!com.foobar.mypkg.ExcludedClass*:</dt><dd><p>Restrict analysis to find bugs to given comma-separated list of classes and packages.
+Unlike filtering, this option avoids running analysis on classes and packages that are not explicitly matched: for large projects, this may greatly reduce the amount of time needed to run the analysis.
+(However, some detectors may produce inaccurate results if they aren’t run on the entire application.)
+Classes should be specified using their full classnames (including package), and packages should be specified in the same way they would in a Java import statement to import all classes in the package (i.e., add .* to the full name of the package).
+Replace <code class="docutils literal notranslate"><span class="pre">.*</span></code> with <code class="docutils literal notranslate"><span class="pre">.-</span></code> to also analyze all subpackages.
+Items starting with <code class="docutils literal notranslate"><span class="pre">!</span></code> are treated as exclusions, removing otherwise-included classes from analysis.</p>
+</dd>
+<dt>-low:</dt><dd><p>Report all bugs.</p>
+</dd>
+<dt>-medium:</dt><dd><p>Report medium and high priority bugs. This is the default setting.</p>
+</dd>
+<dt>-high:</dt><dd><p>Report only high priority bugs.</p>
+</dd>
+<dt>-relaxed:</dt><dd><p>Relaxed reporting mode.
+For many detectors, this option suppresses the heuristics used to avoid reporting false positives.</p>
+</dd>
+<dt>-xml=filepath:</dt><dd><p>Produce the bug reports as XML.
+The XML data produced may be viewed in the GUI at a later time.
+You may also specify this option as <code class="docutils literal notranslate"><span class="pre">-xml:withMessages</span></code>; when this variant of the option is used, the XML output will contain human-readable messages describing the warnings contained in the file.
+XML files generated this way are easy to transform into reports.</p>
+<p>From SpotBugs 4.5.0, this option receives a file path like <code class="docutils literal notranslate"><span class="pre">-xml:withMessages=path/to/spotbugs.xml</span></code>.
+It is also supported to set multiple reports like <code class="docutils literal notranslate"><span class="pre">-xml=spotbugs.xml</span> <span class="pre">-html=spotbugs.html</span></code>.</p>
+</dd>
+<dt>-html=filepath:</dt><dd><p>Generate HTML output. By default, SpotBugs will use the default.xsl XSLT stylesheet to generate the HTML: you can find this file in spotbugs.jar, or in the SpotBugs source or binary distributions.
+Variants of this option include <code class="docutils literal notranslate"><span class="pre">-html:plain.xsl</span></code>, <code class="docutils literal notranslate"><span class="pre">-html:fancy.xsl</span></code> and <code class="docutils literal notranslate"><span class="pre">-html:fancy-hist.xsl</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">plain.xsl</span></code> stylesheet does not use Javascript or DOM, and may work better with older web browsers, or for printing.
+The <code class="docutils literal notranslate"><span class="pre">fancy.xsl</span></code> stylesheet uses DOM and Javascript for navigation and CSS for visual presentation.
+The <code class="docutils literal notranslate"><span class="pre">fancy-hist.xsl</span></code> an evolution of <code class="docutils literal notranslate"><span class="pre">fancy.xsl</span></code> stylesheet. It makes an extensive use of DOM and Javascript for dynamically filtering the lists of bugs.</p>
+<p>If you want to specify your own XSLT stylesheet to perform the transformation to HTML, specify the option as <code class="docutils literal notranslate"><span class="pre">-html:myStylesheet.xsl</span></code>, where <code class="docutils literal notranslate"><span class="pre">myStylesheet.xsl</span></code> is the filename of the stylesheet you want to use.</p>
+<p>From SpotBugs 4.5.0, this option receives a file path like <code class="docutils literal notranslate"><span class="pre">-html:fancy-hist.xsl=path/to/spotbugs.html</span></code>.
+It is also supported to set multiple reports like <code class="docutils literal notranslate"><span class="pre">-xml=spotbugs.xml</span> <span class="pre">-html=spotbugs.html</span></code>.</p>
+</dd>
+<dt>-sarif=filepath:</dt><dd><p>Produce the bug reports in <a class="reference external" href="https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html">SARIF 2.1.0</a>.</p>
+<p>From SpotBugs 4.5.0, this option receives a file path like <code class="docutils literal notranslate"><span class="pre">-sarif=path/to/spotbugs.sarif</span></code>.
+It is also supported to set multiple reports like <code class="docutils literal notranslate"><span class="pre">-xml=spotbugs.xml</span> <span class="pre">-sarif=spotbugs.sarif</span></code>.</p>
+</dd>
+<dt>-emacs=filepath:</dt><dd><p>Produce the bug reports in Emacs format.</p>
+</dd>
+<dt>-xdocs=filepath:</dt><dd><p>Produce the bug reports in xdoc XML format for use with Apache Maven.</p>
+</dd>
+<dt>-output <em>filename</em>:</dt><dd><p>This argument is deprecated. Use report type option like <code class="docutils literal notranslate"><span class="pre">-xml=spotbugs.xml</span></code> instead.</p>
+</dd>
+<dt>-outputFile <em>filename</em>:</dt><dd><p>This argument is deprecated. Use report type option like <code class="docutils literal notranslate"><span class="pre">-xml=spotbugs.xml</span></code> instead.</p>
+</dd>
+<dt>-nested[:true|false]:</dt><dd><p>This option enables or disables scanning of nested jar and zip files found in the list of files and directories to be analyzed.
+By default, scanning of nested jar/zip files is enabled. To disable it, add <code class="docutils literal notranslate"><span class="pre">-nested:false</span></code> to the command line arguments.</p>
+</dd>
+<dt>-auxclasspath <em>classpath</em>:</dt><dd><p>Set the auxiliary classpath for analysis.
+This classpath should include all jar files and directories containing classes that are part of the program being analyzed but you do not want to have analyzed for bugs.</p>
+</dd>
+<dt>-auxclasspathFromInput:</dt><dd><p>Read the auxiliary classpath for analysis from standard input, each line adds new entry to the auxiliary classpath for analysis.</p>
+</dd>
+<dt>-auxclasspathFromFile <em>filepath</em>:</dt><dd><p>Read the auxiliary classpath for analysis from file, each line adds new entry to the auxiliary classpath for analysis.</p>
+</dd>
+<dt>-analyzeFromFile <em>filepath</em>:</dt><dd><p>Read the files to analyze from file, each line adds new entry to the classpath for analysis.</p>
+</dd>
+<dt>-userPrefs <em>edu.umd.cs.findbugs.core.prefs</em>:</dt><dd><p>Set the path of the user preferences file to use, which might override some of the options above.
+Specifying userPrefs as first argument would mean some later options will override them, as last argument would mean they will override some previous options).
+This rationale behind this option is to reuse SpotBugs Eclipse project settings for command line execution.</p>
+</dd>
+<dt>-showPlugins:</dt><dd><p>Show list of available detector plugins.</p>
+</dd>
+</dl>
+<section id="output-options">
+<h4>Output options<a class="headerlink" href="#output-options" title="Link to this heading"></a></h4>
+<dl class="simple">
+<dt>-timestampNow:</dt><dd><p>Set timestamp of results to be current time.</p>
+</dd>
+<dt>-quiet:</dt><dd><p>Suppress error messages.</p>
+</dd>
+<dt>-longBugCodes:</dt><dd><p>Report long bug codes.</p>
+</dd>
+<dt>-progress:</dt><dd><p>Display progress in terminal window.</p>
+</dd>
+<dt>-release &lt;release name&gt;:</dt><dd><p>Set the release name of the analyzed application.</p>
+</dd>
+<dt>-maxRank &lt;rank&gt;:</dt><dd><p>Only report issues with a bug rank at least as scary as that provided.</p>
+</dd>
+<dt>-dontCombineWarnings:</dt><dd><p>Don’t combine warnings that differ only in line number.</p>
+</dd>
+<dt>-train[:outputDir]:</dt><dd><p>Save training data (experimental); output dir defaults to ‘.’.</p>
+</dd>
+<dt>-useTraining[:inputDir]:</dt><dd><p>Use training data (experimental); input dir defaults to ‘.’.</p>
+</dd>
+<dt>-redoAnalysis &lt;filename&gt;:</dt><dd><p>Redo analysis using configuration from previous analysis.</p>
+</dd>
+<dt>-sourceInfo &lt;filename&gt;:</dt><dd><p>Specify source info file (line numbers for fields/classes).</p>
+</dd>
+<dt>-projectName &lt;project name&gt;:</dt><dd><p>Descriptive name of project.</p>
+</dd>
+<dt>-reanalyze &lt;filename&gt;:</dt><dd><p>Redo analysis in provided file.</p>
+</dd>
+</dl>
+</section>
+<section id="output-filtering-options">
+<h4>Output filtering options<a class="headerlink" href="#output-filtering-options" title="Link to this heading"></a></h4>
+<dl class="simple">
+<dt>-bugCategories &lt;cat1[,cat2…]&gt;:</dt><dd><p>Only report bugs in given categories.</p>
+</dd>
+<dt>-excludeBugs &lt;baseline bugs&gt;:</dt><dd><p>Exclude bugs that are also reported in the baseline xml output.</p>
+</dd>
+<dt>-applySuppression:</dt><dd><p>Exclude any bugs that match suppression filter loaded from fbp file.</p>
+</dd>
+</dl>
+</section>
+<section id="detector-visitor-configuration-options">
+<h4>Detector (visitor) configuration options<a class="headerlink" href="#detector-visitor-configuration-options" title="Link to this heading"></a></h4>
+<dl class="simple">
+<dt>-visitors &lt;v1[,v2…]&gt;:</dt><dd><p>Run only named visitors.</p>
+</dd>
+<dt>-omitVisitors &lt;v1[,v2…]&gt;:</dt><dd><p>Omit named visitors.</p>
+</dd>
+<dt>-chooseVisitors &lt;+v1,-v2,…&gt;:</dt><dd><p>Selectively enable/disable detectors.</p>
+</dd>
+<dt>-choosePlugins &lt;+p1,-p2,…&gt;:</dt><dd><p>Selectively enable/disable plugins.</p>
+</dd>
+<dt>-adjustPriority &lt;v1=(+[int]|-[int]|[int]|raise|lower|suppress)[,…]&gt;:</dt><dd><p>Adjust priority of warnings for given detectors (simple or fully qualified class names) or bug patterns, or suppress them completely.
+[int] sets it to an absolute value. Note that -1 is equivalent to raise, and semantically increases the priority.</p>
+</dd>
+</dl>
+</section>
+<section id="project-configuration-options">
+<h4>Project configuration options<a class="headerlink" href="#project-configuration-options" title="Link to this heading"></a></h4>
+<dl class="simple">
+<dt>-sourcepath &lt;source path&gt;:</dt><dd><p>Set source path for analyzed classes.</p>
+</dd>
+<dt>-exitcode:</dt><dd><p>Set exit code of process.</p>
+</dd>
+<dt>-noClassOk:</dt><dd><p>Output empty warning file if no classes are specified.</p>
+</dd>
+<dt>-xargs:</dt><dd><p>Get list of classfiles/jarfiles from standard input rather than command line.</p>
+</dd>
+<dt>-bugReporters &lt;name,name2,-name3&gt;:</dt><dd><p>Bug reporter decorators to explicitly enable/disable.</p>
+</dd>
+<dt>-printConfiguration:</dt><dd><p>Print configuration and exit, without running analysis.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installing.html" class="btn btn-neutral float-left" title="Installing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="gui.html" class="btn btn-neutral float-right" title="Using the SpotBugs GUI" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2022, spotbugs community.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

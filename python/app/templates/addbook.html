@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!--
+    Add Book - extra feature (group of two).
+    Vulnerable version: second-order SQL injection via the stored `category`,
+    which the "Catalog summary (Vulnerable)" below reads back into a query.
+-->
+<html>
+    <head>
+        <title>DDSS PA2 - Add Book</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        {% include "_nav.html" %}
+        <div align="center">
+
+            <h1>Design and Development of Secure Software</h1>
+            <h2>Practical Assignment #2 - Add Book (extra feature)</h2>
+
+            {% if session.user %}
+                <p>Logged in as <b>{{ session.user }}</b></p>
+            {% endif %}
+
+            <br>
+
+            <table>
+                <tr>
+                    <td valign="top">
+
+                        <form action="/add_book_vulnerable" method="post">
+                            <table style="width: 360px; background-color:#f1f1f1" border="1" cellpadding="3">
+                                <thead>
+                                    <tr><th colspan="2"><b>Add Book - Vulnerable Form</b></th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><label>Title</label></td>
+                                        <td><input type="text" name="v_title" size="24" required></td>
+                                    </tr>
+                                    <tr>
+                                        <td><label>Authors</label></td>
+                                        <td><input type="text" name="v_authors" size="24"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><label>Category</label></td>
+                                        <td><input type="text" name="v_category" size="24"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><label>Price</label></td>
+                                        <td><input type="text" name="v_price" size="24"></td>
+                                    </tr>
+                                    <tr>
+                                        <td align="right" colspan="2"><button type="submit">Add</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </form>
+                        {% if v_message %}
+                            <!-- VULN: rendered without escaping (error disclosure) -->
+                            <p style="width: 360px; color: red">{{ v_message|safe }}</p>
+                        {% endif %}
+
+                    </td>
+                    <td style="width: 40px"></td>
+                    <td valign="top">
+
+                        <form action="/add_book_correct" method="post">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <table style="width: 360px; background-color:#f19191" border="1" cellpadding="3">
+                                <thead>
+                                    <tr><th colspan="2"><b>Add Book - Correct Form</b></th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><label>Title</label></td>
+                                        <td><input type="text" name="c_title" maxlength="128" size="24" required></td>
+                                    </tr>
+                                    <tr>
+                                        <td><label>Authors</label></td>
+                                        <td><input type="text" name="c_authors" maxlength="256" size="24"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><label>Category</label></td>
+                                        <td>
+                                            <select name="c_category">
+                                                <option value="">(none)</option>
+                                                {% for category in categories %}
+                                                    <option value="{{ category }}">{{ category }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><label>Price</label></td>
+                                        <td><input type="text" name="c_price" size="24"></td>
+                                    </tr>
+                                    <tr>
+                                        <td align="right" colspan="2"><button type="submit">Add</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </form>
+                        {% if c_message %}
+                            <!-- Autoescaped by Jinja -->
+                            <p style="width: 360px; color: {% if c_ok %}green{% else %}red{% endif %}">{{ c_message }}</p>
+                        {% endif %}
+
+                    </td>
+                </tr>
+            </table>
+
+            <br>
+            <hr style="width: 820px">
+
+            <!-- Only the summary of the submitted form is shown -->
+            <table style="width: 400px" border="1" cellpadding="3">
+                <thead>
+                    <tr><th colspan="2"><b>Catalog summary ({% if raw %}Vulnerable{% else %}Correct{% endif %})</b></th></tr>
+                    <tr><th>Category</th><th>Most expensive title</th></tr>
+                </thead>
+                <tbody>
+                    {% for row in summary %}
+                        <tr>
+                            {% if raw %}
+                                <!-- VULN: category and result rendered unescaped -->
+                                <td>{{ row.category|safe }}</td>
+                                <td>{{ row.featured|safe }}</td>
+                            {% else %}
+                                <td>{{ row.category }}</td>
+                                <td>{{ row.featured }}</td>
+                            {% endif %}
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="2"><em>No books yet.</em></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+
+        </div>
+    </body>
+</html>

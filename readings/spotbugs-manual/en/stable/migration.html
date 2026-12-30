@@ -1,0 +1,299 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide for migration from SpotBugs 3.1 to 4.0 &mdash; spotbugs 4.10.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=38071685" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=caf6e356"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Annotations" href="annotations.html" />
+    <link rel="prev" title="Detectors" href="detectors.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="spotbugs" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/migration.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            spotbugs
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#requirements">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installing.html">Installing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running SpotBugs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Using the SpotBugs GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Using the SpotBugs Eclipse plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ant.html">Using the SpotBugs Ant task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maven.html">Using the SpotBugs Maven Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gradle.html">Using the SpotBugs Gradle Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html">Filter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysisprops.html">Analysis Properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="effort.html">Effort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="implement-plugin.html">Implement SpotBugs plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-plugin-on-sonarqube.html">Use SpotBugs Plugin on SonarQube</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">SpotBugs FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">SpotBugs Links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bugDescriptions.html">Bug descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detectors.html">Detectors</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Guide for migration from SpotBugs 3.1 to 4.0</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#for-spotbugs-users">for SpotBugs Users</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#for-plugin-developers">for Plugin Developers</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="#guide-for-migration-from-findbugs-3-0-to-spotbugs-3-1">Guide for migration from FindBugs 3.0 to SpotBugs 3.1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#com-google-code-findbugs-findbugs">com.google.code.findbugs:findbugs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#com-google-code-findbugs-jsr305">com.google.code.findbugs:jsr305</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#com-google-code-findbugs-findbugs-annotations">com.google.code.findbugs:findbugs-annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#com-google-code-findbugs-annotations">com.google.code.findbugs:annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#findbugs-ant-task">FindBugs Ant task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#findbugs-maven-plugin">FindBugs Maven plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#findbugs-gradle-plugin">FindBugs Gradle plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#findbugs-eclipse-plugin">FindBugs Eclipse plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="annotations.html">Annotations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">spotbugs</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Guide for migration from SpotBugs 3.1 to 4.0</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/migration.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="guide-for-migration-from-spotbugs-3-1-to-4-0">
+<h1>Guide for migration from SpotBugs 3.1 to 4.0<a class="headerlink" href="#guide-for-migration-from-spotbugs-3-1-to-4-0" title="Link to this heading"></a></h1>
+<section id="for-spotbugs-users">
+<h2>for SpotBugs Users<a class="headerlink" href="#for-spotbugs-users" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>SpotBugs now use SLF4J instead of calling STDERR/STDOUT directly. So when you run SpotBugs, it is recommended to have a SLF4J binding in classpath.</p></li>
+<li><p>SQL files in SpotBugs project are dropped. Generally it does not affect your usage.</p></li>
+<li><p>JNLP (Applet) support is dropped.</p></li>
+</ul>
+</section>
+<section id="for-plugin-developers">
+<h2>for Plugin Developers<a class="headerlink" href="#for-plugin-developers" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The <cite>speed</cite> attribute of <cite>Detector</cite> element in <cite>findbugs.xml</cite> is deprecated.</p></li>
+<li><p>The dependency on <cite>jaxen</cite> has been changed to <cite>runtime</cite> scope. Generally it does not affect your project because SpotBugs does not depend on it directly.</p></li>
+<li><p>The dependency on <cite>Saxon-HE</cite> has added as a <cite>runtime</cite> scope dependency.</p></li>
+<li><p>Some deprecated APIs have been removed, refer the javadoc and migrate to preferred API before you migrate to SpotBugs 4.0.</p></li>
+</ul>
+</section>
+</section>
+<section id="guide-for-migration-from-findbugs-3-0-to-spotbugs-3-1">
+<h1>Guide for migration from FindBugs 3.0 to SpotBugs 3.1<a class="headerlink" href="#guide-for-migration-from-findbugs-3-0-to-spotbugs-3-1" title="Link to this heading"></a></h1>
+<section id="com-google-code-findbugs-findbugs">
+<h2>com.google.code.findbugs:findbugs<a class="headerlink" href="#com-google-code-findbugs-findbugs" title="Link to this heading"></a></h2>
+<p>Simply replace <code class="docutils literal notranslate"><span class="pre">com.google.code.findbugs:findbugs</span></code> with <code class="docutils literal notranslate"><span class="pre">com.github.spotbugs:spotbugs</span></code>.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- for Maven --&gt;</span>
+<span class="nt">&lt;dependency&gt;</span>
+<span class="w">  </span><span class="nt">&lt;groupId&gt;</span>com.github.spotbugs<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;artifactId&gt;</span>spotbugs<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;version&gt;</span>4.10.5<span class="nt">&lt;/version&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+</pre></div>
+</div>
+<div class="highlight-groovy notranslate"><div class="highlight"><pre><span></span><span class="c1">// for Gradle</span>
+<span class="n">compile</span><span class="w"> </span><span class="s1">'com.github.spotbugs:spotbugs:4.10.5'</span>
+</pre></div>
+</div>
+</section>
+<section id="com-google-code-findbugs-jsr305">
+<h2>com.google.code.findbugs:jsr305<a class="headerlink" href="#com-google-code-findbugs-jsr305" title="Link to this heading"></a></h2>
+<p>JSR305 is already Dormant status, so SpotBugs does not release <code class="docutils literal notranslate"><span class="pre">jsr305</span></code> jar file.
+Please continue using findbugs’ one.</p>
+</section>
+<section id="com-google-code-findbugs-findbugs-annotations">
+<h2>com.google.code.findbugs:findbugs-annotations<a class="headerlink" href="#com-google-code-findbugs-findbugs-annotations" title="Link to this heading"></a></h2>
+<p>Please depend on <code class="docutils literal notranslate"><span class="pre">spotbugs-annotations</span></code> instead.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- for Maven --&gt;</span>
+<span class="nt">&lt;dependency&gt;</span>
+<span class="w">  </span><span class="nt">&lt;groupId&gt;</span>com.github.spotbugs<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;artifactId&gt;</span>spotbugs-annotations<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;version&gt;</span>4.10.5<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;optional&gt;</span>true<span class="nt">&lt;/optional&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+</pre></div>
+</div>
+<div class="highlight-groovy notranslate"><div class="highlight"><pre><span></span><span class="c1">// for Gradle</span>
+<span class="n">compileOnly</span><span class="w"> </span><span class="s1">'com.github.spotbugs:spotbugs-annotations:4.10.5'</span>
+</pre></div>
+</div>
+</section>
+<section id="com-google-code-findbugs-annotations">
+<h2>com.google.code.findbugs:annotations<a class="headerlink" href="#com-google-code-findbugs-annotations" title="Link to this heading"></a></h2>
+<p>Please depend on both of <code class="docutils literal notranslate"><span class="pre">spotbugs-annotations</span></code> and <code class="docutils literal notranslate"><span class="pre">com.github.stephenc.jcip:jcip-annotations:1.0-1</span></code> instead.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- for Maven --&gt;</span>
+<span class="nt">&lt;dependency&gt;</span>
+<span class="w">  </span><span class="nt">&lt;groupId&gt;</span>com.github.stephenc.jcip<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;artifactId&gt;</span>jcip-annotations<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;version&gt;</span>1.0-1<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;optional&gt;</span>true<span class="nt">&lt;/optional&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+<span class="nt">&lt;dependency&gt;</span>
+<span class="w">  </span><span class="nt">&lt;groupId&gt;</span>com.github.spotbugs<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;artifactId&gt;</span>spotbugs-annotations<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;version&gt;</span>4.10.5<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;optional&gt;</span>true<span class="nt">&lt;/optional&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+</pre></div>
+</div>
+<div class="highlight-groovy notranslate"><div class="highlight"><pre><span></span><span class="c1">// for Gradle</span>
+<span class="n">compileOnly</span><span class="w"> </span><span class="s1">'com.github.stephenc.jcip:jcip-annotations:1.0-1'</span>
+<span class="n">compileOnly</span><span class="w"> </span><span class="s1">'com.github.spotbugs:spotbugs-annotations:4.10.5'</span>
+</pre></div>
+</div>
+</section>
+<section id="findbugs-ant-task">
+<h2>FindBugs Ant task<a class="headerlink" href="#findbugs-ant-task" title="Link to this heading"></a></h2>
+<p>Please replace <code class="docutils literal notranslate"><span class="pre">findbugs-ant.jar</span></code> with <code class="docutils literal notranslate"><span class="pre">spotbugs-ant.jar</span></code>.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;taskdef</span>
+<span class="w">  </span><span class="na">resource=</span><span class="s">"edu/umd/cs/findbugs/anttask/tasks.properties"</span>
+<span class="w">  </span><span class="na">classpath=</span><span class="s">"path/to/spotbugs-ant.jar"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">"spotbugs.home"</span><span class="w"> </span><span class="na">value=</span><span class="s">"/path/to/spotbugs/home"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="nt">&lt;target</span><span class="w"> </span><span class="na">name=</span><span class="s">"spotbugs"</span><span class="w"> </span><span class="na">depends=</span><span class="s">"jar"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;spotbugs</span><span class="w"> </span><span class="na">home=</span><span class="s">"${spotbugs.home}"</span>
+<span class="w">            </span><span class="na">output=</span><span class="s">"xml"</span>
+<span class="w">            </span><span class="na">outputFile=</span><span class="s">"bcel-fb.xml"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;auxClasspath</span><span class="w"> </span><span class="na">path=</span><span class="s">"${basedir}/lib/Regex.jar"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;sourcePath</span><span class="w"> </span><span class="na">path=</span><span class="s">"${basedir}/src/java"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;class</span><span class="w"> </span><span class="na">location=</span><span class="s">"${basedir}/bin/bcel.jar"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/spotbugs&gt;</span>
+<span class="nt">&lt;/target&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="findbugs-maven-plugin">
+<h2>FindBugs Maven plugin<a class="headerlink" href="#findbugs-maven-plugin" title="Link to this heading"></a></h2>
+<p>Please use <cite>com.github.spotbugs:spotbugs-maven-plugin</cite> instead of <cite>org.codehaus.mojo:findbugs-maven-plugin</cite>.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;plugin&gt;</span>
+<span class="w">  </span><span class="nt">&lt;groupId&gt;</span>com.github.spotbugs<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;artifactId&gt;</span>spotbugs-maven-plugin<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;version&gt;</span>4.10.5.0<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;dependencies&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- overwrite dependency on spotbugs if you want to specify the version of spotbugs --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">      </span><span class="nt">&lt;groupId&gt;</span>com.github.spotbugs<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;artifactId&gt;</span>spotbugs<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;version&gt;</span>4.10.5<span class="nt">&lt;/version&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/dependency&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/dependencies&gt;</span>
+<span class="nt">&lt;/plugin&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="findbugs-gradle-plugin">
+<h2>FindBugs Gradle plugin<a class="headerlink" href="#findbugs-gradle-plugin" title="Link to this heading"></a></h2>
+<p>Please use spotbugs plugin found on <a class="reference external" href="https://plugins.gradle.org/plugin/com.github.spotbugs">https://plugins.gradle.org/plugin/com.github.spotbugs</a></p>
+<div class="highlight-groovy notranslate"><div class="highlight"><pre><span></span><span class="n">plugins</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="n">id</span><span class="w">  </span><span class="s1">'com.github.spotbugs'</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="s1">'6.5.13'</span>
+<span class="o">}</span>
+<span class="n">spotbugs</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="n">toolVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'4.10.5'</span>
+<span class="o">}</span>
+
+<span class="c1">// To generate an HTML report and XML report</span>
+<span class="n">tasks</span><span class="o">.</span><span class="na">withType</span><span class="o">(</span><span class="n">com</span><span class="o">.</span><span class="na">github</span><span class="o">.</span><span class="na">spotbugs</span><span class="o">.</span><span class="na">snom</span><span class="o">.</span><span class="na">SpotBugsTask</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="n">reports</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="n">xml</span><span class="o">.</span><span class="na">required</span><span class="o">.</span><span class="na">set</span><span class="o">(</span><span class="kc">true</span><span class="o">)</span>
+<span class="w">    </span><span class="n">html</span><span class="o">.</span><span class="na">required</span><span class="o">.</span><span class="na">set</span><span class="o">(</span><span class="kc">true</span><span class="o">)</span>
+<span class="w">  </span><span class="o">}</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+</section>
+<section id="findbugs-eclipse-plugin">
+<h2>FindBugs Eclipse plugin<a class="headerlink" href="#findbugs-eclipse-plugin" title="Link to this heading"></a></h2>
+<p>Please use following update site instead.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://spotbugs.github.io/eclipse/">https://spotbugs.github.io/eclipse/</a> (to use stable version)</p></li>
+<li><p><a class="reference external" href="https://spotbugs.github.io/eclipse-candidate/">https://spotbugs.github.io/eclipse-candidate/</a> (to use candidate version)</p></li>
+<li><p><a class="reference external" href="https://spotbugs.github.io/eclipse-latest/">https://spotbugs.github.io/eclipse-latest/</a> (to use latest build)</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="detectors.html" class="btn btn-neutral float-left" title="Detectors" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="annotations.html" class="btn btn-neutral float-right" title="Annotations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2022, spotbugs community.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

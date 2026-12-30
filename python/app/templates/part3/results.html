@@ -1,0 +1,24 @@
+{# Results table. raw=True skips escaping (vulnerable version) #}
+{% macro results_table(books, summaries, raw=False) %}
+    {% if books is defined %}
+        {% if books %}
+            <table border="1" cellpadding="2" style="font-size: 10pt; width: 820px; margin-top: 20px">
+                <tr><th>Title</th><th>Authors</th><th>Category</th><th>Price</th><th>Date</th></tr>
+                {% for b in books %}
+                    <tr>
+                        {% for col in ['title', 'authors', 'category', 'price', 'book_date'] %}
+                            {# VULN: with raw=True stored book fields are rendered unescaped (stored XSS) #}
+                            <td>{% if raw %}{{ b[col]|safe }}{% else %}{{ b[col] }}{% endif %}</td>
+                        {% endfor %}
+                    </tr>
+                    {% if summaries %}
+                        {# VULN: with raw=True the stored description is rendered unescaped (stored XSS) #}
+                        <tr><td colspan="5"><small>{% if raw %}{{ b.description|safe }}{% else %}{{ b.description }}{% endif %}</small></td></tr>
+                    {% endif %}
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No books found.</p>
+        {% endif %}
+    {% endif %}
+{% endmacro %}

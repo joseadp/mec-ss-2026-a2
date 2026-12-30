@@ -15,6 +15,7 @@
 -- 
 -- 
 
+DROP TABLE IF EXISTS user_totp;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS messages;
 DROP TABLE IF EXISTS books;
@@ -23,6 +24,15 @@ CREATE TABLE users (
     username    VARCHAR( 32)    primary key,
     password    VARCHAR(512)    NOT NULL,
     salt        VARCHAR(512)    NOT NULL
+);
+
+
+-- Two-factor authentication (TOTP) for the correct login. One row per user that enabled it.
+-- last_timecode: 30-second step of the last accepted code, so a code can't be used twice.
+CREATE TABLE user_totp (
+    username       VARCHAR( 32)    PRIMARY KEY REFERENCES users(username) ON DELETE CASCADE,
+    secret         VARCHAR( 32)    NOT NULL,
+    last_timecode  BIGINT          NOT NULL DEFAULT 0
 );
 
 

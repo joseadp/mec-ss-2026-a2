@@ -1,0 +1,52 @@
+name: Bandit static analysis
+
+# Extra static analysis tool (Bandit, Python security linter) integrated into CI.
+# Findings are expected (the assignment ships intentional "VULN" code),
+# so findings never fail the job; only real Bandit errors do.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  bandit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Install Bandit
+        run: |
+          python3 -m venv /tmp/bandit
+          /tmp/bandit/bin/pip install --quiet "bandit[sarif]==1.9.4"
+
+      - name: Run Bandit scan
+        # --exit-zero: findings keep the job green; a non-zero exit is a real error.
+        run: |
+          /tmp/bandit/bin/bandit -r python/app --exit-zero -f json -o bandit-results.json
+          /tmp/bandit/bin/bandit -r python/app --exit-zero -f sarif -o bandit-results.sarif
+          # Bandit exits with 0 when it skips a file or can't find the folder, so check its error list.
+          python3 -c 'import json,sys; e=json.load(open("bandit-results.json"))["errors"]; print(e); sys.exit(bool(e))'
+
+      - name: Upload results as workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bandit-results
+          path: |
+            bandit-results.json
+            bandit-results.sarif
+          if-no-files-found: error
+
+      - name: Upload SARIF to GitHub code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: bandit-results.sarif
+          category: bandit

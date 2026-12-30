@@ -1,0 +1,306 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpotBugs manual &mdash; spotbugs 4.10.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=38071685" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=caf6e356"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Introduction" href="introduction.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="spotbugs" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/index.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            spotbugs
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#requirements">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installing.html">Installing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running SpotBugs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Using the SpotBugs GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Using the SpotBugs Eclipse plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ant.html">Using the SpotBugs Ant task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maven.html">Using the SpotBugs Maven Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gradle.html">Using the SpotBugs Gradle Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html">Filter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysisprops.html">Analysis Properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="effort.html">Effort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="implement-plugin.html">Implement SpotBugs plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-plugin-on-sonarqube.html">Use SpotBugs Plugin on SonarQube</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">SpotBugs FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">SpotBugs Links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bugDescriptions.html">Bug descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detectors.html">Detectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Guide for migration from SpotBugs 3.1 to 4.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html#guide-for-migration-from-findbugs-3-0-to-spotbugs-3-1">Guide for migration from FindBugs 3.0 to SpotBugs 3.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annotations.html">Annotations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">spotbugs</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">SpotBugs manual</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="spotbugs-manual">
+<h1>SpotBugs manual<a class="headerlink" href="#spotbugs-manual" title="Link to this heading"></a></h1>
+<p>This manual is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike License.
+To view a copy of this license, visit <a class="reference external" href="https://creativecommons.org/licenses/by-nc-sa/1.0/">creativecommons.org</a> or send a letter to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA.</p>
+<p>The name FindBugs and the FindBugs logo are trademarked by the University of Maryland.</p>
+</section>
+<section id="indices-and-tables">
+<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
+</ul>
+</section>
+<section id="contents">
+<h1>Contents<a class="headerlink" href="#contents" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#requirements">Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#supported-java-version">Supported Java version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installing.html">Installing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installing.html#extracting-the-distribution">Extracting the Distribution</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running SpotBugs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="running.html#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="running.html#executing-spotbugs">Executing SpotBugs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="running.html#command-line-options">Command-line Options</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Using the SpotBugs GUI</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="gui.html#creating-a-project">Creating a Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui.html#running-the-analysis">Running the Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui.html#browsing-results">Browsing Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui.html#saving-and-opening">Saving and Opening</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Using the SpotBugs Eclipse plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="eclipse.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eclipse.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eclipse.html#using-the-plugin">Using the Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eclipse.html#extending-the-eclipse-plugin-since-2-0-0">Extending the Eclipse Plugin (since 2.0.0)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eclipse.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ant.html">Using the SpotBugs Ant task</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ant.html#installing-the-ant-task">Installing the Ant task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ant.html#modifying-build-xml">Modifying build.xml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ant.html#executing-the-task">Executing the task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ant.html#parameters">Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="maven.html">Using the SpotBugs Maven Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="maven.html#add-spotbugs-maven-plugin-to-your-pom-xml">Add spotbugs-maven-plugin to your pom.xml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maven.html#integrate-find-security-bugs-into-spotbugs-maven-plugin">Integrate Find Security Bugs into spotbugs-maven-plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maven.html#goals-of-spotbugs-maven-plugin">Goals of spotbugs-maven-plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="gradle.html">Using the SpotBugs Gradle Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="gradle.html#use-spotbugs-gradle-plugin">Use SpotBugs Gradle Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gradle.html#tasks-introduced-by-this-gradle-plugin">Tasks introduced by this Gradle Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gradle.html#configure-gradle-plugin">Configure Gradle Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gradle.html#introduce-spotbugs-plugin">Introduce SpotBugs Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gradle.html#other-usage">Other usage</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html">Filter file</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="filter.html#introduction-to-filter-files">Introduction to Filter Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filter.html#types-of-match-clauses">Types of Match clauses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filter.html#java-element-name-matching">Java element name matching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filter.html#caveats">Caveats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filter.html#examples">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filter.html#complete-example">Complete Example</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="analysisprops.html">Analysis Properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="effort.html">Effort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="implement-plugin.html">Implement SpotBugs plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="implement-plugin.html#create-maven-project">Create Maven project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="implement-plugin.html#write-java-code-to-represent-bug-to-find">Write java code to represent bug to find</a></li>
+<li class="toctree-l2"><a class="reference internal" href="implement-plugin.html#write-test-case-to-ensure-your-detector-can-find-bug">Write test case to ensure your detector can find bug</a></li>
+<li class="toctree-l2"><a class="reference internal" href="implement-plugin.html#write-java-code-to-avoid-false-positive">Write java code to avoid false-positive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="implement-plugin.html#update-detector-to-pass-all-unit-tests">Update detector to pass all unit tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="implement-plugin.html#update-findbugs-xml">Update findbugs.xml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="implement-plugin.html#update-messages-xml">Update messages.xml</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="use-plugin-on-sonarqube.html">Use SpotBugs Plugin on SonarQube</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="use-plugin-on-sonarqube.html#create-maven-project">Create Maven Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-plugin-on-sonarqube.html#generate-rules-xml">Generate rules.xml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-plugin-on-sonarqube.html#update-rulesdefinition-java">Update RulesDefinition.java</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-plugin-on-sonarqube.html#update-plugin-java">Update Plugin.java</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-plugin-on-sonarqube.html#deploy-onto-sonarqube">Deploy onto SonarQube</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">SpotBugs FAQ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#q1-i-m-getting-java-lang-unsupportedclassversionerror-when-i-try-to-run-spotbugs">Q1: I’m getting java.lang.UnsupportedClassVersionError when I try to run SpotBugs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#q2-spotbugs-is-running-out-of-memory-or-is-taking-a-long-time-to-finish">Q2: SpotBugs is running out of memory, or is taking a long time to finish</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#q3-what-is-the-auxiliary-classpath-why-should-i-specify-it">Q3: What is the “auxiliary classpath”? Why should I specify it?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#q4-the-eclipse-plugin-doesn-t-load">Q4: The Eclipse plugin doesn’t load</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#q5-i-m-getting-a-lot-of-false-os-and-odr-warnings">Q5: I’m getting a lot of false “OS” and “ODR” warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#q6-the-eclipse-plugin-loads-but-doesn-t-work-correctly">Q6: The Eclipse plugin loads, but doesn’t work correctly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#q7-where-is-the-maven-plugin-for-spotbugs">Q7: Where is the Maven plugin for SpotBugs?</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">SpotBugs Links</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="links.html#ide-integration">IDE Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="links.html#spotbugs-plugins">SpotBugs Plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="links.html#similar-related-tools">Similar/Related Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="bugDescriptions.html">Bug descriptions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="bugDescriptions.html#bad-practice-bad-practice">Bad practice (BAD_PRACTICE)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugDescriptions.html#correctness-correctness">Correctness (CORRECTNESS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugDescriptions.html#experimental-experimental">Experimental (EXPERIMENTAL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugDescriptions.html#internationalization-i18n">Internationalization (I18N)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugDescriptions.html#malicious-code-vulnerability-malicious-code">Malicious code vulnerability (MALICIOUS_CODE)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugDescriptions.html#multithreaded-correctness-mt-correctness">Multithreaded correctness (MT_CORRECTNESS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugDescriptions.html#bogus-random-noise-noise">Bogus random noise (NOISE)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugDescriptions.html#performance-performance">Performance (PERFORMANCE)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugDescriptions.html#security-security">Security (SECURITY)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugDescriptions.html#dodgy-code-style">Dodgy code (STYLE)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="detectors.html">Detectors</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="detectors.html#standard-detectors">Standard detectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detectors.html#disabled-detectors">Disabled detectors</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Guide for migration from SpotBugs 3.1 to 4.0</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="migration.html#for-spotbugs-users">for SpotBugs Users</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration.html#for-plugin-developers">for Plugin Developers</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html#guide-for-migration-from-findbugs-3-0-to-spotbugs-3-1">Guide for migration from FindBugs 3.0 to SpotBugs 3.1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="migration.html#com-google-code-findbugs-findbugs">com.google.code.findbugs:findbugs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration.html#com-google-code-findbugs-jsr305">com.google.code.findbugs:jsr305</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration.html#com-google-code-findbugs-findbugs-annotations">com.google.code.findbugs:findbugs-annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration.html#com-google-code-findbugs-annotations">com.google.code.findbugs:annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration.html#findbugs-ant-task">FindBugs Ant task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration.html#findbugs-maven-plugin">FindBugs Maven plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration.html#findbugs-gradle-plugin">FindBugs Gradle plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration.html#findbugs-eclipse-plugin">FindBugs Eclipse plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="annotations.html">Annotations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-checkfornull">edu.umd.cs.findbugs.annotations.CheckForNull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-checkreturnvalue">edu.umd.cs.findbugs.annotations.CheckReturnValue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-cleanupobligation">edu.umd.cs.findbugs.annotations.CleanupObligation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-createsobligation">edu.umd.cs.findbugs.annotations.CreatesObligation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-defaultannotation">edu.umd.cs.findbugs.annotations.DefaultAnnotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-defaultannotationforfields">edu.umd.cs.findbugs.annotations.DefaultAnnotationForFields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-defaultannotationformethods">edu.umd.cs.findbugs.annotations.DefaultAnnotationForMethods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-defaultannotationforparameters">edu.umd.cs.findbugs.annotations.DefaultAnnotationForParameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-desirenowarning-deprecated">edu.umd.cs.findbugs.annotations.DesireNoWarning (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-desirewarning-deprecated">edu.umd.cs.findbugs.annotations.DesireWarning (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-dischargesobligation">edu.umd.cs.findbugs.annotations.DischargesObligation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-expectwarning-deprecated">edu.umd.cs.findbugs.annotations.ExpectWarning (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-nonnull">edu.umd.cs.findbugs.annotations.NonNull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-nowarning-deprecated">edu.umd.cs.findbugs.annotations.NoWarning (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-nullable">edu.umd.cs.findbugs.annotations.Nullable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-overridemustinvoke">edu.umd.cs.findbugs.annotations.OverrideMustInvoke</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-possiblynull-deprecated">edu.umd.cs.findbugs.annotations.PossiblyNull (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-returnvaluesarenonnullbydefault">edu.umd.cs.findbugs.annotations.ReturnValuesAreNonnullByDefault</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-suppressfbwarnings">edu.umd.cs.findbugs.annotations.SuppressFBWarnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-suppresswarnings-deprecated">edu.umd.cs.findbugs.annotations.SuppressWarnings (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-unknownnullness">edu.umd.cs.findbugs.annotations.UnknownNullness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-cleanupobligation-deprecated">edu.umd.cs.findbugs.annotations.CleanupObligation (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-createsobligation-deprecated">edu.umd.cs.findbugs.annotations.CreatesObligation (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="annotations.html#edu-umd-cs-findbugs-annotations-dischargesobligation-deprecated">edu.umd.cs.findbugs.annotations.DischargesObligation (Deprecated)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="introduction.html" class="btn btn-neutral float-right" title="Introduction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2022, spotbugs community.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

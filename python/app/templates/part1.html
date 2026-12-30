@@ -28,10 +28,22 @@
         -->
     </head>
     <body>
+        {% include "_nav.html" %}
         <div align="center">
 
             <h1>Design and Development of Secure Software</h1>
             <h2>Practical Assignment #2 - Part 1.1</h2>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div style="color: {% if category == 'success' %}green{% else %}red{% endif %}; padding: 10px; margin: 10px 0; border: 1px solid {% if category == 'success' %}green{% else %}red{% endif %};">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
             <div align="center">
                 DISCLAIMER: This code is to be used in the scope of the <em>DDSS</em> course.
                 <b>Important:</b> these sources are merely suggestions of implementations. 
@@ -67,12 +79,17 @@
                         </tr>
                     </tbody>
                 </table>
-            </form> 
+            </form>
+            {% if v_message %}
+                <!-- VULN: rendered without escaping (reflected XSS) -->
+                <p style="width: 300px">{{ v_message|safe }}</p>
+            {% endif %}
 
             <br>
             <br>
 
-            <form action="/part1_correct">
+            <form method="post" action="/part1_correct" autocomplete="on">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <table  style="width: 300px ; background-color:#f19191" border="1" cellpadding="1">
                     <thead>
                         <tr>
@@ -82,11 +99,11 @@
                     <tbody>
                         <tr>
                             <td><label>Username</label></td>
-                            <td><input type="text" placeholder="Enter Username" name="c_username" required></td>
+                            <td><input type="text" placeholder="Enter Username" name="c_username" maxlength="32" autocomplete="username" required></td>
                         </tr>
                         <tr>
                             <td><label>Password</label> </td>
-                            <td><input type="password" placeholder="Enter Password" name="c_password" required> </td>
+                            <td><input type="password" placeholder="Enter Password" name="c_password" maxlength="1024" autocomplete="current-password" required> </td>
                         </tr>
                         <tr>
                             <td><label>Remember me</label></td>
@@ -98,7 +115,11 @@
 
                     </tbody>
                 </table>
-            </form> 
+            </form>
+            {% if c_message %}
+                <!-- Autoescaped by Jinja -->
+                <p style="width: 300px; color: {% if c_success %}green{% else %}red{% endif %}">{{ c_message }}</p>
+            {% endif %}
         </div>
     </body>
 </html>

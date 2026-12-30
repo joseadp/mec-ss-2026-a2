@@ -1,0 +1,302 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using the SpotBugs Ant task &mdash; spotbugs 4.10.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=38071685" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=caf6e356"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Using the SpotBugs Maven Plugin" href="maven.html" />
+    <link rel="prev" title="Using the SpotBugs Eclipse plugin" href="eclipse.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="spotbugs" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/ant.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            spotbugs
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#requirements">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installing.html">Installing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running SpotBugs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Using the SpotBugs GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Using the SpotBugs Eclipse plugin</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Using the SpotBugs Ant task</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#installing-the-ant-task">Installing the Ant task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#modifying-build-xml">Modifying build.xml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#executing-the-task">Executing the task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#parameters">Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="maven.html">Using the SpotBugs Maven Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gradle.html">Using the SpotBugs Gradle Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html">Filter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysisprops.html">Analysis Properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="effort.html">Effort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="implement-plugin.html">Implement SpotBugs plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-plugin-on-sonarqube.html">Use SpotBugs Plugin on SonarQube</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">SpotBugs FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">SpotBugs Links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bugDescriptions.html">Bug descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detectors.html">Detectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Guide for migration from SpotBugs 3.1 to 4.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html#guide-for-migration-from-findbugs-3-0-to-spotbugs-3-1">Guide for migration from FindBugs 3.0 to SpotBugs 3.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annotations.html">Annotations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">spotbugs</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Using the SpotBugs Ant task</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/ant.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="using-the-spotbugs-ant-task">
+<h1>Using the SpotBugs Ant task<a class="headerlink" href="#using-the-spotbugs-ant-task" title="Link to this heading"></a></h1>
+<p>This chapter describes how to integrate SpotBugs into a build script for Ant, which is a popular Java build and deployment tool.
+Using the SpotBugs Ant task, your build script can automatically run SpotBugs on your Java code.</p>
+<p>The Ant task was generously contributed by Mike Fagan.</p>
+<section id="installing-the-ant-task">
+<h2>Installing the Ant task<a class="headerlink" href="#installing-the-ant-task" title="Link to this heading"></a></h2>
+<p>To install the Ant task, simply copy <code class="docutils literal notranslate"><span class="pre">$SPOTBUGS_HOME/lib/spotbugs-ant.jar</span></code> into the lib subdirectory of your Ant installation.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is strongly recommended that you use the Ant task with the version of SpotBugs it was included with.
+We do not guarantee that the Ant task Jar file will work with any version of SpotBugs other than the one it was included with.</p>
+</div>
+</section>
+<section id="modifying-build-xml">
+<h2>Modifying build.xml<a class="headerlink" href="#modifying-build-xml" title="Link to this heading"></a></h2>
+<p>To incorporate SpotBugs into build.xml (the build script for Ant), you first need to add a task definition. This should appear as follows:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;taskdef</span>
+<span class="w">    </span><span class="na">resource=</span><span class="s">"edu/umd/cs/findbugs/anttask/tasks.properties"</span>
+<span class="w">    </span><span class="na">classpath=</span><span class="s">"path/to/spotbugs-ant.jar"</span><span class="w"> </span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p>The task definition specifies that when a spotbugs element is seen in <code class="docutils literal notranslate"><span class="pre">build.xml</span></code>, it should use the indicated class to execute the task.</p>
+<p>After you have added the task definition, you can define a target which uses the spotbugs task.
+Here is an example which could be added to the <code class="docutils literal notranslate"><span class="pre">build.xml</span></code> for the Apache BCEL library.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">"spotbugs.home"</span><span class="w"> </span><span class="na">value=</span><span class="s">"/export/home/daveho/work/spotbugs"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="nt">&lt;target</span><span class="w"> </span><span class="na">name=</span><span class="s">"spotbugs"</span><span class="w"> </span><span class="na">depends=</span><span class="s">"jar"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;spotbugs</span><span class="w"> </span><span class="na">home=</span><span class="s">"${spotbugs.home}"</span>
+<span class="w">            </span><span class="na">output=</span><span class="s">"xml"</span>
+<span class="w">            </span><span class="na">outputFile=</span><span class="s">"bcel-sb.xml"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;auxClasspath</span><span class="w"> </span><span class="na">path=</span><span class="s">"${basedir}/lib/Regex.jar"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;sourcePath</span><span class="w"> </span><span class="na">path=</span><span class="s">"${basedir}/src/java"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;class</span><span class="w"> </span><span class="na">location=</span><span class="s">"${basedir}/bin/bcel.jar"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/spotbugs&gt;</span>
+<span class="nt">&lt;/target&gt;</span>
+</pre></div>
+</div>
+<p>The spotbugs element must have the home attribute set to the directory in which SpotBugs is installed; in other words, <code class="docutils literal notranslate"><span class="pre">$SPOTBUGS_HOME</span></code>. See <a class="reference internal" href="installing.html"><span class="doc">Installing</span></a>.</p>
+<p>This target will execute SpotBugs on <code class="docutils literal notranslate"><span class="pre">bcel.jar</span></code>, which is the Jar file produced by BCEL’s build script. (By making it depend on the “jar” target, we ensure that the library is fully compiled before running SpotBugs on it.)
+The output of SpotBugs will be saved in XML format to a file called <code class="docutils literal notranslate"><span class="pre">bcel-sb.xml</span></code>.
+An auxiliary Jar file, Regex.jar, is added to the aux classpath, because it is referenced by the main BCEL library.
+A source path is specified so that the saved bug data will have accurate references to the BCEL source code.</p>
+</section>
+<section id="executing-the-task">
+<h2>Executing the task<a class="headerlink" href="#executing-the-task" title="Link to this heading"></a></h2>
+<p>Here is an example of invoking Ant from the command line, using the spotbugs target defined above.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[daveho@noir]$ ant spotbugs
+Buildfile: build.xml
+
+init:
+
+compile:
+
+examples:
+
+jar:
+
+spotbugs:
+ [spotbugs] Running SpotBugs...
+ [spotbugs] Bugs were found
+ [spotbugs] Output saved to bcel-sb.xml
+
+BUILD SUCCESSFUL
+Total time: 35 seconds
+</pre></div>
+</div>
+<p>In this case, because we saved the bug results in an XML file, we can use the SpotBugs GUI to view the results; see <a class="reference internal" href="running.html"><span class="doc">Running SpotBugs</span></a>.</p>
+</section>
+<section id="parameters">
+<h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
+<p>This section describes the parameters that may be specified when using the FindBugs task.</p>
+<dl>
+<dt>class</dt><dd><p>An optional nested element specifying which classes to analyze.
+The class element must specify a location attribute which names the archive file (jar, zip, etc.), directory, or class file to be analyzed.
+Multiple class elements may be specified as children of a single spotbugs element.</p>
+<p>In addition to or instead of specifying a class element, the SpotBugs task can contain one or more fileset element(s) that specify files to be analyzed.
+For example, you might use a fileset to specify that all of the jar files in a directory should be analyzed.</p>
+</dd>
+<dt>auxClasspath</dt><dd><p>An optional nested element which specifies a classpath (Jar files or directories) containing classes used by the analyzed library or application, but which you don’t want to analyze.
+It is specified the same way as Ant’s classpath element for the Java task.</p>
+</dd>
+<dt>sourcePath</dt><dd><p>An optional nested element which specifies a source directory path containing source files used to compile the Java code being analyzed.
+By specifying a source path, any generated XML bug output will have complete source information, which allows later viewing in the GUI.</p>
+</dd>
+<dt>home</dt><dd><p>A required attribute. It must be set to the name of the directory where SpotBugs is installed.</p>
+</dd>
+<dt>quietErrors</dt><dd><p>An optional boolean attribute. If true, reports of serious analysis errors and missing classes will be suppressed in the SpotBugs output. Default is false.</p>
+</dd>
+<dt>reportLevel</dt><dd><p>An optional attribute. It specifies the confidence/priority threshold for reporting issues.
+If set to <code class="docutils literal notranslate"><span class="pre">low</span></code>, confidence is not used to filter bugs.
+If set to <code class="docutils literal notranslate"><span class="pre">medium</span></code> (the default), low confidence issues are suppressed.
+If set to <code class="docutils literal notranslate"><span class="pre">high</span></code>, only high confidence bugs are reported.</p>
+</dd>
+<dt>output</dt><dd><p>Optional attribute. It specifies the output format. If set to <code class="docutils literal notranslate"><span class="pre">xml</span></code> (the default), output is in XML format. If set to “xml:withMessages”, output is in XML format augmented with human-readable messages.
+(You should use this format if you plan to generate a report using an XSL stylesheet.) If set to “html”, output is in HTML formatted (default stylesheet is default.xsl).
+If set to <code class="docutils literal notranslate"><span class="pre">text</span></code>, output is in ad-hoc text format. If set to <code class="docutils literal notranslate"><span class="pre">emacs</span></code>, output is in Emacs error message format. If set to <code class="docutils literal notranslate"><span class="pre">xdocs</span></code>, output is xdoc XML for use with Apache Maven.</p>
+</dd>
+<dt>stylesheet</dt><dd><p>Optional attribute. It specifies the stylesheet to use to generate html output when the output is set to html.
+Stylesheets included in the FindBugs distribution include default.xsl, fancy.xsl, fancy-hist.xsl, plain.xsl, and summary.xsl. The default value, if no stylesheet attribute is provided, is default.xsl.</p>
+</dd>
+<dt>sort</dt><dd><p>Optional attribute. If the output attribute is set to <code class="docutils literal notranslate"><span class="pre">text</span></code>, then the sort attribute specifies whether or not reported bugs are sorted by class. Default is <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p>
+</dd>
+<dt>outputFile</dt><dd><p>Optional attribute. If specified, names the output file in which the FindBugs output will be saved.
+By default, the output is displayed directly by Ant.</p>
+</dd>
+<dt>debug</dt><dd><p>Optional boolean attribute. If set to <code class="docutils literal notranslate"><span class="pre">true</span></code>, SpotBugs prints diagnostic information about which classes are being analyzed, and which bug pattern detectors are being run. Default is <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p>
+</dd>
+<dt>effort</dt><dd><p>Set the analysis effort level. The value specified should be one of <code class="docutils literal notranslate"><span class="pre">min</span></code>, <code class="docutils literal notranslate"><span class="pre">default</span></code>, or <code class="docutils literal notranslate"><span class="pre">max</span></code>.
+See <cite>Command-line Options &lt;running.html#command-line-options&gt;</cite>: for more information about setting the analysis level.</p>
+</dd>
+<dt>conserveSpace</dt><dd><p>Synonym for <code class="docutils literal notranslate"><span class="pre">effort=&quot;min&quot;</span></code>.</p>
+</dd>
+<dt>workHard</dt><dd><p>Synonym for <code class="docutils literal notranslate"><span class="pre">effort=&quot;max&quot;</span></code>.</p>
+</dd>
+<dt>visitors</dt><dd><p>Optional attribute. It specifies a comma-separated list of bug detectors which should be run.
+The bug detectors are specified by their class names, without any package qualification.
+By default, all detectors which are not disabled by default are run.</p>
+</dd>
+<dt>omitVisitors</dt><dd><p>Optional attribute. It specifies a comma-separated list of bug detectors.
+It is like the visitors attribute, except it specifies detectors which will not be run.</p>
+</dd>
+<dt>chooseVisitors</dt><dd><p>Optional attribute. It specifies a comma-separated list of bug detectors prefixed with “+” or “-” to selectively enable/disable them.</p>
+</dd>
+<dt>excludeFilter</dt><dd><p>Optional attribute. It specifies the filename of a filter specifying bugs to exclude from being reported. See <a class="reference internal" href="filter.html"><span class="doc">Filter file</span></a>.</p>
+</dd>
+<dt>excludePath</dt><dd><p>An optional nested element. It specifies a path containing filters specifying bugs to exclude from being reported. See <a class="reference internal" href="filter.html"><span class="doc">Filter file</span></a>.</p>
+</dd>
+<dt>includeFilter</dt><dd><p>Optional attribute. It specifies the filename of a filter specifying which bugs are reported. See <a class="reference internal" href="filter.html"><span class="doc">Filter file</span></a>.</p>
+</dd>
+<dt>includePath</dt><dd><p>An optional nested element. It specifies a path containing filters specifying which bugs are reported. See <a class="reference internal" href="filter.html"><span class="doc">Filter file</span></a>.</p>
+</dd>
+<dt>projectFile</dt><dd><p>Optional attribute. It specifies the name of a project file.
+Project files are created by the FindBugs GUI, and specify classes, aux classpath entries, and source directories.
+By naming a project, you don’t need to specify any class elements, nor do you need to specify <code class="docutils literal notranslate"><span class="pre">auxClasspath</span></code> or <code class="docutils literal notranslate"><span class="pre">sourcePath</span></code> attributes.
+See <a class="reference internal" href="running.html"><span class="doc">Running SpotBugs</span></a> for how to create a project.</p>
+</dd>
+<dt>jvmargs</dt><dd><p>Optional attribute. It specifies any arguments that should be passed to the Java virtual machine used to run SpotBugs.
+You may need to use this attribute to specify flags to increase the amount of memory the JVM may use if you are analyzing a very large program.</p>
+</dd>
+<dt>systemProperty</dt><dd><p>Optional nested element. If specified, defines a system property.
+The name attribute specifies the name of the system property, and the value attribute specifies the value of the system property.</p>
+</dd>
+<dt>timeout</dt><dd><p>Optional attribute. It specifies the amount of time, in milliseconds, that the Java process executing SpotBugs may run before it is assumed to be hung and is terminated.
+The default is 600,000 milliseconds, which is ten minutes. Note that for very large programs, SpotBugs may require more than ten minutes to complete its analysis.</p>
+</dd>
+<dt>failOnError</dt><dd><p>Optional boolean attribute. Whether to abort the build process if there is an error running SpotBugs. Defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p>
+</dd>
+<dt>errorProperty</dt><dd><p>Optional attribute which specifies the name of a property that will be set to <code class="docutils literal notranslate"><span class="pre">true</span></code> if an error occurs while running SpotBugs.</p>
+</dd>
+<dt>warningsProperty</dt><dd><p>Optional attribute which specifies the name of a property that will be set to <code class="docutils literal notranslate"><span class="pre">true</span></code> if any warnings are reported by SpotBugs on the analyzed program.</p>
+</dd>
+<dt>userPreferencesFile</dt><dd><p>Optional attribute. Set the path of the user preferences file to use, which might override some of the options above.
+Specifying <code class="docutils literal notranslate"><span class="pre">userPreferencesFile</span></code> as first argument would mean some later options will override them, as last argument would mean they will override some previous options).
+This rationale behind this option is to reuse SpotBugs Eclipse project settings for command line execution.</p>
+</dd>
+<dt>nested</dt><dd><p>Optional attribute which enables or disables scanning of nested jar and zip files found in the list of files and directories to be analyzed.
+By default, scanning of nested jar/zip files is enabled.</p>
+</dd>
+<dt>setExitCode</dt><dd><p>Optional boolean attribute. Whether the exit code will be returned to the main ant job. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p>
+</dd>
+</dl>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="eclipse.html" class="btn btn-neutral float-left" title="Using the SpotBugs Eclipse plugin" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="maven.html" class="btn btn-neutral float-right" title="Using the SpotBugs Maven Plugin" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2022, spotbugs community.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -10,6 +10,9 @@ run pip install flask==3.0.0
 
 run pip install psycopg2-binary
 
+# Two-factor authentication: TOTP codes and the QR code for the authenticator app
+run pip install pyotp==2.12.5 segno==1.6.6
+
 copy . /app
 
 volume ["/app"]

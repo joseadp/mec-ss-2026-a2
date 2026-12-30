@@ -1,0 +1,180 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using the SpotBugs Gradle Plugin &mdash; spotbugs 4.10.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=38071685" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=caf6e356"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Filter file" href="filter.html" />
+    <link rel="prev" title="Using the SpotBugs Maven Plugin" href="maven.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="spotbugs" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/gradle.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            spotbugs
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#requirements">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installing.html">Installing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running SpotBugs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Using the SpotBugs GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Using the SpotBugs Eclipse plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ant.html">Using the SpotBugs Ant task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maven.html">Using the SpotBugs Maven Plugin</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Using the SpotBugs Gradle Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#use-spotbugs-gradle-plugin">Use SpotBugs Gradle Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tasks-introduced-by-this-gradle-plugin">Tasks introduced by this Gradle Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configure-gradle-plugin">Configure Gradle Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#introduce-spotbugs-plugin">Introduce SpotBugs Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#other-usage">Other usage</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html">Filter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysisprops.html">Analysis Properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="effort.html">Effort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="implement-plugin.html">Implement SpotBugs plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-plugin-on-sonarqube.html">Use SpotBugs Plugin on SonarQube</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">SpotBugs FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">SpotBugs Links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bugDescriptions.html">Bug descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detectors.html">Detectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Guide for migration from SpotBugs 3.1 to 4.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html#guide-for-migration-from-findbugs-3-0-to-spotbugs-3-1">Guide for migration from FindBugs 3.0 to SpotBugs 3.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annotations.html">Annotations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">spotbugs</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Using the SpotBugs Gradle Plugin</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/gradle.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="using-the-spotbugs-gradle-plugin">
+<h1>Using the SpotBugs Gradle Plugin<a class="headerlink" href="#using-the-spotbugs-gradle-plugin" title="Link to this heading"></a></h1>
+<p>This chapter describes how to integrate SpotBugs into a build script for Gradle.</p>
+<section id="use-spotbugs-gradle-plugin">
+<h2>Use SpotBugs Gradle Plugin<a class="headerlink" href="#use-spotbugs-gradle-plugin" title="Link to this heading"></a></h2>
+<p>Please follow instruction found on <a class="reference external" href="https://plugins.gradle.org/plugin/com.github.spotbugs">official Gradle Plugin page</a>.</p>
+<p>Note that SpotBugs Gradle Plugin does not support Gradle v6, you need to use v7.0 or later.</p>
+</section>
+<section id="tasks-introduced-by-this-gradle-plugin">
+<h2>Tasks introduced by this Gradle Plugin<a class="headerlink" href="#tasks-introduced-by-this-gradle-plugin" title="Link to this heading"></a></h2>
+<p>This Gradle Plugin generates task for each sourceSet generated by Gradle Java Plugin.
+For instance, if you have two sourceSets <cite>main</cite> and <cite>test</cite>, this plugin will generates two tasks: <cite>spotbugsMain</cite> and <cite>spotbugsTest</cite>.</p>
+<p>Generated tasks uses compiled .class files as input, so it will run after java compilation runs (e.g. <cite>classes</cite> task).
+SpotBugs Gradle Plugin adds task dependency from <cite>check</cite> to these generated tasks, so you can simply run <code class="docutils literal notranslate"><span class="pre">./gradlew</span> <span class="pre">check</span></code> to run SpotBugs.</p>
+<p>If you do not want to generate tasks automatically, use <a class="reference external" href="https://plugins.gradle.org/plugin/com.github.spotbugs-base">the SpotBugs Base Plugin</a> instead.
+This plugin does not generate tasks so you can configure from scratch.</p>
+</section>
+<section id="configure-gradle-plugin">
+<h2>Configure Gradle Plugin<a class="headerlink" href="#configure-gradle-plugin" title="Link to this heading"></a></h2>
+<p>This plugin uses the Extension to configure. Please check the document for <a class="reference external" href="https://spotbugs-gradle-plugin.netlify.app/spotbugs-gradle-plugin/com.github.spotbugs.snom/-spot-bugs-extension/">SpotBugsExtension</a>.</p>
+<p>For instance, to specify the version of SpotBugs, you can configure like below:</p>
+<div class="highlight-groovy notranslate"><div class="highlight"><pre><span></span><span class="n">spotbugs</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="n">toolVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'4.10.5'</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+</section>
+<section id="introduce-spotbugs-plugin">
+<h2>Introduce SpotBugs Plugin<a class="headerlink" href="#introduce-spotbugs-plugin" title="Link to this heading"></a></h2>
+<p>To introduce SpotBugs Plugin, declare dependency in <code class="docutils literal notranslate"><span class="pre">dependencies</span></code> like below:</p>
+<div class="highlight-groovy notranslate"><div class="highlight"><pre><span></span><span class="n">dependencies</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="n">spotbugsPlugins</span><span class="w"> </span><span class="s1">'com.h3xstream.findsecbugs:findsecbugs-plugin:1.14.0'</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+</section>
+<section id="other-usage">
+<h2>Other usage<a class="headerlink" href="#other-usage" title="Link to this heading"></a></h2>
+<p>Visit <a class="reference external" href="https://github.com/spotbugs/spotbugs-gradle-plugin#readme">the official README</a> for detail.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="maven.html" class="btn btn-neutral float-left" title="Using the SpotBugs Maven Plugin" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="filter.html" class="btn btn-neutral float-right" title="Filter file" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2022, spotbugs community.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

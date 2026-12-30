@@ -1,5 +1,29 @@
 # MEC SS - Assignment 2
 
+## Group
+
+| Name | GitHub |
+|------|--------|
+| António Eloi | [@antonioeloi](https://github.com/antonioeloi) |
+| Diogo Ferreira Sobreira | [@dfsobreira](https://github.com/dfsobreira) |
+
+## Our solution
+
+We use the **Python** (Flask) template with the PostgreSQL database.
+
+1. Copy `.env.example` to `.env` and set `FLASK_SECRET_KEY`.
+2. Start the application and the database:
+
+   ```sh
+   docker compose -f docker-compose-python-psql.yml up -d --build
+   ```
+
+3. Open <http://localhost:8080>, create an account at `/sign_up` and log in at `/sign_in`.
+
+The rest of this file is the original documentation of the assignment template.
+
+## About the template
+
 The code and resources available in this repository are to be used in the scope of the _SS_ course.
 
 **Important:** these sources are merely suggestions of implementations.
@@ -22,6 +46,7 @@ In this repository you will find the supporting resources for Assignment 2 of ME
 - [**`php`**](php) - Source code of web application template in php with Docker container configured. Ready to run in docker-compose with PostgreSQL
   - [`htdocs/`](php/htdocs) folder is mounted for developing with container running
 - [**`interfaces`**](interfaces) - the html interfaces mentioned in the assignment description. Necessary html interfaces in case other language/framework is adopted.
+- [**`EXPLOITS.md`**](EXPLOITS.md) - guide to the vulnerabilities of the Part 1.2 vulnerable form, with ready-to-use exploits;
 - [**`docker-compose`**](.) - Files that start the demo Python, Java, NodeJS and php applications together with a PostgreSQL database;
 
 ## Requirements

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DDSS PA2 - Account</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        {% include "_nav.html" %}
+        <div align="center">
+            <h1>Design and Development of Secure Software</h1>
+            <h2>Account</h2>
+
+            <table style="width: 360px" border="1" cellpadding="3">
+                <tr>
+                    <td><b>Username</b></td>
+                    <td>{{ session.user }}</td>
+                </tr>
+                <tr>
+                    <td><b>Two-factor authentication</b></td>
+                    <td>
+                        {% if twofa_enabled %}
+                            <span style="color: green">Enabled</span>
+                        {% elif twofa_enabled is none %}
+                            <span style="color: red">Unavailable, try again later</span>
+                        {% else %}
+                            Not enabled - <a href="/setup_2fa">Enable 2FA</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            </table>
+
+            <br>
+            <form method="post" action="/logout">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">Log out</button>
+            </form>
+
+        </div>
+    </body>
+</html>

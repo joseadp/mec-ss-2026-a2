@@ -1,0 +1,261 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Implement SpotBugs plugin &mdash; spotbugs 4.10.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=38071685" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=caf6e356"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Use SpotBugs Plugin on SonarQube" href="use-plugin-on-sonarqube.html" />
+    <link rel="prev" title="Effort" href="effort.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="spotbugs" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/implement-plugin.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            spotbugs
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#requirements">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installing.html">Installing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running SpotBugs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Using the SpotBugs GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Using the SpotBugs Eclipse plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ant.html">Using the SpotBugs Ant task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maven.html">Using the SpotBugs Maven Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gradle.html">Using the SpotBugs Gradle Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html">Filter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysisprops.html">Analysis Properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="effort.html">Effort</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Implement SpotBugs plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#create-maven-project">Create Maven project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#write-java-code-to-represent-bug-to-find">Write java code to represent bug to find</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#write-test-case-to-ensure-your-detector-can-find-bug">Write test case to ensure your detector can find bug</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#write-java-code-to-avoid-false-positive">Write java code to avoid false-positive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#update-detector-to-pass-all-unit-tests">Update detector to pass all unit tests</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#which-super-class-you-should-choose">Which super class you should choose</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#update-findbugs-xml">Update findbugs.xml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#update-messages-xml">Update messages.xml</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#update-message-of-detector">Update message of Detector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#update-message-of-bug-pattern">Update message of Bug Pattern</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="use-plugin-on-sonarqube.html">Use SpotBugs Plugin on SonarQube</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">SpotBugs FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">SpotBugs Links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bugDescriptions.html">Bug descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detectors.html">Detectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Guide for migration from SpotBugs 3.1 to 4.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html#guide-for-migration-from-findbugs-3-0-to-spotbugs-3-1">Guide for migration from FindBugs 3.0 to SpotBugs 3.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annotations.html">Annotations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">spotbugs</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Implement SpotBugs plugin</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/implement-plugin.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="implement-spotbugs-plugin">
+<h1>Implement SpotBugs plugin<a class="headerlink" href="#implement-spotbugs-plugin" title="Link to this heading"></a></h1>
+<section id="create-maven-project">
+<h2>Create Maven project<a class="headerlink" href="#create-maven-project" title="Link to this heading"></a></h2>
+<p>Use <a class="reference external" href="https://github.com/spotbugs/spotbugs-archetype">spotbugs-archetype</a> to create Maven project.
+Then Maven archetype plugin will ask you to decide plugin’s groupId, artifactId, package and initial version.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>mvn<span class="w"> </span>archetype:generate<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>-DarchetypeArtifactId<span class="o">=</span>spotbugs-archetype<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>-DarchetypeGroupId<span class="o">=</span>com.github.spotbugs<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>-DarchetypeVersion<span class="o">=</span><span class="m">0</span>.4.28
+</pre></div>
+</div>
+</section>
+<section id="write-java-code-to-represent-bug-to-find">
+<h2>Write java code to represent bug to find<a class="headerlink" href="#write-java-code-to-represent-bug-to-find" title="Link to this heading"></a></h2>
+<p>In generated project, you can find a file named as <a class="reference external" href="https://github.com/spotbugs/spotbugs-archetype/blob/0.4.15/src/main/resources/archetype-resources/src/test/java/BadCase.java">BadCase.java</a>.
+Update this file to represent the target bug to find.</p>
+<p>If you have multiple patterns to represent, add more classes into <code class="docutils literal notranslate"><span class="pre">src/test/java</span></code> directory.</p>
+</section>
+<section id="write-test-case-to-ensure-your-detector-can-find-bug">
+<h2>Write test case to ensure your detector can find bug<a class="headerlink" href="#write-test-case-to-ensure-your-detector-can-find-bug" title="Link to this heading"></a></h2>
+<p>In generated project, you can find another file named as <a class="reference external" href="https://github.com/spotbugs/spotbugs-archetype/blob/0.4.15/src/main/resources/archetype-resources/src/test/java/MyDetectorTest.java">MyDetectorTest.java</a>.
+The <code class="docutils literal notranslate"><span class="pre">spotbugs.performAnalysis(Path)</span></code> in this test runs SpotBugs with your plugin, and return all found bugs (here 1st argument of this method is a path of class file compiled from <code class="docutils literal notranslate"><span class="pre">BadCase.java</span></code>).</p>
+<p>You can use <a class="reference external" href="https://github.com/spotbugs/spotbugs/blob/master/test-harness/src/main/java/edu/umd/cs/findbugs/test/matcher/BugInstanceMatcher.java">BugInstanceMatcher</a> to verify that your plugin can find bug as expected.</p>
+<p>Currently this test should fail, because we’ve not updated detector itself yet.</p>
+</section>
+<section id="write-java-code-to-avoid-false-positive">
+<h2>Write java code to avoid false-positive<a class="headerlink" href="#write-java-code-to-avoid-false-positive" title="Link to this heading"></a></h2>
+<p>To avoid false-positive, it is good to ensure that in which case detector should NOT find bug.</p>
+<p>Update <a class="reference external" href="https://github.com/spotbugs/spotbugs-archetype/blob/0.4.15/src/main/resources/archetype-resources/src/test/java/GoodCase.java">GoodCase.java</a> in your project, and represent such cases.
+After that, add a test method into <code class="docutils literal notranslate"><span class="pre">MyDetectorTest.java</span></code> which verify that no bug found from this <code class="docutils literal notranslate"><span class="pre">GoodCase</span></code> class.</p>
+<p>If you have multiple patterns to represent, add more classes into <code class="docutils literal notranslate"><span class="pre">src/test/java</span></code> directory.</p>
+</section>
+<section id="update-detector-to-pass-all-unit-tests">
+<h2>Update detector to pass all unit tests<a class="headerlink" href="#update-detector-to-pass-all-unit-tests" title="Link to this heading"></a></h2>
+<p>Now you have tests to ensure that your detector can work as expected.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>TBU</p>
+</div>
+<section id="which-super-class-you-should-choose">
+<h3>Which super class you should choose<a class="headerlink" href="#which-super-class-you-should-choose" title="Link to this heading"></a></h3>
+<dl class="simple">
+<dt><a class="reference external" href="https://javadoc.io/page/com.github.spotbugs/spotbugs/latest/edu/umd/cs/findbugs/bcel/AnnotationDetector.html">AnnotationDetector</a></dt><dd><p>Base detector which analyzes annotations on classes, fields, methods, and method parameters.</p>
+</dd>
+<dt><a class="reference external" href="https://javadoc.io/page/com.github.spotbugs/spotbugs/latest/edu/umd/cs/findbugs/BytecodeScanningDetector.html">BytecodeScanningDetector</a></dt><dd><p>Base detector which analyzes java bytecode in class files.</p>
+</dd>
+<dt><a class="reference external" href="https://javadoc.io/page/com.github.spotbugs/spotbugs/latest/edu/umd/cs/findbugs/bcel/OpcodeStackDetector.html">OpcodeStackDetector</a></dt><dd><p>Sub class of <code class="docutils literal notranslate"><span class="pre">BytecodeScanningDetector</span></code>, which can scan the bytecode of a method and use an <a class="reference external" href="https://docs.oracle.com/javase/specs/jvms/se11/html/jvms-2.html#jvms-2.6.2">operand stack</a>.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="update-findbugs-xml">
+<h2>Update findbugs.xml<a class="headerlink" href="#update-findbugs-xml" title="Link to this heading"></a></h2>
+<p>SpotBugs reads <code class="docutils literal notranslate"><span class="pre">findbugs.xml</span></code> in each plugin to find detectors and bugs.
+So when you add new detector, you need to add new <code class="docutils literal notranslate"><span class="pre">&lt;Detector&gt;</span></code> element like below:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;Detector</span><span class="w"> </span><span class="na">class=</span><span class="s">"com.github.plugin.MyDetector"</span><span class="w"> </span><span class="na">reports=</span><span class="s">"MY_BUG"</span><span class="w"> </span><span class="na">speed=</span><span class="s">"fast"</span><span class="w"> </span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p>It is also necessary to add <code class="docutils literal notranslate"><span class="pre">&lt;BugPattern&gt;</span></code>, to describe type and category of your bug pattern.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;BugPattern</span><span class="w"> </span><span class="na">type=</span><span class="s">"MY_BUG"</span><span class="w"> </span><span class="na">category=</span><span class="s">"CORRECTNESS"</span><span class="w"> </span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p>You can find <code class="docutils literal notranslate"><span class="pre">findbugs.xml</span></code> in <code class="docutils literal notranslate"><span class="pre">src/main/resources</span></code> directory of generated Maven project.</p>
+</section>
+<section id="update-messages-xml">
+<h2>Update messages.xml<a class="headerlink" href="#update-messages-xml" title="Link to this heading"></a></h2>
+<p>SpotBugs reads <code class="docutils literal notranslate"><span class="pre">messages.xml</span></code> in each plugin to construct human readable message to report detected bug.
+It also supports reading localized messages from <code class="docutils literal notranslate"><span class="pre">messages_ja.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">messages_fr.xml</span></code> and so on.</p>
+<p>You can find <code class="docutils literal notranslate"><span class="pre">messages.xml</span></code> in <code class="docutils literal notranslate"><span class="pre">src/main/resources</span></code> directory of generated Maven project.</p>
+<section id="update-message-of-detector">
+<h3>Update message of Detector<a class="headerlink" href="#update-message-of-detector" title="Link to this heading"></a></h3>
+<p>In <code class="docutils literal notranslate"><span class="pre">&lt;Detector&gt;</span></code> element, you can add detector’s description message. Note that it should be plain text, HTML is not supported.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;Detector</span><span class="w"> </span><span class="na">class=</span><span class="s">"com.github.plugin.MyDetector"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;Details&gt;</span>
+<span class="w">    </span>Original<span class="w"> </span>detector<span class="w"> </span>to<span class="w"> </span>detect<span class="w"> </span>MY_BUG<span class="w"> </span>bug<span class="w"> </span>pattern.
+<span class="w">  </span><span class="nt">&lt;/Details&gt;</span>
+<span class="nt">&lt;/Detector&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="update-message-of-bug-pattern">
+<h3>Update message of Bug Pattern<a class="headerlink" href="#update-message-of-bug-pattern" title="Link to this heading"></a></h3>
+<p>In <code class="docutils literal notranslate"><span class="pre">&lt;BugPattern&gt;</span></code> element, you can add bug pattern’s description message.
+There are three kinds of messages:</p>
+<dl>
+<dt>ShortDescription</dt><dd><p>Short description for bug pattern. Useful to tell its intent and character for users.
+It should be plain text, HTML is not supported.</p>
+</dd>
+<dt>LongDescription</dt><dd><p>Longer description for bug pattern.
+You can use placeholder like <code class="docutils literal notranslate"><span class="pre">{0}</span></code> (0-indexed), then added data into <a class="reference external" href="https://javadoc.io/page/com.github.spotbugs/spotbugs/latest/edu/umd/cs/findbugs/BugInstance.html">BugInstance</a> will be inserted at there.
+So this <code class="docutils literal notranslate"><span class="pre">LongDescription</span></code> is useful to tell detailed information about detected bug.</p>
+<p>It should be plain text, HTML is not supported.</p>
+</dd>
+<dt>Details</dt><dd><p>Detailed description for bug pattern. It should be HTML format, so this is useful to tell detailed specs/examples with table, list and code snippets.</p>
+</dd>
+</dl>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;BugPattern</span><span class="w"> </span><span class="na">type=</span><span class="s">"MY_BUG"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;ShortDescription&gt;</span>Explain<span class="w"> </span>bug<span class="w"> </span>pattern<span class="w"> </span>shortly.<span class="nt">&lt;/ShortDescription&gt;</span>
+<span class="w">  </span><span class="nt">&lt;LongDescription&gt;</span>
+<span class="w">    </span>Explain<span class="w"> </span>existing<span class="w"> </span>problem<span class="w"> </span>in<span class="w"> </span>code,<span class="w"> </span>and<span class="w"> </span>how<span class="w"> </span>developer<span class="w"> </span>should<span class="w"> </span>improve<span class="w"> </span>their<span class="w"> </span>implementation.
+<span class="w">  </span><span class="nt">&lt;/LongDescription&gt;</span>
+<span class="w">  </span><span class="nt">&lt;Details&gt;</span>
+<span class="w">    </span><span class="cp">&lt;![CDATA[</span>
+<span class="cp">      &lt;p&gt;Explain existing problem in code, and how developer should improve their implementation.&lt;/p&gt;</span>
+<span class="cp">    ]]&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/Details&gt;</span>
+<span class="nt">&lt;/BugPattern&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="effort.html" class="btn btn-neutral float-left" title="Effort" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="use-plugin-on-sonarqube.html" class="btn btn-neutral float-right" title="Use SpotBugs Plugin on SonarQube" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2022, spotbugs community.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

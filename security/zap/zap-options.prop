@@ -1,0 +1,47 @@
+# ZAP options for the scan, loaded with -configfile.
+# The session cookie value changes every run, so it is set on the command line.
+
+# Do not follow logout, so the scan keeps its session
+globalexcludeurl.url_list.url(0).regex=.*/logout.*
+globalexcludeurl.url_list.url(0).description=logout
+globalexcludeurl.url_list.url(0).enabled=true
+
+# Send the logged-in session cookie on every request
+replacer.full_list(0).description=auth
+replacer.full_list(0).enabled=true
+replacer.full_list(0).matchtype=REQ_HEADER
+replacer.full_list(0).matchstr=Cookie
+replacer.full_list(0).regex=false
+
+# Valid values for the numeric fields of Part 1.3 and Add Book (Part 2.2: help the tool).
+# With ZAP's default text value the query fails, and the error page hides the XSS.
+formhandler.fields.field(0).fieldId=v_pricemin
+formhandler.fields.field(0).value=1
+formhandler.fields.field(0).enabled=true
+formhandler.fields.field(1).fieldId=v_pricemax
+formhandler.fields.field(1).value=100
+formhandler.fields.field(1).enabled=true
+formhandler.fields.field(2).fieldId=v_sp_start_year
+formhandler.fields.field(2).value=1990
+formhandler.fields.field(2).enabled=true
+formhandler.fields.field(3).fieldId=v_sp_end_year
+formhandler.fields.field(3).value=2030
+formhandler.fields.field(3).enabled=true
+formhandler.fields.field(4).fieldId=c_pricemin
+formhandler.fields.field(4).value=1
+formhandler.fields.field(4).enabled=true
+formhandler.fields.field(5).fieldId=c_pricemax
+formhandler.fields.field(5).value=100
+formhandler.fields.field(5).enabled=true
+formhandler.fields.field(6).fieldId=c_sp_start_year
+formhandler.fields.field(6).value=1990
+formhandler.fields.field(6).enabled=true
+formhandler.fields.field(7).fieldId=c_sp_end_year
+formhandler.fields.field(7).value=2030
+formhandler.fields.field(7).enabled=true
+formhandler.fields.field(8).fieldId=v_price
+formhandler.fields.field(8).value=10
+formhandler.fields.field(8).enabled=true
+formhandler.fields.field(9).fieldId=c_price
+formhandler.fields.field(9).value=10
+formhandler.fields.field(9).enabled=true

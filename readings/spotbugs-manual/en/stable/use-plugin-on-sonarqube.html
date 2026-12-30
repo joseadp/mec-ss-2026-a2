@@ -1,0 +1,196 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Use SpotBugs Plugin on SonarQube &mdash; spotbugs 4.10.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=38071685" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=caf6e356"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="SpotBugs FAQ" href="faq.html" />
+    <link rel="prev" title="Implement SpotBugs plugin" href="implement-plugin.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="spotbugs" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/use-plugin-on-sonarqube.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            spotbugs
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#requirements">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installing.html">Installing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running SpotBugs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Using the SpotBugs GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Using the SpotBugs Eclipse plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ant.html">Using the SpotBugs Ant task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maven.html">Using the SpotBugs Maven Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gradle.html">Using the SpotBugs Gradle Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html">Filter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysisprops.html">Analysis Properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="effort.html">Effort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="implement-plugin.html">Implement SpotBugs plugin</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Use SpotBugs Plugin on SonarQube</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#create-maven-project">Create Maven Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#generate-rules-xml">Generate rules.xml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#update-rulesdefinition-java">Update RulesDefinition.java</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#update-plugin-java">Update Plugin.java</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#deploy-onto-sonarqube">Deploy onto SonarQube</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">SpotBugs FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">SpotBugs Links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bugDescriptions.html">Bug descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detectors.html">Detectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Guide for migration from SpotBugs 3.1 to 4.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html#guide-for-migration-from-findbugs-3-0-to-spotbugs-3-1">Guide for migration from FindBugs 3.0 to SpotBugs 3.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annotations.html">Annotations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">spotbugs</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Use SpotBugs Plugin on SonarQube</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/use-plugin-on-sonarqube.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="use-spotbugs-plugin-on-sonarqube">
+<h1>Use SpotBugs Plugin on SonarQube<a class="headerlink" href="#use-spotbugs-plugin-on-sonarqube" title="Link to this heading"></a></h1>
+<p><a class="reference external" href="https://github.com/spotbugs/sonar-findbugs">The SpotBugs SonarQube Plugin</a> uses major SpotBugs plugins such as <a class="reference external" href="https://fb-contrib.sourceforge.net/">fb-contrib</a> and <a class="reference external" href="https://h3xstream.github.io/find-sec-bugs/">Find Security Bugs</a>. However, if you want to use another SpotBugs plugin, you need to build your own SonarQube plugin. For detailed requirements on SonarQube plugins, see <a class="reference external" href="https://docs.sonarsource.com/sonarqube-server/extension-guide/developing-a-plugin/plugin-basics">the SonarQube official guidelines</a>.</p>
+<section id="create-maven-project">
+<h2>Create Maven Project<a class="headerlink" href="#create-maven-project" title="Link to this heading"></a></h2>
+<p>Follow the interaction in the <a class="reference external" href="https://docs.sonarsource.com/sonarqube-server/extension-guide/developing-a-plugin/plugin-basics">SonarQube official guidelines</a>.
+It is recommended to use sub-modules, to manage both the SpotBugs plugin and the SonarQube plugin in one project. You can refer to <a class="reference external" href="https://github.com/KengoTODA/guava-helper-for-java-8/tree/master/sonarqube-plugin">this module</a> as an example.</p>
+<p>You also need to configure the <code class="docutils literal notranslate"><span class="pre">sonar-packaging-maven-plugin</span></code>, to make your plugin depend on <a class="reference external" href="https://github.com/spotbugs/sonar-findbugs">the SpotBugs SonarQube Plugin</a>. For instance, if you’re using SonarQube 6.7 LTS, your plugin requires SpotBugs SonarQube Plugin version 3.7, so your configuration should be like below:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;configuration&gt;</span>
+<span class="w">  </span><span class="nt">&lt;basePlugin&gt;</span>findbugs<span class="nt">&lt;/basePlugin&gt;</span>
+<span class="w">  </span><span class="nt">&lt;requirePlugins&gt;</span>findbugs:3.7<span class="nt">&lt;/requirePlugins&gt;</span>
+<span class="w">  </span>...
+<span class="nt">&lt;/configuration&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="generate-rules-xml">
+<h2>Generate rules.xml<a class="headerlink" href="#generate-rules-xml" title="Link to this heading"></a></h2>
+<p>SonarQube doesn’t understand the Bug Pattern metadata provided for SpotBugs, so we need to convert <code class="docutils literal notranslate"><span class="pre">findbugs.xml</span></code> and <code class="docutils literal notranslate"><span class="pre">messages.xml</span></code> to the SonarQube format named <code class="docutils literal notranslate"><span class="pre">rules.xml</span></code>.</p>
+<p>If your SpotBugs plugin isn’t complex, you can simply introduce <a class="reference external" href="https://github.com/KengoTODA/sonarqube-rule-xml-generator">the SonarQube rule xml generator Maven Plugin</a> to generate <code class="docutils literal notranslate"><span class="pre">rules.xml</span></code>. Follow <a class="reference external" href="https://github.com/KengoTODA/sonarqube-rule-xml-generator#how-to-use">the interaction described in its README</a>.</p>
+</section>
+<section id="update-rulesdefinition-java">
+<h2>Update RulesDefinition.java<a class="headerlink" href="#update-rulesdefinition-java" title="Link to this heading"></a></h2>
+<p>Your <code class="docutils literal notranslate"><span class="pre">SonarQubeRulesDefinition.java</span></code> should load the generated <code class="docutils literal notranslate"><span class="pre">rules.xml</span></code> to the FindBugs repository.</p>
+<p>When you create a <code class="docutils literal notranslate"><span class="pre">NewRepository</span></code> instance, use <code class="docutils literal notranslate"><span class="pre">FindbugsRulesDefinition.REPOSITORY_KEY</span></code> as the repository key, and do _not_ rename it by calling <code class="docutils literal notranslate"><span class="pre">NewRepository#setName(String)</span></code>. It is necessary to fulfill the requirement from <a class="reference external" href="https://github.com/SonarSource/sonarqube/blob/6.7.4/sonar-plugin-api/src/main/java/org/sonar/api/server/rule/RulesDefinition.java#L393-L395">SonarQube API</a>. Here is an example:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="nd">@Override</span>
+<span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">define</span><span class="p">(</span><span class="n">Context</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">NewRepository</span><span class="w"> </span><span class="n">repository</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">context</span><span class="p">.</span><span class="na">createRepository</span><span class="p">(</span><span class="n">FindbugsRulesDefinition</span><span class="p">.</span><span class="na">REPOSITORY_KEY</span><span class="p">,</span><span class="w"> </span><span class="n">Java</span><span class="p">.</span><span class="na">KEY</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">RulesDefinitionXmlLoader</span><span class="w"> </span><span class="n">ruleLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">RulesDefinitionXmlLoader</span><span class="p">();</span>
+<span class="w">  </span><span class="n">ruleLoader</span><span class="p">.</span><span class="na">load</span><span class="p">(</span>
+<span class="w">      </span><span class="n">repository</span><span class="p">,</span>
+<span class="w">      </span><span class="n">getClass</span><span class="p">().</span><span class="na">getResourceAsStream</span><span class="p">(</span>
+<span class="w">          </span><span class="s">"/path/to/rules.xml"</span><span class="p">),</span>
+<span class="w">      </span><span class="s">"UTF-8"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">repository</span><span class="p">.</span><span class="na">done</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="update-plugin-java">
+<h2>Update Plugin.java<a class="headerlink" href="#update-plugin-java" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Plugin.java</span></code> should be a simple implementation that just loads your <code class="docutils literal notranslate"><span class="pre">RulesDefinition</span></code> class. Here is an example:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="nd">@Override</span>
+<span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">define</span><span class="p">(</span><span class="n">Context</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">context</span><span class="p">.</span><span class="na">addExtensions</span><span class="p">(</span><span class="n">Arrays</span><span class="p">.</span><span class="na">asList</span><span class="p">(</span><span class="n">SonarQubeRulesDefinition</span><span class="p">.</span><span class="na">class</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="deploy-onto-sonarqube">
+<h2>Deploy onto SonarQube<a class="headerlink" href="#deploy-onto-sonarqube" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mvn</span> <span class="pre">package</span></code> will generate a <code class="docutils literal notranslate"><span class="pre">.jar</span></code> file that works as a SonarQube plugin. Follow <a class="reference external" href="https://docs.sonarsource.com/sonarqube-server/extension-guide/developing-a-plugin/plugin-basics">the SonarQube official guidelines</a> to deploy it onto SonarQube.</p>
+<p>Note that you need to enable new rules manually in your SonarQube profile, or newly added rules will not be used at analysis.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="implement-plugin.html" class="btn btn-neutral float-left" title="Implement SpotBugs plugin" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="faq.html" class="btn btn-neutral float-right" title="SpotBugs FAQ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2022, spotbugs community.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

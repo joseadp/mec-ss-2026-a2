@@ -1,0 +1,76 @@
+name: Semgrep static analysis
+
+# Part 2.1: static analysis tool (Semgrep CE) integrated into CI.
+# Findings are expected (the assignment ships intentional "VULN" code),
+# so findings never fail the job; only real Semgrep errors do.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    container:
+      # Pinned Semgrep CE version (no account/token required).
+      image: semgrep/semgrep:1.189.0@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Run Semgrep scan
+        # Exit codes: 0 = clean, 1 = findings (kept, job passes),
+        # >= 2 = real Semgrep errors (job fails).
+        run: |
+          set +e
+          semgrep scan \
+            --config p/python \
+            --config p/default \
+            --config p/flask \
+            --config p/sql-injection \
+            --config p/xss \
+            --config p/secrets \
+            --metrics=off \
+            --json --output semgrep-results.json \
+            python/
+          json_code=$?
+          semgrep scan \
+            --config p/python \
+            --config p/default \
+            --config p/flask \
+            --config p/sql-injection \
+            --config p/xss \
+            --config p/secrets \
+            --metrics=off \
+            --sarif --output semgrep-results.sarif \
+            python/
+          sarif_code=$?
+          set -e
+          echo "semgrep exit codes: json=$json_code, sarif=$sarif_code"
+          if [ "$json_code" -gt 1 ] || [ "$sarif_code" -gt 1 ]; then
+            echo "Semgrep reported real errors" >&2
+            exit 1
+          fi
+
+      - name: Upload results as workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: semgrep-results
+          path: |
+            semgrep-results.json
+            semgrep-results.sarif
+          if-no-files-found: error
+
+      # The repo is public, so GitHub code scanning is available (free).
+      - name: Upload SARIF to GitHub code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: semgrep-results.sarif

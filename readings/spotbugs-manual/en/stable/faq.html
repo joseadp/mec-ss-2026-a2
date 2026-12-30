@@ -1,0 +1,207 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpotBugs FAQ &mdash; spotbugs 4.10.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=38071685" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=caf6e356"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="SpotBugs Links" href="links.html" />
+    <link rel="prev" title="Use SpotBugs Plugin on SonarQube" href="use-plugin-on-sonarqube.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="spotbugs" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/faq.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            spotbugs
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#requirements">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installing.html">Installing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running SpotBugs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Using the SpotBugs GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Using the SpotBugs Eclipse plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ant.html">Using the SpotBugs Ant task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maven.html">Using the SpotBugs Maven Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gradle.html">Using the SpotBugs Gradle Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html">Filter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysisprops.html">Analysis Properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="effort.html">Effort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="implement-plugin.html">Implement SpotBugs plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-plugin-on-sonarqube.html">Use SpotBugs Plugin on SonarQube</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">SpotBugs FAQ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#q1-i-m-getting-java-lang-unsupportedclassversionerror-when-i-try-to-run-spotbugs">Q1: I’m getting java.lang.UnsupportedClassVersionError when I try to run SpotBugs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#q2-spotbugs-is-running-out-of-memory-or-is-taking-a-long-time-to-finish">Q2: SpotBugs is running out of memory, or is taking a long time to finish</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#q3-what-is-the-auxiliary-classpath-why-should-i-specify-it">Q3: What is the “auxiliary classpath”? Why should I specify it?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#q4-the-eclipse-plugin-doesn-t-load">Q4: The Eclipse plugin doesn’t load</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#q5-i-m-getting-a-lot-of-false-os-and-odr-warnings">Q5: I’m getting a lot of false “OS” and “ODR” warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#q6-the-eclipse-plugin-loads-but-doesn-t-work-correctly">Q6: The Eclipse plugin loads, but doesn’t work correctly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#q7-where-is-the-maven-plugin-for-spotbugs">Q7: Where is the Maven plugin for SpotBugs?</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">SpotBugs Links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bugDescriptions.html">Bug descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detectors.html">Detectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Guide for migration from SpotBugs 3.1 to 4.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html#guide-for-migration-from-findbugs-3-0-to-spotbugs-3-1">Guide for migration from FindBugs 3.0 to SpotBugs 3.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annotations.html">Annotations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">spotbugs</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">SpotBugs FAQ</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/faq.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="spotbugs-faq">
+<h1>SpotBugs FAQ<a class="headerlink" href="#spotbugs-faq" title="Link to this heading"></a></h1>
+<p>This document contains answers to frequently asked questions about SpotBugs.
+If you just want general information about SpotBugs, have a look at the manual.</p>
+<section id="q1-i-m-getting-java-lang-unsupportedclassversionerror-when-i-try-to-run-spotbugs">
+<h2>Q1: I’m getting java.lang.UnsupportedClassVersionError when I try to run SpotBugs<a class="headerlink" href="#q1-i-m-getting-java-lang-unsupportedclassversionerror-when-i-try-to-run-spotbugs" title="Link to this heading"></a></h2>
+<p>SpotBugs requires JRE11 or later to run.
+If you use an earlier version, you will see an exception error message similar to the following:</p>
+<blockquote>
+<div><p>Exception in thread “main” java.lang.UnsupportedClassVersionError:
+edu/umd/cs/findbugs/gui/FindBugsFrame (Unsupported major.minor version 52.0)</p>
+</div></blockquote>
+<p>The solution is to upgrade to JRE11 or later.</p>
+</section>
+<section id="q2-spotbugs-is-running-out-of-memory-or-is-taking-a-long-time-to-finish">
+<h2>Q2: SpotBugs is running out of memory, or is taking a long time to finish<a class="headerlink" href="#q2-spotbugs-is-running-out-of-memory-or-is-taking-a-long-time-to-finish" title="Link to this heading"></a></h2>
+<p>In general, SpotBugs requires lots of memory and a relatively fast CPU.
+For large applications, 1024M or more of heap space may be required.</p>
+<p>By default, SpotBugs allocates 768M of heap space.
+You can increase this using the <code class="docutils literal notranslate"><span class="pre">-maxHeap</span> <span class="pre">n</span></code> option, where n is the number of megabytes of heap space to allocate.</p>
+</section>
+<section id="q3-what-is-the-auxiliary-classpath-why-should-i-specify-it">
+<h2>Q3: What is the “auxiliary classpath”? Why should I specify it?<a class="headerlink" href="#q3-what-is-the-auxiliary-classpath-why-should-i-specify-it" title="Link to this heading"></a></h2>
+<p>Many important facts about a Java class require information about the classes that it references. For example:</p>
+<ul class="simple">
+<li><p>What other classes and interfaces the class inherits from</p></li>
+<li><p>What exceptions can be thrown by methods in external classes and interfaces</p></li>
+</ul>
+<p>The “auxiliary classpath” is a list of Jar files, directories, and class files containing classes that are used by the code you want SpotBugs to analyze, but should not themselves be analyzed by SpotBugs.</p>
+<p>If SpotBugs doesn’t have complete information about referenced classes, it will not be able to produce results that are as accurate as possible.
+For example, having a complete repository of referenced classes allows SpotBugs to prune control flow information so it can concentrate on paths through methods that are most likely to be feasible at runtime.
+Also, some bug detectors (such as the suspicious reference comparison detector) rely on being able to perform type inference, which requires complete type hierarchy information.</p>
+<p>For these reasons, we strongly recommend that you completely specify the auxiliary classpath when you run SpotBugs.
+You can do this by using the <code class="docutils literal notranslate"><span class="pre">-auxclasspath</span></code> command line option, or the “Classpath entries” list in the GUI project editor dialog.</p>
+<p>If SpotBugs cannot find a class referenced by your application, it will print out a message when the analysis completes, specifying the classes that were missing.
+You should modify the auxiliary classpath to specify how to find the missing classes, and then run SpotBugs again.</p>
+</section>
+<section id="q4-the-eclipse-plugin-doesn-t-load">
+<h2>Q4: The Eclipse plugin doesn’t load<a class="headerlink" href="#q4-the-eclipse-plugin-doesn-t-load" title="Link to this heading"></a></h2>
+<p>The symptom of this problem is that Eclipse fails to load the SpotBugs UI plugin with the message:</p>
+<blockquote>
+<div><p>Plug-in “edu.umd.cs.findbugs.plugin.eclipse” was disabled due to missing or disabled prerequisite plug-in “org.eclipse.ui.ide”</p>
+</div></blockquote>
+<p>The reason for this problem is that the Eclipse plugin distributed with SpotBugs does not work with older 3.x versions of Eclipse.
+Please use Eclipse Neon (version 4.6) or newer.</p>
+</section>
+<section id="q5-i-m-getting-a-lot-of-false-os-and-odr-warnings">
+<h2>Q5: I’m getting a lot of false “OS” and “ODR” warnings<a class="headerlink" href="#q5-i-m-getting-a-lot-of-false-os-and-odr-warnings" title="Link to this heading"></a></h2>
+<p>By default, SpotBugs assumes that any method invocation can throw an unchecked runtime exception.
+As a result, it may assume that an unchecked exception thrown out of the method could bypass a call to a <code class="docutils literal notranslate"><span class="pre">close()</span></code> method for a stream or database resource.</p>
+<p>You can use the <code class="docutils literal notranslate"><span class="pre">-workHard</span></code> command line argument or the <code class="docutils literal notranslate"><span class="pre">findbugs.workHard</span></code> boolean analysis property to make SpotBugs work harder to prune unlikely exception edges.
+This generally reduces the number of false warnings, at the expense of slowing down the analysis.</p>
+</section>
+<section id="q6-the-eclipse-plugin-loads-but-doesn-t-work-correctly">
+<span id="faq6"></span><h2>Q6: The Eclipse plugin loads, but doesn’t work correctly<a class="headerlink" href="#q6-the-eclipse-plugin-loads-but-doesn-t-work-correctly" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Make sure the Java code you trying to analyze is built properly and has no classpath or compile errors.</p></li>
+<li><p>Make sure the project and workspace SpotBugs settings are valid. In doubt, revert them to defaults.</p></li>
+<li><p>Make sure the Error log view does not show errors.</p></li>
+</ul>
+</section>
+<section id="q7-where-is-the-maven-plugin-for-spotbugs">
+<h2>Q7: Where is the Maven plugin for SpotBugs?<a class="headerlink" href="#q7-where-is-the-maven-plugin-for-spotbugs" title="Link to this heading"></a></h2>
+<p>The Maven Plugin for SpotBugs may be found <a class="reference external" href="https://github.com/spotbugs/spotbugs-maven-plugin/">here</a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="use-plugin-on-sonarqube.html" class="btn btn-neutral float-left" title="Use SpotBugs Plugin on SonarQube" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="links.html" class="btn btn-neutral float-right" title="SpotBugs Links" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2022, spotbugs community.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

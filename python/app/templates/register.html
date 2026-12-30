@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DDSS PA2 - Register</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        {% include "_nav.html" %}
+        <div align="center">
+
+            <h1>Design and Development of Secure Software</h1>
+            <h2>Practical Assignment #2 - User Registration</h2>
+            <br>
+
+            {% if error %}
+                <p style="color: red;"><b>{{ error }}</b></p>
+            {% endif %}
+
+            <form action="/sign_up" method="POST">
+                <table border="1" cellpadding="1" style="width: 300px; background-color:#f1f1f1">
+                    <thead>
+                        <tr>
+                            <th colspan="2">
+                                <b>Register (secure)</b><br>
+                                <small style="font-weight: normal; color: #555;">Password: more than 8 characters, at least one special character, and must match the repeat field.</small>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><label>Username</label></td>
+                            <td><input type="text" placeholder="Enter Username" name="username" maxlength="16" required></td>
+                        </tr>
+                        <tr>
+                            <td><label>Password</label></td>
+                            <td><input type="password" placeholder="Enter Password" name="password" id="password"
+                                       pattern="(?=.*[^A-Za-z0-9]).{9,}"
+                                       title="More than 8 characters and at least one special character" required></td>
+                        </tr>
+                        <tr>
+                            <td><label>Repeat password</label></td>
+                            <td><input type="password" placeholder="Repeat Password" name="confirm_password" id="confirm_password" required></td>
+                        </tr>
+                        <tr>
+                            <td align="right" colspan="2"><button type="submit">Register</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </form>
+
+            <br>
+            Already have an account? <a href="/sign_in">Log in</a>
+
+        </div>
+
+        <script>
+            document.querySelector('form').addEventListener('submit', function (e) {
+                var p = document.getElementById('password').value;
+                var c = document.getElementById('confirm_password').value;
+                if (p !== c) {
+                    e.preventDefault();
+                    alert('Passwords do not match.');
+                }
+            });
+        </script>
+    </body>
+</html>

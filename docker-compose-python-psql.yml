@@ -17,6 +17,8 @@ services:
   web:
     build: ./python
     container_name: web
+    env_file:
+      - .env
     volumes:
       - "./python/app:/app"
     expose:

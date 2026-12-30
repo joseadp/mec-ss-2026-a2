@@ -1,0 +1,32 @@
+{# Output box with the user's last messages, shown after a submit. raw=True skips escaping (vulnerable version) #}
+{% macro output_box(messages, raw=False) %}
+    {% if messages is defined %}
+    <table  style="width: 500px{% if not raw %} ; background-color:#f1f1f1{% endif %}" border="1" cellpadding="1" >
+        <thead>
+            <tr>
+                <th><b>Output Box ({% if raw %}Vulnerable{% else %}Correct{% endif %} Form) - last {{ messages|length }} submissions</b></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if messages %}
+                {% for message in messages %}
+                    <tr>
+                        {% if raw %}
+                            <!-- VULN: stored text rendered unescaped, so a submission like
+                                 <script>window.alert('Is it?')</script> executes on page load (stored XSS) -->
+                            <td>{{ message|safe }}</td>
+                        {% else %}
+                            <!-- Autoescaped by Jinja: stored text is displayed, never executed -->
+                            <td>{{ message }}</td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td><em>No submissions yet.</em></td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+    {% endif %}
+{% endmacro %}

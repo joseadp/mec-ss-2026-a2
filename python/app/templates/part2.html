@@ -9,11 +9,11 @@
     =========================================
 
       Department of Informatics Engineering
-              University of Coimbra          
-   
+              University of Coimbra         
+
     Prof. Marco Vieira <mvieira@dei.uc.pt>
     Prof. Nuno Antunes <nmsa@dei.uc.pt>
-   
+
 -->
 <html>
     <head>
@@ -28,6 +28,8 @@
         -->
     </head>
     <body>
+        {% include "_nav.html" %}
+        {% from "part2/results.html" import output_box %}
         <div align="center">
 
             <h1>Design and Development of Secure Software</h1>
@@ -42,88 +44,17 @@
             <br>
 
 
-            <form action="/part2_vulnerable">
-                <table  style="width: 500px ; background-color:#f1f1f1" border="1" cellpadding="1" >
-                    <thead>
-                        <tr>
-                            <th>
-                                <b>Part 2.0 - Vulnerable Form</b>
-
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><textarea style="width: 100%; height: 100px" placeholder="Enter Text" name="v_text" required>
-                                </textarea>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right"><button type="submit">Submit</button></td>
-                        </tr>
-                    </tbody>
-                </table>
-
-            </form> 
+            {% include "part2/vulnerable_form.html" %}
 
             <br>
             <br>
 
-            <form action="/part2_correct">
-                <table  style="width: 500px ; background-color:#f19191" border="1" cellpadding="1" >
-                    <thead>
-                        <tr>
-                            <th><b>Part 2.1 - Correct Form</b></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><textarea style="width: 100%; height: 100px" placeholder="Enter Text" name="c_text" required> </textarea>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right"><button type="submit">Submit</button></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </form> 
+            {% include "part2/secure_form.html" %}
 
             <br>
             <br>
 
-            <table  style="width: 500px" border="1" cellpadding="1" >
-                <thead>
-                    <tr>
-                        <th><b>Output Box</b></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <em>You should print the text here. Some examples below. 
-                                These examples should be replaced by the information you obtain from the database.</em>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            Vulnerable: Hi! I wrote this message using Vulnerable Form.
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            Correct: OMG! This form is so correct!!!
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            Vulnerable: Oh really?
-                            <script>
-                                window.alert('Is it?');
-                            </script>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            {{ output_box(messages, raw) }}
         </div>
     </body>
 </html>

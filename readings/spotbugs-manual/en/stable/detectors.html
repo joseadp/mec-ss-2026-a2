@@ -1,0 +1,1882 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detectors &mdash; spotbugs 4.10.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=38071685" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=caf6e356"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Guide for migration from SpotBugs 3.1 to 4.0" href="migration.html" />
+    <link rel="prev" title="Bug descriptions" href="bugDescriptions.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="spotbugs" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/detectors.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            spotbugs
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#requirements">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installing.html">Installing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running SpotBugs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Using the SpotBugs GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Using the SpotBugs Eclipse plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ant.html">Using the SpotBugs Ant task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maven.html">Using the SpotBugs Maven Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gradle.html">Using the SpotBugs Gradle Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html">Filter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysisprops.html">Analysis Properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="effort.html">Effort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="implement-plugin.html">Implement SpotBugs plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-plugin-on-sonarqube.html">Use SpotBugs Plugin on SonarQube</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">SpotBugs FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">SpotBugs Links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bugDescriptions.html">Bug descriptions</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Detectors</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#standard-detectors">Standard detectors</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overridingmethodsmustinvokesuperdetector">OverridingMethodsMustInvokeSuperDetector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findroughconstants">FindRoughConstants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#synchronizeandnullcheckfield">SynchronizeAndNullCheckField</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#initializenonnullfieldsinconstructor">InitializeNonnullFieldsInConstructor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#booleanreturnnull">BooleanReturnNull</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#optionalreturnnull">OptionalReturnNull</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#confusionbetweeninheritedandoutermethod">ConfusionBetweenInheritedAndOuterMethod</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#synchronizationonsharedbuiltinconstant">SynchronizationOnSharedBuiltinConstant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#noteunconditionalparamderefs">NoteUnconditionalParamDerefs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#synchronizeonclassliteralnotgetclass">SynchronizeOnClassLiteralNotGetClass</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#infiniterecursiveloop">InfiniteRecursiveLoop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#infiniteloop">InfiniteLoop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#volatileusage">VolatileUsage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#inheritanceunsafegetresource">InheritanceUnsafeGetResource</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#doinsidedoprivileged">DoInsideDoPrivileged</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hugesharedstringconstants">HugeSharedStringConstants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#finalizernullsfields">FinalizerNullsFields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mutableenum">MutableEnum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#inconsistentannotations">InconsistentAnnotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#repeatedconditionals">RepeatedConditionals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#redundantconditions">RedundantConditions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#formatstringchecker">FormatStringChecker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dateformatstringchecker">DateFormatStringChecker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lostloggerduetoweakreference">LostLoggerDueToWeakReference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#equalsoperandshouldhaveclasscompatiblewiththis">EqualsOperandShouldHaveClassCompatibleWithThis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#checkimmutableannotation">CheckImmutableAnnotation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dontcatchillegalmonitorstateexception">DontCatchIllegalMonitorStateException</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cloneidiom">CloneIdiom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#comparatoridiom">ComparatorIdiom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findfieldselfassignment">FindFieldSelfAssignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findselfcomparison">FindSelfComparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findselfcomparison2">FindSelfComparison2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#droppedexception">DroppedException</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#loadofknownnullvalue">LoadOfKnownNullValue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dumbmethodinvocations">DumbMethodInvocations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#urlproblems">URLProblems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dumbmethods">DumbMethods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#numberconstructor">NumberConstructor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findsqlinjection">FindSqlInjection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#finddoublecheck">FindDoubleCheck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findfinalizeinvocations">FindFinalizeInvocations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findhemismatch">FindHEmismatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#overridingequalsnotsymmetrical">OverridingEqualsNotSymmetrical</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findnakednotify">FindNakedNotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findreturnref">FindReturnRef</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findruninvocations">FindRunInvocations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#switchfallthrough">SwitchFallthrough</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findspinloop">FindSpinLoop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findnonshortcircuit">FindNonShortCircuit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findtwolockwait">FindTwoLockWait</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findunconditionalwait">FindUnconditionalWait</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#finduninitializedget">FindUninitializedGet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dontuseenum">DontUseEnum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findunsyncget">FindUnsyncGet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#initializationchain">InitializationChain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#iteratoridioms">IteratorIdioms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#preferzerolengtharrays">PreferZeroLengthArrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#synchronizingoncontentsoffieldtoprotectfield">SynchronizingOnContentsOfFieldToProtectField</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mutablelock">MutableLock</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#finduselessobjects">FindUselessObjects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mutablestaticfields">MutableStaticFields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#naming">Naming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#readreturnshouldbechecked">ReadReturnShouldBeChecked</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#serializableidiom">SerializableIdiom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#startinconstructor">StartInConstructor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findbadforloop">FindBadForLoop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#explicitserialization">ExplicitSerialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unreadfields">UnreadFields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#waitinloop">WaitInLoop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findcomparatorproblems">FindComparatorProblems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findnullderef">FindNullDeref</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findnullderefsinvolvingnonshortcircuitevaluation">FindNullDerefsInvolvingNonShortCircuitEvaluation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findopenstream">FindOpenStream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#finduselesscontrolflow">FindUselessControlFlow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findunreleasedlock">FindUnreleasedLock</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findrefcomparison">FindRefComparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findmismatchedwaitornotify">FindMismatchedWaitOrNotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findemptysynchronizedblock">FindEmptySynchronizedBlock</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findinconsistentsync2">FindInconsistentSync2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findlocalselfassignment2">FindLocalSelfAssignment2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#incompatmask">IncompatMask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lazyinit">LazyInit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findjsr166lockmonitorenter">FindJSR166LockMonitorenter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#finduncalledprivatemethods">FindUncalledPrivateMethods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uncallablemethodofanonymousclass">UncallableMethodOfAnonymousClass</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#stringconcatenation">StringConcatenation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#invalidjunittest">InvalidJUnitTest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#badlyoverriddenadapter">BadlyOverriddenAdapter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#badresultsetaccess">BadResultSetAccess</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#superfluousinstanceof">SuperfluousInstanceOf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#suspiciousthreadinterrupted">SuspiciousThreadInterrupted</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#finddeadlocalstores">FindDeadLocalStores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findmaskedfields">FindMaskedFields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#wrongmapiterator">WrongMapIterator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#instantiatestaticclass">InstantiateStaticClass</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#runtimeexceptioncapture">RuntimeExceptionCapture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dontcatchnullpointerexception">DontCatchNullPointerException</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findfloatequality">FindFloatEquality</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findunsatisfiedobligation">FindUnsatisfiedObligation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unnecessarymath">UnnecessaryMath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#redundantinterfaces">RedundantInterfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#multithreadedinstanceaccess">MultithreadedInstanceAccess</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#baduseofreturnvalue">BadUseOfReturnValue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#methodreturncheck">MethodReturnCheck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#idivresultcasttodouble">IDivResultCastToDouble</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findbadcast2">FindBadCast2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#finduseofnonserializablevalue">FindUseOfNonSerializableValue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#badsyntaxforregularexpression">BadSyntaxForRegularExpression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#varargsproblems">VarArgsProblems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findpuzzlers">FindPuzzlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#intcast2longasinstant">IntCast2LongAsInstant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findsleepwithlockheld">FindSleepWithLockHeld</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#duplicatebranches">DuplicateBranches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#xmlfactorybypass">XMLFactoryBypass</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#confusedinheritance">ConfusedInheritance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#questionablebooleanassignment">QuestionableBooleanAssignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#appendingtoanobjectoutputstream">AppendingToAnObjectOutputStream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findunrelatedtypesingenericcontainer">FindUnrelatedTypesInGenericContainer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#staticcalendardetector">StaticCalendarDetector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#checktypequalifiers">CheckTypeQualifiers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#crosssitescripting">CrossSiteScripting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dontignoreresultofputifabsent">DontIgnoreResultOfPutIfAbsent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#readofinstancefieldinmethodinvokedbyconstructorinsuperclass">ReadOfInstanceFieldInMethodInvokedByConstructorInSuperclass</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#atomicityproblem">AtomicityProblem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resourceinmultiplethreadsdetector">ResourceInMultipleThreadsDetector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#defaultencodingdetector">DefaultEncodingDetector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#checkrelaxingnullnessannotation">CheckRelaxingNullnessAnnotation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dontassertinstanceofintests">DontAssertInstanceofInTests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findbadendofstreamcheck">FindBadEndOfStreamCheck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reflectionincreaseaccessibility">ReflectionIncreaseAccessibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findoverridablemethodcall">FindOverridableMethodCall</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#constructorthrow">ConstructorThrow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findinstancelockonsharedstaticdata">FindInstanceLockOnSharedStaticData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dontusefloatsasloopcounters">DontUseFloatsAsLoopCounters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#throwingexceptions">ThrowingExceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#permissionssuper">PermissionsSuper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findpotentialsecuritycheckbasedonuntrustedsource">FindPotentialSecurityCheckBasedOnUntrustedSource</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findassertionswithsideeffects">FindAssertionsWithSideEffects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findpublicattributes">FindPublicAttributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findvulnerablesecuritycheckmethods">FindVulnerableSecurityCheckMethods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findargumentassertions">FindArgumentAssertions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unnecessaryenvusage">UnnecessaryEnvUsage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#multipleinstantiationsofsingletons">MultipleInstantiationsOfSingletons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findincreasedaccessibilityofmethods">FindIncreasedAccessibilityOfMethods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sharedvariableatomicitydetector">SharedVariableAtomicityDetector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findhiddenmethod">FindHiddenMethod</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unsafedetector">UnsafeDetector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findimpropersynchronization">FindImproperSynchronization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#disabled-detectors">Disabled detectors</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#emptyzipfileentry">EmptyZipFileEntry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#calltounsupportedmethod">CallToUnsupportedMethod</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#covariantarrayassignment">CovariantArrayAssignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#inefficientinitializationinsideloop">InefficientInitializationInsideLoop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#inefficientindexof">InefficientIndexOf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#inefficienttoarray">InefficientToArray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#badappletconstructor">BadAppletConstructor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findcirculardependencies">FindCircularDependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#publicsemaphores">PublicSemaphores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#inefficientmemberaccess">InefficientMemberAccess</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uselesssubclassmethod">UselessSubclassMethod</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#checkexpectedwarnings">CheckExpectedWarnings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dontreusepublicidentifiers">DontReusePublicIdentifiers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Guide for migration from SpotBugs 3.1 to 4.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html#guide-for-migration-from-findbugs-3-0-to-spotbugs-3-1">Guide for migration from FindBugs 3.0 to SpotBugs 3.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annotations.html">Annotations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">spotbugs</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Detectors</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/detectors.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="detectors">
+<h1>Detectors<a class="headerlink" href="#detectors" title="Link to this heading"></a></h1>
+<p>This document lists all detectors in SpotBugs.</p>
+<section id="standard-detectors">
+<h2>Standard detectors<a class="headerlink" href="#standard-detectors" title="Link to this heading"></a></h2>
+<p>These detectors are on by default:</p>
+<section id="overridingmethodsmustinvokesuperdetector">
+<h3>OverridingMethodsMustInvokeSuperDetector<a class="headerlink" href="#overridingmethodsmustinvokesuperdetector" title="Link to this heading"></a></h3>
+<p> Finds overriding methods that must call super.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#overriding-methods-must-invoke-super"><span class="std std-ref">CN: Super method is annotated with &#64;OverridingMethodsMustInvokeSuper, but the overriding method isn’t calling the super method. (OVERRIDING_METHODS_MUST_INVOKE_SUPER)</span></a></p></li>
+</ul>
+</section>
+<section id="findroughconstants">
+<h3>FindRoughConstants<a class="headerlink" href="#findroughconstants" title="Link to this heading"></a></h3>
+<p> Finds constants which roughly (but not precisely) equal to known values like Math.PI.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#cnt-rough-constant-value"><span class="std std-ref">CNT: Rough value of known constant found (CNT_ROUGH_CONSTANT_VALUE)</span></a></p></li>
+</ul>
+</section>
+<section id="synchronizeandnullcheckfield">
+<h3>SynchronizeAndNullCheckField<a class="headerlink" href="#synchronizeandnullcheckfield" title="Link to this heading"></a></h3>
+<p> This detector looks for a field that is synchronized on and then null checked.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#np-sync-and-null-check-field"><span class="std std-ref">NP: Synchronize and null check on the same field. (NP_SYNC_AND_NULL_CHECK_FIELD)</span></a></p></li>
+</ul>
+</section>
+<section id="initializenonnullfieldsinconstructor">
+<h3>InitializeNonnullFieldsInConstructor<a class="headerlink" href="#initializenonnullfieldsinconstructor" title="Link to this heading"></a></h3>
+<p> Finds non-null fields that are not written to in constructors.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#np-nonnull-field-not-initialized-in-constructor"><span class="std std-ref">NP: Non-null field is not initialized (NP_NONNULL_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR)</span></a></p></li>
+</ul>
+</section>
+<section id="booleanreturnnull">
+<h3>BooleanReturnNull<a class="headerlink" href="#booleanreturnnull" title="Link to this heading"></a></h3>
+<p> Looks for methods with Boolean return type that return explicit null values.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#np-boolean-return-null"><span class="std std-ref">NP: Method with Boolean return type returns explicit null (NP_BOOLEAN_RETURN_NULL)</span></a></p></li>
+</ul>
+</section>
+<section id="optionalreturnnull">
+<h3>OptionalReturnNull<a class="headerlink" href="#optionalreturnnull" title="Link to this heading"></a></h3>
+<p> Looks for methods with Optional return type that return explicit null values.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#np-optional-return-null"><span class="std std-ref">NP: Method with Optional return type returns explicit null (NP_OPTIONAL_RETURN_NULL)</span></a></p></li>
+</ul>
+</section>
+<section id="confusionbetweeninheritedandoutermethod">
+<h3>ConfusionBetweenInheritedAndOuterMethod<a class="headerlink" href="#confusionbetweeninheritedandoutermethod" title="Link to this heading"></a></h3>
+<p> Looks for potential confusion between inherited and outer methods.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ia-ambiguous-invocation-of-inherited-or-outer-method"><span class="std std-ref">IA: Potentially ambiguous invocation of either an inherited or outer method (IA_AMBIGUOUS_INVOCATION_OF_INHERITED_OR_OUTER_METHOD)</span></a></p></li>
+</ul>
+</section>
+<section id="synchronizationonsharedbuiltinconstant">
+<h3>SynchronizationOnSharedBuiltinConstant<a class="headerlink" href="#synchronizationonsharedbuiltinconstant" title="Link to this heading"></a></h3>
+<p> This detector looks for synchronization on a shared built-in constant (such as a String).</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#dl-synchronization-on-boolean"><span class="std std-ref">DL: Synchronization on Boolean (DL_SYNCHRONIZATION_ON_BOOLEAN)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dl-synchronization-on-boxed-primitive"><span class="std std-ref">DL: Synchronization on boxed primitive (DL_SYNCHRONIZATION_ON_BOXED_PRIMITIVE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dl-synchronization-on-interned-string"><span class="std std-ref">DL: Synchronization on interned String (DL_SYNCHRONIZATION_ON_INTERNED_STRING)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dl-synchronization-on-shared-constant"><span class="std std-ref">DL: Synchronization on String literal (DL_SYNCHRONIZATION_ON_SHARED_CONSTANT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dl-synchronization-on-unshared-boxed-primitive"><span class="std std-ref">DL: Synchronization on boxed primitive values (DL_SYNCHRONIZATION_ON_UNSHARED_BOXED_PRIMITIVE)</span></a></p></li>
+</ul>
+</section>
+<section id="noteunconditionalparamderefs">
+<h3>NoteUnconditionalParamDerefs<a class="headerlink" href="#noteunconditionalparamderefs" title="Link to this heading"></a></h3>
+<p>
+Analyze all methods in the application to determine which
+dereference parameters unconditionally.  This information is used in
+a later analysis pass to find call sites where null values may
+be passed to those methods.
+</p>
+<p>
+This is a slow detector.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#np-equals-should-handle-null-argument"><span class="std std-ref">NP: equals() method does not check for null argument (NP_EQUALS_SHOULD_HANDLE_NULL_ARGUMENT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-parameter-must-be-nonnull-but-marked-as-nullable"><span class="std std-ref">NP: Parameter must be non-null but is marked as nullable (NP_PARAMETER_MUST_BE_NONNULL_BUT_MARKED_AS_NULLABLE)</span></a></p></li>
+</ul>
+</section>
+<section id="synchronizeonclassliteralnotgetclass">
+<h3>SynchronizeOnClassLiteralNotGetClass<a class="headerlink" href="#synchronizeonclassliteralnotgetclass" title="Link to this heading"></a></h3>
+<p> Looks for code that synchronizes on the results of getClass rather than on class
+literals.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#wl-using-getclass-rather-than-class-literal"><span class="std std-ref">WL: Synchronization on getClass rather than class literal (WL_USING_GETCLASS_RATHER_THAN_CLASS_LITERAL)</span></a></p></li>
+</ul>
+</section>
+<section id="infiniterecursiveloop">
+<h3>InfiniteRecursiveLoop<a class="headerlink" href="#infiniterecursiveloop" title="Link to this heading"></a></h3>
+<p> Looks for an infinite recursive loop. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#il-container-added-to-itself"><span class="std std-ref">IL: A collection is added to itself (IL_CONTAINER_ADDED_TO_ITSELF)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#il-infinite-recursive-loop"><span class="std std-ref">IL: An apparent infinite recursive loop (IL_INFINITE_RECURSIVE_LOOP)</span></a></p></li>
+</ul>
+</section>
+<section id="infiniteloop">
+<h3>InfiniteLoop<a class="headerlink" href="#infiniteloop" title="Link to this heading"></a></h3>
+<p> Looks for an infinite loop. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#il-infinite-loop"><span class="std std-ref">IL: An apparent infinite loop (IL_INFINITE_LOOP)</span></a></p></li>
+</ul>
+</section>
+<section id="volatileusage">
+<h3>VolatileUsage<a class="headerlink" href="#volatileusage" title="Link to this heading"></a></h3>
+<p> Looks for bug patterns in the usage of volatile fields. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#vo-volatile-increment"><span class="std std-ref">VO: An increment to a volatile field isn’t atomic (VO_VOLATILE_INCREMENT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#vo-volatile-reference-to-array"><span class="std std-ref">VO: A volatile reference to an array doesn’t treat the array elements as volatile (VO_VOLATILE_REFERENCE_TO_ARRAY)</span></a></p></li>
+</ul>
+</section>
+<section id="inheritanceunsafegetresource">
+<h3>InheritanceUnsafeGetResource<a class="headerlink" href="#inheritanceunsafegetresource" title="Link to this heading"></a></h3>
+<p> Looks for uses of this.getClass().getResource(...), which can give
+unexpected results if the class is extended by a class in
+another package. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ui-inheritance-unsafe-getresource"><span class="std std-ref">UI: Usage of GetResource may be unsafe if class is extended (UI_INHERITANCE_UNSAFE_GETRESOURCE)</span></a></p></li>
+</ul>
+</section>
+<section id="doinsidedoprivileged">
+<h3>DoInsideDoPrivileged<a class="headerlink" href="#doinsidedoprivileged" title="Link to this heading"></a></h3>
+<p> Looks for code that should be executed inside doPrivileged blocks.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#dp-create-classloader-inside-do-privileged"><span class="std std-ref">DP: Classloaders should only be created inside doPrivileged block (DP_CREATE_CLASSLOADER_INSIDE_DO_PRIVILEGED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dp-do-inside-do-privileged"><span class="std std-ref">DP: Method invoked that should be only be invoked inside a doPrivileged block (DP_DO_INSIDE_DO_PRIVILEGED)</span></a></p></li>
+</ul>
+</section>
+<section id="hugesharedstringconstants">
+<h3>HugeSharedStringConstants<a class="headerlink" href="#hugesharedstringconstants" title="Link to this heading"></a></h3>
+<p> This detector looks for string constants that are duplicated across multiple classfiles.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#hsc-huge-shared-string-constant"><span class="std std-ref">HSC: Huge string constants is duplicated across multiple class files (HSC_HUGE_SHARED_STRING_CONSTANT)</span></a></p></li>
+</ul>
+</section>
+<section id="finalizernullsfields">
+<h3>FinalizerNullsFields<a class="headerlink" href="#finalizernullsfields" title="Link to this heading"></a></h3>
+<p> This detector looks for finalizers that null out fields of a class.
+This does not help the garbage collector in any way, the nulling out of fields has no effect.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#fi-finalizer-nulls-fields"><span class="std std-ref">FI: Finalizer nulls fields (FI_FINALIZER_NULLS_FIELDS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#fi-finalizer-only-nulls-fields"><span class="std std-ref">FI: Finalizer only nulls fields (FI_FINALIZER_ONLY_NULLS_FIELDS)</span></a></p></li>
+</ul>
+</section>
+<section id="mutableenum">
+<h3>MutableEnum<a class="headerlink" href="#mutableenum" title="Link to this heading"></a></h3>
+<p> Looks and warns about mutable enum fields.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#me-enum-field-setter"><span class="std std-ref">ME: Public enum method unconditionally sets its field (ME_ENUM_FIELD_SETTER)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#me-mutable-enum-field"><span class="std std-ref">ME: Enum field is public and mutable (ME_MUTABLE_ENUM_FIELD)</span></a></p></li>
+</ul>
+</section>
+<section id="inconsistentannotations">
+<h3>InconsistentAnnotations<a class="headerlink" href="#inconsistentannotations" title="Link to this heading"></a></h3>
+<p> This detector finds inconsistencies between type qualifiers directly
+applied to method parameters and uses of those method parameters. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#np-parameter-must-be-nonnull-but-marked-as-nullable"><span class="std std-ref">NP: Parameter must be non-null but is marked as nullable (NP_PARAMETER_MUST_BE_NONNULL_BUT_MARKED_AS_NULLABLE)</span></a></p></li>
+</ul>
+</section>
+<section id="repeatedconditionals">
+<h3>RepeatedConditionals<a class="headerlink" href="#repeatedconditionals" title="Link to this heading"></a></h3>
+<p> This detector looks for code containing repeated conditional tests, such as (x == 5 || x == 5).<ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#rpc-repeated-conditional-test"><span class="std std-ref">RpC: Repeated conditional tests (RpC_REPEATED_CONDITIONAL_TEST)</span></a></p></li>
+</ul>
+</section>
+<section id="redundantconditions">
+<h3>RedundantConditions<a class="headerlink" href="#redundantconditions" title="Link to this heading"></a></h3>
+<p> This detector looks for code containing useless conditions like the second condition in this expression: (x >= 10 && x >= 5).<ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#uc-useless-condition"><span class="std std-ref">UC: Condition has no effect (UC_USELESS_CONDITION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uc-useless-condition-type"><span class="std std-ref">UC: Condition has no effect due to the variable type (UC_USELESS_CONDITION_TYPE)</span></a></p></li>
+</ul>
+</section>
+<section id="formatstringchecker">
+<h3>FormatStringChecker<a class="headerlink" href="#formatstringchecker" title="Link to this heading"></a></h3>
+<p> Checks for incorrect format strings.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#va-format-string-uses-newline"><span class="std std-ref">FS: Format string should use %n rather than n (VA_FORMAT_STRING_USES_NEWLINE)</span></a></p></li>
+</ul>
+</section>
+<section id="dateformatstringchecker">
+<h3>DateFormatStringChecker<a class="headerlink" href="#dateformatstringchecker" title="Link to this heading"></a></h3>
+<p> Checks for incorrect date format strings.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#fs-bad-date-format-flag-combo"><span class="std std-ref">FS: Date-format strings may lead to unexpected behavior (FS_BAD_DATE_FORMAT_FLAG_COMBO)</span></a></p></li>
+</ul>
+</section>
+<section id="lostloggerduetoweakreference">
+<h3>LostLoggerDueToWeakReference<a class="headerlink" href="#lostloggerduetoweakreference" title="Link to this heading"></a></h3>
+<p> This detector finds code that behaves differently under OpenJDK 6, where
+weak references are used to hold onto Loggers.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#lg-lost-logger-due-to-weak-reference"><span class="std std-ref">LG: Potential lost logger changes due to weak reference in OpenJDK (LG_LOST_LOGGER_DUE_TO_WEAK_REFERENCE)</span></a></p></li>
+</ul>
+</section>
+<section id="equalsoperandshouldhaveclasscompatiblewiththis">
+<h3>EqualsOperandShouldHaveClassCompatibleWithThis<a class="headerlink" href="#equalsoperandshouldhaveclasscompatiblewiththis" title="Link to this heading"></a></h3>
+<p> Checks for equals methods that check for their operand being an instance of a class
+that is not compatible with the class defining the equals method.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-check-for-operand-not-compatible-with-this"><span class="std std-ref">Eq: Equals checks for incompatible operand (EQ_CHECK_FOR_OPERAND_NOT_COMPATIBLE_WITH_THIS)</span></a></p></li>
+</ul>
+</section>
+<section id="checkimmutableannotation">
+<h3>CheckImmutableAnnotation<a class="headerlink" href="#checkimmutableannotation" title="Link to this heading"></a></h3>
+<p> Looks for violations of the rules for classes annotated as net.jcip.annotations.Immutable or javax.annotation.concurrent.Immutable.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#jcip-field-isnt-final-in-immutable-class"><span class="std std-ref">JCIP: Fields of immutable classes should be final (JCIP_FIELD_ISNT_FINAL_IN_IMMUTABLE_CLASS)</span></a></p></li>
+</ul>
+</section>
+<section id="dontcatchillegalmonitorstateexception">
+<h3>DontCatchIllegalMonitorStateException<a class="headerlink" href="#dontcatchillegalmonitorstateexception" title="Link to this heading"></a></h3>
+<p> This detector looks for try-catch blocks that catch an IllegalMonitorStateException.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#imse-dont-catch-imse"><span class="std std-ref">IMSE: Dubious catching of IllegalMonitorStateException (IMSE_DONT_CATCH_IMSE)</span></a></p></li>
+</ul>
+</section>
+<section id="cloneidiom">
+<h3>CloneIdiom<a class="headerlink" href="#cloneidiom" title="Link to this heading"></a></h3>
+<p> This detector looks for violations of the idioms for writing
+cloneable classes. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#cn-idiom"><span class="std std-ref">CN: Class implements Cloneable but does not define or use clone method (CN_IDIOM)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#cn-idiom-no-super-call"><span class="std std-ref">CN: clone method does not call super.clone() (CN_IDIOM_NO_SUPER_CALL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#cn-implements-clone-but-not-cloneable"><span class="std std-ref">CN: Class defines clone() but doesn’t implement Cloneable (CN_IMPLEMENTS_CLONE_BUT_NOT_CLONEABLE)</span></a></p></li>
+</ul>
+</section>
+<section id="comparatoridiom">
+<h3>ComparatorIdiom<a class="headerlink" href="#comparatoridiom" title="Link to this heading"></a></h3>
+<p> This detector looks for violations of the idioms for writing
+classes that implement <code>Comparator</code>. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#se-comparator-should-be-serializable"><span class="std std-ref">Se: Comparator doesn’t implement Serializable (SE_COMPARATOR_SHOULD_BE_SERIALIZABLE)</span></a></p></li>
+</ul>
+</section>
+<section id="findfieldselfassignment">
+<h3>FindFieldSelfAssignment<a class="headerlink" href="#findfieldselfassignment" title="Link to this heading"></a></h3>
+<p> This detector looks for places where a field is assigned
+by reading the value of the same field.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#sa-field-self-assignment"><span class="std std-ref">SA: Self assignment of field (SA_FIELD_SELF_ASSIGNMENT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sa-local-double-assignment"><span class="std std-ref">SA: Double assignment of local variable (SA_LOCAL_DOUBLE_ASSIGNMENT)</span></a></p></li>
+</ul>
+</section>
+<section id="findselfcomparison">
+<h3>FindSelfComparison<a class="headerlink" href="#findselfcomparison" title="Link to this heading"></a></h3>
+<p> This detector looks for places where a value is compared with itself.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#sa-field-double-assignment"><span class="std std-ref">SA: Double assignment of field (SA_FIELD_DOUBLE_ASSIGNMENT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sa-field-self-comparison"><span class="std std-ref">SA: Self comparison of field with itself (SA_FIELD_SELF_COMPARISON)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sa-field-self-computation"><span class="std std-ref">SA: Nonsensical self computation involving a field (e.g., x &amp; x) (SA_FIELD_SELF_COMPUTATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sa-local-self-comparison"><span class="std std-ref">SA: Self comparison of value with itself (SA_LOCAL_SELF_COMPARISON)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sa-local-self-computation"><span class="std std-ref">SA: Nonsensical self computation involving a variable (e.g., x &amp; x) (SA_LOCAL_SELF_COMPUTATION)</span></a></p></li>
+</ul>
+</section>
+<section id="findselfcomparison2">
+<h3>FindSelfComparison2<a class="headerlink" href="#findselfcomparison2" title="Link to this heading"></a></h3>
+<p> This detector looks for places where a value is compared with itself.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#sa-field-self-comparison"><span class="std std-ref">SA: Self comparison of field with itself (SA_FIELD_SELF_COMPARISON)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sa-field-self-computation"><span class="std std-ref">SA: Nonsensical self computation involving a field (e.g., x &amp; x) (SA_FIELD_SELF_COMPUTATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sa-local-self-comparison"><span class="std std-ref">SA: Self comparison of value with itself (SA_LOCAL_SELF_COMPARISON)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sa-local-self-computation"><span class="std std-ref">SA: Nonsensical self computation involving a variable (e.g., x &amp; x) (SA_LOCAL_SELF_COMPUTATION)</span></a></p></li>
+</ul>
+</section>
+<section id="droppedexception">
+<h3>DroppedException<a class="headerlink" href="#droppedexception" title="Link to this heading"></a></h3>
+<p> This detector looks for code where an exception is caught,
+but nothing is done to handle the exception.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#de-might-drop"><span class="std std-ref">DE: Method might drop exception (DE_MIGHT_DROP)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#de-might-ignore"><span class="std std-ref">DE: Method might ignore exception (DE_MIGHT_IGNORE)</span></a></p></li>
+</ul>
+</section>
+<section id="loadofknownnullvalue">
+<h3>LoadOfKnownNullValue<a class="headerlink" href="#loadofknownnullvalue" title="Link to this heading"></a></h3>
+<p> Looks for loads of values known to be null.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#np-load-of-known-null-value"><span class="std std-ref">NP: Load of known null value (NP_LOAD_OF_KNOWN_NULL_VALUE)</span></a></p></li>
+</ul>
+</section>
+<section id="dumbmethodinvocations">
+<h3>DumbMethodInvocations<a class="headerlink" href="#dumbmethodinvocations" title="Link to this heading"></a></h3>
+<p> This detector looks for bad arguments being passed to methods
+(e.g., substring(0)).
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-constant-db-password"><span class="std std-ref">Dm: Hardcoded constant database password (DMI_CONSTANT_DB_PASSWORD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-empty-db-password"><span class="std std-ref">Dm: Empty database password (DMI_EMPTY_DB_PASSWORD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-hardcoded-absolute-filename"><span class="std std-ref">DMI: Code contains a hard coded reference to an absolute pathname (DMI_HARDCODED_ABSOLUTE_FILENAME)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-misleading-substring"><span class="std std-ref">DMI: Invocation of substring(0), which returns the same as toString() (DMI_MISLEADING_SUBSTRING)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-useless-substring"><span class="std std-ref">DMI: Invocation of substring(0), which returns the original value (DMI_USELESS_SUBSTRING)</span></a></p></li>
+</ul>
+</section>
+<section id="urlproblems">
+<h3>URLProblems<a class="headerlink" href="#urlproblems" title="Link to this heading"></a></h3>
+<p> The equals and hashCode method on <code>java.net.URL</code> resolve
+the domain name. As a result, these operations can be very expensive, and this
+detector looks for places where those methods might be invoked.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-blocking-methods-on-url"><span class="std std-ref">Dm: The equals and hashCode methods of URL are blocking (DMI_BLOCKING_METHODS_ON_URL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-collection-of-urls"><span class="std std-ref">Dm: Maps and sets of URLs can be performance hogs (DMI_COLLECTION_OF_URLS)</span></a></p></li>
+</ul>
+</section>
+<section id="dumbmethods">
+<h3>DumbMethods<a class="headerlink" href="#dumbmethods" title="Link to this heading"></a></h3>
+<p> This detector looks for calls to pointless methods,
+such as the no-argument String constructor.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#bc-equals-method-should-work-for-all-objects"><span class="std std-ref">BC: Equals method should not assume anything about the type of its argument (BC_EQUALS_METHOD_SHOULD_WORK_FOR_ALL_OBJECTS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bit-add-of-signed-byte"><span class="std std-ref">BIT: Bitwise add of signed byte value (BIT_ADD_OF_SIGNED_BYTE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bit-ior-of-signed-byte"><span class="std std-ref">BIT: Bitwise OR of signed byte value (BIT_IOR_OF_SIGNED_BYTE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-annotation-is-not-visible-to-reflection"><span class="std std-ref">Dm: Cannot use reflection to check for presence of annotation without runtime retention (DMI_ANNOTATION_IS_NOT_VISIBLE_TO_REFLECTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-arguments-wrong-order"><span class="std std-ref">DMI: Reversed method arguments (DMI_ARGUMENTS_WRONG_ORDER)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-bigdecimal-constructed-from-double"><span class="std std-ref">DMI: BigDecimal constructed from double that isn’t represented precisely (DMI_BIGDECIMAL_CONSTRUCTED_FROM_DOUBLE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-calling-next-from-hasnext"><span class="std std-ref">DMI: hasNext method invokes next (DMI_CALLING_NEXT_FROM_HASNEXT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-collection-of-urls"><span class="std std-ref">Dm: Maps and sets of URLs can be performance hogs (DMI_COLLECTION_OF_URLS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-doh"><span class="std std-ref">DMI: D’oh! A nonsensical method invocation (DMI_DOH)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-futile-attempt-to-change-maxpool-size-of-scheduled-thread-pool-executor"><span class="std std-ref">Dm: Futile attempt to change max pool size of ScheduledThreadPoolExecutor (DMI_FUTILE_ATTEMPT_TO_CHANGE_MAXPOOL_SIZE_OF_SCHEDULED_THREAD_POOL_EXECUTOR)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-long-bits-to-double-invoked-on-int"><span class="std std-ref">DMI: Double.longBitsToDouble invoked on an int (DMI_LONG_BITS_TO_DOUBLE_INVOKED_ON_INT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-random-used-only-once"><span class="std std-ref">DMI: Random object created and used only once (DMI_RANDOM_USED_ONLY_ONCE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-scheduled-thread-pool-executor-with-zero-core-threads"><span class="std std-ref">Dm: Creation of ScheduledThreadPoolExecutor with zero core threads (DMI_SCHEDULED_THREAD_POOL_EXECUTOR_WITH_ZERO_CORE_THREADS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-thread-passed-where-runnable-expected"><span class="std std-ref">Dm: Thread passed where Runnable expected (DMI_THREAD_PASSED_WHERE_RUNNABLE_EXPECTED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-vacuous-call-to-easymock-method"><span class="std std-ref">Dm: Useless/vacuous call to EasyMock method (DMI_VACUOUS_CALL_TO_EASYMOCK_METHOD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-boolean-ctor"><span class="std std-ref">Dm: Method invokes inefficient Boolean constructor; use Boolean.valueOf(…) instead (DM_BOOLEAN_CTOR)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-boxed-primitive-for-compare"><span class="std std-ref">Bx: Boxing a primitive to compare (DM_BOXED_PRIMITIVE_FOR_COMPARE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-boxed-primitive-for-parsing"><span class="std std-ref">Bx: Boxing/unboxing to parse a primitive (DM_BOXED_PRIMITIVE_FOR_PARSING)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-boxed-primitive-tostring"><span class="std std-ref">Bx: Method allocates a boxed primitive just to call toString (DM_BOXED_PRIMITIVE_TOSTRING)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-convert-case"><span class="std std-ref">Dm: Consider using Locale parameterized version of invoked method (DM_CONVERT_CASE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-exit"><span class="std std-ref">Dm: Method invokes System.exit(…) (DM_EXIT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-gc"><span class="std std-ref">Dm: Explicit garbage collection; extremely dubious except in benchmarking code (DM_GC)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-invalid-min-max"><span class="std std-ref">Dm: Incorrect combination of Math.max and Math.min (DM_INVALID_MIN_MAX)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-monitor-wait-on-condition"><span class="std std-ref">Dm: Monitor wait() called on Condition (DM_MONITOR_WAIT_ON_CONDITION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-new-for-getclass"><span class="std std-ref">Dm: Method allocates an object, only to get the class object (DM_NEW_FOR_GETCLASS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-nextint-via-nextdouble"><span class="std std-ref">Dm: Use the nextInt method of Random rather than nextDouble to generate a random integer (DM_NEXTINT_VIA_NEXTDOUBLE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-run-finalizers-on-exit"><span class="std std-ref">Dm: Method invokes dangerous method runFinalizersOnExit (DM_RUN_FINALIZERS_ON_EXIT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-string-ctor"><span class="std std-ref">Dm: Method invokes inefficient new String(String) constructor (DM_STRING_CTOR)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-string-tostring"><span class="std std-ref">Dm: Method invokes toString() method on a String (DM_STRING_TOSTRING)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-string-void-ctor"><span class="std std-ref">Dm: Method invokes inefficient new String() constructor (DM_STRING_VOID_CTOR)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-useless-thread"><span class="std std-ref">Dm: A thread was created using the default empty run method (DM_USELESS_THREAD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#int-bad-comparison-with-int-value"><span class="std std-ref">INT: Bad comparison of int value with long constant (INT_BAD_COMPARISON_WITH_INT_VALUE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#int-bad-comparison-with-nonnegative-value"><span class="std std-ref">INT: Bad comparison of nonnegative value with negative constant or zero (INT_BAD_COMPARISON_WITH_NONNEGATIVE_VALUE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#int-bad-comparison-with-signed-byte"><span class="std std-ref">INT: Bad comparison of signed byte (INT_BAD_COMPARISON_WITH_SIGNED_BYTE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#int-bad-rem-by-1"><span class="std std-ref">INT: Integer remainder modulo 1 (INT_BAD_REM_BY_1)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#int-vacuous-bit-operation"><span class="std std-ref">INT: Vacuous bit mask operation on integer value (INT_VACUOUS_BIT_OPERATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#int-vacuous-comparison"><span class="std std-ref">INT: Vacuous comparison of integer value (INT_VACUOUS_COMPARISON)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-immediate-dereference-of-readline"><span class="std std-ref">NP: Immediate dereference of the result of readLine() (NP_IMMEDIATE_DEREFERENCE_OF_READLINE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#range-array-index"><span class="std std-ref">RANGE: Array index is out of bounds (RANGE_ARRAY_INDEX)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#range-array-length"><span class="std std-ref">RANGE: Array length is out of bounds (RANGE_ARRAY_LENGTH)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#range-array-offset"><span class="std std-ref">RANGE: Array offset is out of bounds (RANGE_ARRAY_OFFSET)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#range-string-index"><span class="std std-ref">RANGE: String index is out of bounds (RANGE_STRING_INDEX)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-01-to-int"><span class="std std-ref">RV: Random value from 0 to 1 is coerced to the integer 0 (RV_01_TO_INT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-absolute-value-of-hashcode"><span class="std std-ref">RV: Bad attempt to compute absolute value of signed 32-bit hashcode (RV_ABSOLUTE_VALUE_OF_HASHCODE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-absolute-value-of-random-int"><span class="std std-ref">RV: Bad attempt to compute absolute value of signed random integer (RV_ABSOLUTE_VALUE_OF_RANDOM_INT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-rem-of-hashcode"><span class="std std-ref">RV: Remainder of hashCode could be negative (RV_REM_OF_HASHCODE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-rem-of-random-int"><span class="std std-ref">RV: Remainder of 32-bit signed random integer (RV_REM_OF_RANDOM_INT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sw-swing-methods-invoked-in-swing-thread"><span class="std std-ref">SW: Certain swing methods need to be invoked in Swing thread (SW_SWING_METHODS_INVOKED_IN_SWING_THREAD)</span></a></p></li>
+</ul>
+</section>
+<section id="numberconstructor">
+<h3>NumberConstructor<a class="headerlink" href="#numberconstructor" title="Link to this heading"></a></h3>
+<p> Looks for calls to Number constructors with primitive arguments.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-fp-number-ctor"><span class="std std-ref">Bx: Method invokes inefficient floating-point Number constructor; use static valueOf instead (DM_FP_NUMBER_CTOR)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-number-ctor"><span class="std std-ref">Bx: Method invokes inefficient Number constructor; use static valueOf instead (DM_NUMBER_CTOR)</span></a></p></li>
+</ul>
+</section>
+<section id="findsqlinjection">
+<h3>FindSqlInjection<a class="headerlink" href="#findsqlinjection" title="Link to this heading"></a></h3>
+<p>
+This detector uses data flow analysis to look for invocations of execute methods
+on SQL statements in which something other than a constant string is passed as an argument.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#sql-nonconstant-string-passed-to-execute"><span class="std std-ref">SQL: Nonconstant string passed to execute or addBatch method on an SQL statement (SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sql-prepared-statement-generated-from-nonconstant-string"><span class="std std-ref">SQL: A prepared statement is generated from a nonconstant String (SQL_PREPARED_STATEMENT_GENERATED_FROM_NONCONSTANT_STRING)</span></a></p></li>
+</ul>
+</section>
+<section id="finddoublecheck">
+<h3>FindDoubleCheck<a class="headerlink" href="#finddoublecheck" title="Link to this heading"></a></h3>
+<p> This detector looks for instances of double-checked locking.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#dc-doublecheck"><span class="std std-ref">DC: Possible double-check of field (DC_DOUBLECHECK)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dc-partially-constructed"><span class="std std-ref">DC: Possible exposure of partially initialized object (DC_PARTIALLY_CONSTRUCTED)</span></a></p></li>
+</ul>
+</section>
+<section id="findfinalizeinvocations">
+<h3>FindFinalizeInvocations<a class="headerlink" href="#findfinalizeinvocations" title="Link to this heading"></a></h3>
+<p> This detector looks for calls to finalize() and other finalizer-related
+issues.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#fi-empty"><span class="std std-ref">FI: Empty finalizer should be deleted (FI_EMPTY)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#fi-explicit-invocation"><span class="std std-ref">FI: Explicit invocation of finalizer (FI_EXPLICIT_INVOCATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#fi-missing-super-call"><span class="std std-ref">FI: Finalizer does not call superclass finalizer (FI_MISSING_SUPER_CALL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#fi-nullify-super"><span class="std std-ref">FI: Finalizer nullifies superclass finalizer (FI_NULLIFY_SUPER)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#fi-public-should-be-protected"><span class="std std-ref">FI: Finalizer should be protected, not public (FI_PUBLIC_SHOULD_BE_PROTECTED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#fi-useless"><span class="std std-ref">FI: Finalizer does nothing but call superclass finalizer (FI_USELESS)</span></a></p></li>
+</ul>
+</section>
+<section id="findhemismatch">
+<h3>FindHEmismatch<a class="headerlink" href="#findhemismatch" title="Link to this heading"></a></h3>
+<p> This detector looks for problems in the definition of the hashCode() and equals()
+methods.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#co-abstract-self"><span class="std std-ref">Co: Abstract class defines covariant compareTo() method (CO_ABSTRACT_SELF)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#co-self-no-object"><span class="std std-ref">Co: Covariant compareTo() method defined (CO_SELF_NO_OBJECT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-abstract-self"><span class="std std-ref">Eq: Abstract class defines covariant equals() method (EQ_ABSTRACT_SELF)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-compareto-use-object-equals"><span class="std std-ref">Eq: Class defines compareTo(…) and uses Object.equals() (EQ_COMPARETO_USE_OBJECT_EQUALS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-doesnt-override-equals"><span class="std std-ref">Eq: Class doesn’t override equals in superclass (EQ_DOESNT_OVERRIDE_EQUALS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-dont-define-equals-for-enum"><span class="std std-ref">Eq: Covariant equals() method defined for enum (EQ_DONT_DEFINE_EQUALS_FOR_ENUM)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-other-no-object"><span class="std std-ref">Eq: equals() method defined that doesn’t override equals(Object) (EQ_OTHER_NO_OBJECT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-other-use-object"><span class="std std-ref">Eq: equals() method defined that doesn’t override Object.equals(Object) (EQ_OTHER_USE_OBJECT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-self-no-object"><span class="std std-ref">Eq: Covariant equals() method defined (EQ_SELF_NO_OBJECT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-self-use-object"><span class="std std-ref">Eq: Covariant equals() method defined, Object.equals(Object) inherited (EQ_SELF_USE_OBJECT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#he-equals-no-hashcode"><span class="std std-ref">HE: Class defines equals() but not hashCode() (HE_EQUALS_NO_HASHCODE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#he-equals-use-hashcode"><span class="std std-ref">HE: Class defines equals() and uses Object.hashCode() (HE_EQUALS_USE_HASHCODE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#he-hashcode-no-equals"><span class="std std-ref">HE: Class defines hashCode() but not equals() (HE_HASHCODE_NO_EQUALS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#he-hashcode-use-object-equals"><span class="std std-ref">HE: Class defines hashCode() and uses Object.equals() (HE_HASHCODE_USE_OBJECT_EQUALS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#he-inherits-equals-use-hashcode"><span class="std std-ref">HE: Class inherits equals() and uses Object.hashCode() (HE_INHERITS_EQUALS_USE_HASHCODE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#he-signature-declares-hashing-of-unhashable-class"><span class="std std-ref">HE: Signature declares use of unhashable class in hashed construct (HE_SIGNATURE_DECLARES_HASHING_OF_UNHASHABLE_CLASS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#he-use-of-unhashable-class"><span class="std std-ref">HE: Use of class without a hashCode() method in a hashed data structure (HE_USE_OF_UNHASHABLE_CLASS)</span></a></p></li>
+</ul>
+</section>
+<section id="overridingequalsnotsymmetrical">
+<h3>OverridingEqualsNotSymmetrical<a class="headerlink" href="#overridingequalsnotsymmetrical" title="Link to this heading"></a></h3>
+<p> Looks for equals methods that override equals methods in a superclass where the equivalence relationship might not be symmetrical.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-always-false"><span class="std std-ref">Eq: equals method always returns false (EQ_ALWAYS_FALSE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-always-true"><span class="std std-ref">Eq: equals method always returns true (EQ_ALWAYS_TRUE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-comparing-class-names"><span class="std std-ref">Eq: equals method compares class names rather than class objects (EQ_COMPARING_CLASS_NAMES)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-getclass-and-class-constant"><span class="std std-ref">Eq: equals method fails for subtypes (EQ_GETCLASS_AND_CLASS_CONSTANT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-overriding-equals-not-symmetric"><span class="std std-ref">Eq: equals method overrides equals in superclass and may not be symmetric (EQ_OVERRIDING_EQUALS_NOT_SYMMETRIC)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#eq-unusual"><span class="std std-ref">Eq: Unusual equals method (EQ_UNUSUAL)</span></a></p></li>
+</ul>
+</section>
+<section id="findnakednotify">
+<h3>FindNakedNotify<a class="headerlink" href="#findnakednotify" title="Link to this heading"></a></h3>
+<p> This detector looks for calls to notify() that don't seem
+to modify mutable object state.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#nn-naked-notify"><span class="std std-ref">NN: Naked notify (NN_NAKED_NOTIFY)</span></a></p></li>
+</ul>
+</section>
+<section id="findreturnref">
+<h3>FindReturnRef<a class="headerlink" href="#findreturnref" title="Link to this heading"></a></h3>
+<p> This detector looks for methods that return mutable static data.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ei-expose-buf"><span class="std std-ref">EI: May expose internal representation by returning a buffer sharing non-public data (EI_EXPOSE_BUF)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ei-expose-buf2"><span class="std std-ref">EI2: May expose internal representation by creating a buffer which incorporates reference to array (EI_EXPOSE_BUF2)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ei-expose-rep"><span class="std std-ref">EI: May expose internal representation by returning reference to mutable object (EI_EXPOSE_REP)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ei-expose-rep2"><span class="std std-ref">EI2: May expose internal representation by incorporating reference to mutable object (EI_EXPOSE_REP2)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ei-expose-static-buf2"><span class="std std-ref">MS: May expose internal static state by creating a buffer which stores an external array into a static field (EI_EXPOSE_STATIC_BUF2)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ei-expose-static-rep2"><span class="std std-ref">MS: May expose internal static state by storing a mutable object into a static field (EI_EXPOSE_STATIC_REP2)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ms-expose-buf"><span class="std std-ref">MS: May expose internal representation by returning a buffer sharing non-public data (MS_EXPOSE_BUF)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ms-expose-rep"><span class="std std-ref">MS: Public static method may expose internal representation by returning a mutable object or array (MS_EXPOSE_REP)</span></a></p></li>
+</ul>
+</section>
+<section id="findruninvocations">
+<h3>FindRunInvocations<a class="headerlink" href="#findruninvocations" title="Link to this heading"></a></h3>
+<p> This detector looks for calls to Thread.run().  It is a fast
+detector.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ru-invoke-run"><span class="std std-ref">Ru: Invokes run on a thread (did you mean to start it instead?) (RU_INVOKE_RUN)</span></a></p></li>
+</ul>
+</section>
+<section id="switchfallthrough">
+<h3>SwitchFallthrough<a class="headerlink" href="#switchfallthrough" title="Link to this heading"></a></h3>
+<p> This detector looks for switch statements containing fall through.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#sf-dead-store-due-to-switch-fallthrough"><span class="std std-ref">SF: Dead store due to switch statement fall through (SF_DEAD_STORE_DUE_TO_SWITCH_FALLTHROUGH)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sf-dead-store-due-to-switch-fallthrough-to-throw"><span class="std std-ref">SF: Dead store due to switch statement fall through to throw (SF_DEAD_STORE_DUE_TO_SWITCH_FALLTHROUGH_TO_THROW)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sf-switch-fallthrough"><span class="std std-ref">SF: Switch statement found where one case falls through to the next case (SF_SWITCH_FALLTHROUGH)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sf-switch-no-default"><span class="std std-ref">SF: Switch statement found where default case is missing (SF_SWITCH_NO_DEFAULT)</span></a></p></li>
+</ul>
+</section>
+<section id="findspinloop">
+<h3>FindSpinLoop<a class="headerlink" href="#findspinloop" title="Link to this heading"></a></h3>
+<p> This detector looks for loops that spin reading from a field.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#sp-spin-on-field"><span class="std std-ref">SP: Method spins on field (SP_SPIN_ON_FIELD)</span></a></p></li>
+</ul>
+</section>
+<section id="findnonshortcircuit">
+<h3>FindNonShortCircuit<a class="headerlink" href="#findnonshortcircuit" title="Link to this heading"></a></h3>
+<p> This detector looks for suspicious uses of non-short-circuiting
+boolean operators (<code>|</code> and <code>&amp;</code> instead of
+<code>||</code> and <code>&amp;&amp;</code>).</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ns-dangerous-non-short-circuit"><span class="std std-ref">NS: Potentially dangerous use of non-short-circuit logic (NS_DANGEROUS_NON_SHORT_CIRCUIT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ns-non-short-circuit"><span class="std std-ref">NS: Questionable use of non-short-circuit logic (NS_NON_SHORT_CIRCUIT)</span></a></p></li>
+</ul>
+</section>
+<section id="findtwolockwait">
+<h3>FindTwoLockWait<a class="headerlink" href="#findtwolockwait" title="Link to this heading"></a></h3>
+<p> This detector looks for calls to wait() with two (or more) locks held.
+It is a slow detector.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#tlw-two-lock-wait"><span class="std std-ref">TLW: Wait with two locks held (TLW_TWO_LOCK_WAIT)</span></a></p></li>
+</ul>
+</section>
+<section id="findunconditionalwait">
+<h3>FindUnconditionalWait<a class="headerlink" href="#findunconditionalwait" title="Link to this heading"></a></h3>
+<p> This detector looks for calls to wait() not in a conditional or loop.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#uw-uncond-wait"><span class="std std-ref">UW: Unconditional wait (UW_UNCOND_WAIT)</span></a></p></li>
+</ul>
+</section>
+<section id="finduninitializedget">
+<h3>FindUninitializedGet<a class="headerlink" href="#finduninitializedget" title="Link to this heading"></a></h3>
+<p> This detector looks for reads of uninitialized fields in constructors.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ur-uninit-read"><span class="std std-ref">UR: Uninitialized read of field in constructor (UR_UNINIT_READ)</span></a></p></li>
+</ul>
+</section>
+<section id="dontuseenum">
+<h3>DontUseEnum<a class="headerlink" href="#dontuseenum" title="Link to this heading"></a></h3>
+<p>Checks that fields and methods don't use the name assert or enum as they are keywords in Java 5.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-future-keyword-used-as-identifier"><span class="std std-ref">Nm: Use of identifier that is a keyword in later versions of Java (NM_FUTURE_KEYWORD_USED_AS_IDENTIFIER)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-future-keyword-used-as-member-identifier"><span class="std std-ref">Nm: Use of identifier that is a keyword in later versions of Java (NM_FUTURE_KEYWORD_USED_AS_MEMBER_IDENTIFIER)</span></a></p></li>
+</ul>
+</section>
+<section id="findunsyncget">
+<h3>FindUnsyncGet<a class="headerlink" href="#findunsyncget" title="Link to this heading"></a></h3>
+<p> This detector looks for get and set methods where the get is unsynchronized
+while the set is synchronized.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ug-sync-set-unsync-get"><span class="std std-ref">UG: Unsynchronized get method, synchronized set method (UG_SYNC_SET_UNSYNC_GET)</span></a></p></li>
+</ul>
+</section>
+<section id="initializationchain">
+<h3>InitializationChain<a class="headerlink" href="#initializationchain" title="Link to this heading"></a></h3>
+<p> This detector looks for potentially circular class initialization
+dependencies.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ic-init-circularity"><span class="std std-ref">IC: Initialization circularity (IC_INIT_CIRCULARITY)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#si-instance-before-finals-assigned"><span class="std std-ref">SI: Static initializer creates instance before all static final fields assigned (SI_INSTANCE_BEFORE_FINALS_ASSIGNED)</span></a></p></li>
+</ul>
+</section>
+<section id="iteratoridioms">
+<h3>IteratorIdioms<a class="headerlink" href="#iteratoridioms" title="Link to this heading"></a></h3>
+<p> This detector looks for problems in how Iterator classes are defined.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#it-no-such-element"><span class="std std-ref">It: Iterator next() method cannot throw NoSuchElementException (IT_NO_SUCH_ELEMENT)</span></a></p></li>
+</ul>
+</section>
+<section id="preferzerolengtharrays">
+<h3>PreferZeroLengthArrays<a class="headerlink" href="#preferzerolengtharrays" title="Link to this heading"></a></h3>
+<p> This detector looks for methods that return either arrays or an explicit null reference.
+Returning a zero length array is generally preferred in this context to returning a null reference.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#pzla-prefer-zero-length-arrays"><span class="std std-ref">PZLA: Consider returning a zero length array rather than null (PZLA_PREFER_ZERO_LENGTH_ARRAYS)</span></a></p></li>
+</ul>
+</section>
+<section id="synchronizingoncontentsoffieldtoprotectfield">
+<h3>SynchronizingOnContentsOfFieldToProtectField<a class="headerlink" href="#synchronizingoncontentsoffieldtoprotectfield" title="Link to this heading"></a></h3>
+<p> This detector looks for code that seems to be synchronizing on a field in order
+to guard updates of that field.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ml-sync-on-field-to-guard-changing-that-field"><span class="std std-ref">ML: Synchronization on field in futile attempt to guard that field (ML_SYNC_ON_FIELD_TO_GUARD_CHANGING_THAT_FIELD)</span></a></p></li>
+</ul>
+</section>
+<section id="mutablelock">
+<h3>MutableLock<a class="headerlink" href="#mutablelock" title="Link to this heading"></a></h3>
+<p> This detector looks for synchronization on objects read from
+modified fields.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ml-sync-on-updated-field"><span class="std std-ref">ML: Method synchronizes on an updated field (ML_SYNC_ON_UPDATED_FIELD)</span></a></p></li>
+</ul>
+</section>
+<section id="finduselessobjects">
+<h3>FindUselessObjects<a class="headerlink" href="#finduselessobjects" title="Link to this heading"></a></h3>
+<p> Looks for useless objects.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#uc-useless-object"><span class="std std-ref">UC: Useless object created (UC_USELESS_OBJECT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uc-useless-object-stack"><span class="std std-ref">UC: Useless object created on stack (UC_USELESS_OBJECT_STACK)</span></a></p></li>
+</ul>
+</section>
+<section id="mutablestaticfields">
+<h3>MutableStaticFields<a class="headerlink" href="#mutablestaticfields" title="Link to this heading"></a></h3>
+<p> This detector looks for static fields that may be modified by
+malicious code.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ms-cannot-be-final"><span class="std std-ref">MS: Field isn’t final and cannot be protected from malicious code (MS_CANNOT_BE_FINAL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ms-final-pkgprotect"><span class="std std-ref">MS: Field should be both final and package protected (MS_FINAL_PKGPROTECT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ms-mutable-array"><span class="std std-ref">MS: Field is a mutable array (MS_MUTABLE_ARRAY)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ms-mutable-collection"><span class="std std-ref">MS: Field is a mutable collection (MS_MUTABLE_COLLECTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ms-mutable-collection-pkgprotect"><span class="std std-ref">MS: Field is a mutable collection which should be package protected (MS_MUTABLE_COLLECTION_PKGPROTECT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ms-mutable-hashtable"><span class="std std-ref">MS: Field is a mutable Hashtable (MS_MUTABLE_HASHTABLE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ms-ooi-pkgprotect"><span class="std std-ref">MS: Field should be moved out of an interface and made package protected (MS_OOI_PKGPROTECT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ms-pkgprotect"><span class="std std-ref">MS: Field should be package protected (MS_PKGPROTECT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ms-should-be-final"><span class="std std-ref">MS: Field isn’t final but should be (MS_SHOULD_BE_FINAL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ms-should-be-refactored-to-be-final"><span class="std std-ref">MS: Field isn’t final but should be refactored to be so (MS_SHOULD_BE_REFACTORED_TO_BE_FINAL)</span></a></p></li>
+</ul>
+</section>
+<section id="naming">
+<h3>Naming<a class="headerlink" href="#naming" title="Link to this heading"></a></h3>
+<p> This detector looks for suspiciously-named methods.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-bad-equal"><span class="std std-ref">Nm: Class defines equal(Object); should it be equals(Object)? (NM_BAD_EQUAL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-class-naming-convention"><span class="std std-ref">Nm: Class names should start with an upper case letter (NM_CLASS_NAMING_CONVENTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-class-not-exception"><span class="std std-ref">Nm: Class is not derived from an Exception, even though it is named as such (NM_CLASS_NOT_EXCEPTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-confusing"><span class="std std-ref">Nm: Confusing method names (NM_CONFUSING)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-field-naming-convention"><span class="std std-ref">Nm: Non-final field names should start with a lower case letter, final fields should be uppercase with words separated by underscores (NM_FIELD_NAMING_CONVENTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-lcase-hashcode"><span class="std std-ref">Nm: Class defines hashcode(); should it be hashCode()? (NM_LCASE_HASHCODE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-lcase-tostring"><span class="std std-ref">Nm: Class defines tostring(); should it be toString()? (NM_LCASE_TOSTRING)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-method-constructor-confusion"><span class="std std-ref">Nm: Apparent method/constructor confusion (NM_METHOD_CONSTRUCTOR_CONFUSION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-method-naming-convention"><span class="std std-ref">Nm: Method names should start with a lower case letter (NM_METHOD_NAMING_CONVENTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-same-simple-name-as-interface"><span class="std std-ref">Nm: Class names shouldn’t shadow simple name of implemented interface (NM_SAME_SIMPLE_NAME_AS_INTERFACE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-same-simple-name-as-superclass"><span class="std std-ref">Nm: Class names shouldn’t shadow simple name of superclass (NM_SAME_SIMPLE_NAME_AS_SUPERCLASS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-very-confusing"><span class="std std-ref">Nm: Very confusing method names (NM_VERY_CONFUSING)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-very-confusing-intentional"><span class="std std-ref">Nm: Very confusing method names (but perhaps intentional) (NM_VERY_CONFUSING_INTENTIONAL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-wrong-package"><span class="std std-ref">Nm: Method doesn’t override method in superclass due to wrong package for parameter (NM_WRONG_PACKAGE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#nm-wrong-package-intentional"><span class="std std-ref">Nm: Method doesn’t override method in superclass due to wrong package for parameter (NM_WRONG_PACKAGE_INTENTIONAL)</span></a></p></li>
+</ul>
+</section>
+<section id="readreturnshouldbechecked">
+<h3>ReadReturnShouldBeChecked<a class="headerlink" href="#readreturnshouldbechecked" title="Link to this heading"></a></h3>
+<p> This detector looks for calls to InputStream.read() or InputStream.skip() where the
+return value is ignored or improperly checked.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ncr-not-properly-checked-read"><span class="std std-ref">NCR: Return value of read() is not properly checked, array may be partially filled (NCR_NOT_PROPERLY_CHECKED_READ)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rr-not-checked"><span class="std std-ref">RR: Method ignores results of InputStream.read() (RR_NOT_CHECKED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sr-not-checked"><span class="std std-ref">RR: Method ignores results of InputStream.skip() (SR_NOT_CHECKED)</span></a></p></li>
+</ul>
+</section>
+<section id="serializableidiom">
+<h3>SerializableIdiom<a class="headerlink" href="#serializableidiom" title="Link to this heading"></a></h3>
+<p> This detector looks for potential problems in the implementation
+of Serializable classes.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#rs-readobject-sync"><span class="std std-ref">RS: Class’s readObject() method is synchronized (RS_READOBJECT_SYNC)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-bad-field"><span class="std std-ref">Se: Non-transient non-serializable instance field in serializable class (SE_BAD_FIELD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-bad-field-inner-class"><span class="std std-ref">Se: Non-serializable class has a serializable inner class (SE_BAD_FIELD_INNER_CLASS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-bad-field-store"><span class="std std-ref">Se: Non-serializable value stored into instance field of a serializable class (SE_BAD_FIELD_STORE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-inner-class"><span class="std std-ref">Se: Serializable inner class (SE_INNER_CLASS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-method-must-be-private"><span class="std std-ref">Se: Method must be private in order for serialization to work (SE_METHOD_MUST_BE_PRIVATE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-nonfinal-serialversionid"><span class="std std-ref">Se: serialVersionUID isn’t final (SE_NONFINAL_SERIALVERSIONID)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-nonlong-serialversionid"><span class="std std-ref">Se: serialVersionUID isn’t long (SE_NONLONG_SERIALVERSIONID)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-nonstatic-serialversionid"><span class="std std-ref">Se: serialVersionUID isn’t static (SE_NONSTATIC_SERIALVERSIONID)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-no-serialversionid"><span class="std std-ref">SnVI: Class is Serializable, but doesn’t define serialVersionUID (SE_NO_SERIALVERSIONID)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-no-suitable-constructor"><span class="std std-ref">Se: Class is Serializable but its superclass doesn’t define a void constructor (SE_NO_SUITABLE_CONSTRUCTOR)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-no-suitable-constructor-for-externalization"><span class="std std-ref">Se: Class is Externalizable but doesn’t define a void constructor (SE_NO_SUITABLE_CONSTRUCTOR_FOR_EXTERNALIZATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-prevent-ext-obj-overwrite"><span class="std std-ref">Se: Prevent overwriting of externalizable objects (SE_PREVENT_EXT_OBJ_OVERWRITE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-private-read-resolve-not-inherited"><span class="std std-ref">Se: Private readResolve method not inherited by subclasses (SE_PRIVATE_READ_RESOLVE_NOT_INHERITED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-read-resolve-is-static"><span class="std std-ref">Se: The readResolve method must not be declared as a static method. (SE_READ_RESOLVE_IS_STATIC)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-read-resolve-must-return-object"><span class="std std-ref">Se: The readResolve method must be declared with a return type of Object. (SE_READ_RESOLVE_MUST_RETURN_OBJECT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-transient-field-not-restored"><span class="std std-ref">Se: Transient field that isn’t set by deserialization. (SE_TRANSIENT_FIELD_NOT_RESTORED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#se-transient-field-of-nonserializable-class"><span class="std std-ref">Se: Transient field of class that isn’t Serializable. (SE_TRANSIENT_FIELD_OF_NONSERIALIZABLE_CLASS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ws-writeobject-sync"><span class="std std-ref">WS: Class’s writeObject() method is synchronized but nothing else is (WS_WRITEOBJECT_SYNC)</span></a></p></li>
+</ul>
+</section>
+<section id="startinconstructor">
+<h3>StartInConstructor<a class="headerlink" href="#startinconstructor" title="Link to this heading"></a></h3>
+<p> This detector looks for constructors that start threads.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#sc-start-in-ctor"><span class="std std-ref">SC: Constructor invokes Thread.start() (SC_START_IN_CTOR)</span></a></p></li>
+</ul>
+</section>
+<section id="findbadforloop">
+<h3>FindBadForLoop<a class="headerlink" href="#findbadforloop" title="Link to this heading"></a></h3>
+<p> This detector looks for incorrect for loops.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#qf-questionable-for-loop"><span class="std std-ref">QF: Complicated, subtle or wrong increment in for-loop (QF_QUESTIONABLE_FOR_LOOP)</span></a></p></li>
+</ul>
+</section>
+<section id="explicitserialization">
+<h3>ExplicitSerialization<a class="headerlink" href="#explicitserialization" title="Link to this heading"></a></h3>
+<p> Looks for explicit serialization via readObject and
+    writeObject as evidence
+that this class is, indeed, serialized. </p><ul class="simple">
+<li><p>:ref:``</p></li>
+</ul>
+</section>
+<section id="unreadfields">
+<h3>UnreadFields<a class="headerlink" href="#unreadfields" title="Link to this heading"></a></h3>
+<p> This detector looks for fields whose value is never read.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#np-unwritten-field"><span class="std std-ref">NP: Read of unwritten field (NP_UNWRITTEN_FIELD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-unwritten-public-or-protected-field"><span class="std std-ref">NP: Read of unwritten public or protected field (NP_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sic-inner-should-be-static"><span class="std std-ref">SIC: Should be a static inner class (SIC_INNER_SHOULD_BE_STATIC)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sic-inner-should-be-static-anon"><span class="std std-ref">SIC: Could be refactored into a named static inner class (SIC_INNER_SHOULD_BE_STATIC_ANON)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sic-inner-should-be-static-needs-this"><span class="std std-ref">SIC: Could be refactored into a static inner class (SIC_INNER_SHOULD_BE_STATIC_NEEDS_THIS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sic-threadlocal-deadly-embrace"><span class="std std-ref">SIC: Deadly embrace of non-static inner class and thread local (SIC_THREADLOCAL_DEADLY_EMBRACE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ss-should-be-static"><span class="std std-ref">SS: Unread field: should this field be static? (SS_SHOULD_BE_STATIC)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#st-write-to-static-from-instance-method"><span class="std std-ref">ST: Write to static field from instance method (ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#urf-unread-field"><span class="std std-ref">UrF: Unread field (URF_UNREAD_FIELD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#urf-unread-public-or-protected-field"><span class="std std-ref">UrF: Unread public/protected field (URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uuf-unused-field"><span class="std std-ref">UuF: Unused field (UUF_UNUSED_FIELD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uuf-unused-public-or-protected-field"><span class="std std-ref">UuF: Unused public or protected field (UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uwf-field-not-initialized-in-constructor"><span class="std std-ref">UwF: Field not initialized in constructor but dereferenced without null check (UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uwf-null-field"><span class="std std-ref">UwF: Field only ever set to null (UWF_NULL_FIELD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uwf-unwritten-field"><span class="std std-ref">UwF: Unwritten field (UWF_UNWRITTEN_FIELD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uwf-unwritten-public-or-protected-field"><span class="std std-ref">UwF: Unwritten public or protected field (UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD)</span></a></p></li>
+</ul>
+</section>
+<section id="waitinloop">
+<h3>WaitInLoop<a class="headerlink" href="#waitinloop" title="Link to this heading"></a></h3>
+<p> This detector looks for calls to wait() that are not in a loop.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#no-notify-not-notifyall"><span class="std std-ref">No: Using notify() rather than notifyAll() (NO_NOTIFY_NOT_NOTIFYALL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#wa-await-not-in-loop"><span class="std std-ref">Wa: Condition.await() not in loop (WA_AWAIT_NOT_IN_LOOP)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#wa-not-in-loop"><span class="std std-ref">Wa: Wait not in loop (WA_NOT_IN_LOOP)</span></a></p></li>
+</ul>
+</section>
+<section id="findcomparatorproblems">
+<h3>FindComparatorProblems<a class="headerlink" href="#findcomparatorproblems" title="Link to this heading"></a></h3>
+<p> This detector looks for problems in Comparator.compare or Comparable.compareTo implementation.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#co-compareto-incorrect-floating"><span class="std std-ref">Co: compareTo()/compare() incorrectly handles float or double value (CO_COMPARETO_INCORRECT_FLOATING)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#co-compareto-results-min-value"><span class="std std-ref">Co: compareTo()/compare() returns Integer.MIN_VALUE (CO_COMPARETO_RESULTS_MIN_VALUE)</span></a></p></li>
+</ul>
+</section>
+<section id="findnullderef">
+<h3>FindNullDeref<a class="headerlink" href="#findnullderef" title="Link to this heading"></a></h3>
+<p> This detector looks for places where a null pointer exception might
+occur.  It also looks for redundant comparisons of reference values against
+null.  It is a slow detector.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#np-always-null"><span class="std std-ref">NP: Null pointer dereference (NP_ALWAYS_NULL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-always-null-exception"><span class="std std-ref">NP: Null pointer dereference in method on exception path (NP_ALWAYS_NULL_EXCEPTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-argument-might-be-null"><span class="std std-ref">NP: Method does not check for null argument (NP_ARGUMENT_MIGHT_BE_NULL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-clone-could-return-null"><span class="std std-ref">NP: Clone method may return null (NP_CLONE_COULD_RETURN_NULL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-closing-null"><span class="std std-ref">NP: close() invoked on a value that is always null (NP_CLOSING_NULL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-dereference-of-readline-value"><span class="std std-ref">NP: Dereference of the result of readLine() without nullcheck (NP_DEREFERENCE_OF_READLINE_VALUE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-equals-should-handle-null-argument"><span class="std std-ref">NP: equals() method does not check for null argument (NP_EQUALS_SHOULD_HANDLE_NULL_ARGUMENT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-guaranteed-deref"><span class="std std-ref">NP: Null value is guaranteed to be dereferenced (NP_GUARANTEED_DEREF)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-guaranteed-deref-on-exception-path"><span class="std std-ref">NP: Value is null and guaranteed to be dereferenced on exception path (NP_GUARANTEED_DEREF_ON_EXCEPTION_PATH)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-nonnull-param-violation"><span class="std std-ref">NP: Method call passes null to a non-null parameter (NP_NONNULL_PARAM_VIOLATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-nonnull-return-violation"><span class="std std-ref">NP: Method may return null, but is declared &#64;Nonnull (NP_NONNULL_RETURN_VIOLATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-null-on-some-path"><span class="std std-ref">NP: Possible null pointer dereference (NP_NULL_ON_SOME_PATH)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-null-on-some-path-exception"><span class="std std-ref">NP: Possible null pointer dereference in method on exception path (NP_NULL_ON_SOME_PATH_EXCEPTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-null-on-some-path-from-return-value"><span class="std std-ref">NP: Possible null pointer dereference due to return value of called method (NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-null-on-some-path-might-be-infeasible"><span class="std std-ref">NP: Possible null pointer dereference on branch that might be infeasible (NP_NULL_ON_SOME_PATH_MIGHT_BE_INFEASIBLE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-null-param-deref"><span class="std std-ref">NP: Method call passes null for non-null parameter (NP_NULL_PARAM_DEREF)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-null-param-deref-all-targets-dangerous"><span class="std std-ref">NP: Method call passes null for non-null parameter (NP_NULL_PARAM_DEREF_ALL_TARGETS_DANGEROUS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-null-param-deref-nonvirtual"><span class="std std-ref">NP: Non-virtual method call passes null for non-null parameter (NP_NULL_PARAM_DEREF_NONVIRTUAL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-store-into-nonnull-field"><span class="std std-ref">NP: Store of null value into field annotated &#64;Nonnull (NP_STORE_INTO_NONNULL_FIELD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-tostring-could-return-null"><span class="std std-ref">NP: toString method may return null (NP_TOSTRING_COULD_RETURN_NULL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rcn-redundant-comparison-of-null-and-nonnull-value"><span class="std std-ref">RCN: Redundant comparison of non-null value to null (RCN_REDUNDANT_COMPARISON_OF_NULL_AND_NONNULL_VALUE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rcn-redundant-comparison-two-null-values"><span class="std std-ref">RCN: Redundant comparison of two null values (RCN_REDUNDANT_COMPARISON_TWO_NULL_VALUES)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rcn-redundant-nullcheck-of-nonnull-value"><span class="std std-ref">RCN: Redundant nullcheck of value known to be non-null (RCN_REDUNDANT_NULLCHECK_OF_NONNULL_VALUE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rcn-redundant-nullcheck-of-null-value"><span class="std std-ref">RCN: Redundant nullcheck of value known to be null (RCN_REDUNDANT_NULLCHECK_OF_NULL_VALUE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rcn-redundant-nullcheck-would-have-been-a-npe"><span class="std std-ref">RCN: Nullcheck of value previously dereferenced (RCN_REDUNDANT_NULLCHECK_WOULD_HAVE_BEEN_A_NPE)</span></a></p></li>
+</ul>
+</section>
+<section id="findnullderefsinvolvingnonshortcircuitevaluation">
+<h3>FindNullDerefsInvolvingNonShortCircuitEvaluation<a class="headerlink" href="#findnullderefsinvolvingnonshortcircuitevaluation" title="Link to this heading"></a></h3>
+<p> This detector looks for places where a null pointer exception might
+occur, and the use of non-short-circuit evaluation causes the usual techniques to fail.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#np-guaranteed-deref"><span class="std std-ref">NP: Null value is guaranteed to be dereferenced (NP_GUARANTEED_DEREF)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-null-on-some-path"><span class="std std-ref">NP: Possible null pointer dereference (NP_NULL_ON_SOME_PATH)</span></a></p></li>
+</ul>
+</section>
+<section id="findopenstream">
+<h3>FindOpenStream<a class="headerlink" href="#findopenstream" title="Link to this heading"></a></h3>
+<p> This detector looks for IO stream objects which do not escape the
+method and do not appear to be closed on all paths out of the method.
+It is a slow detector.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#odr-open-database-resource"><span class="std std-ref">ODR: Method may fail to close database resource (ODR_OPEN_DATABASE_RESOURCE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#odr-open-database-resource-exception-path"><span class="std std-ref">ODR: Method may fail to close database resource on exception (ODR_OPEN_DATABASE_RESOURCE_EXCEPTION_PATH)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#os-open-stream"><span class="std std-ref">OS: Method may fail to close stream (OS_OPEN_STREAM)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#os-open-stream-exception-path"><span class="std std-ref">OS: Method may fail to close stream on exception (OS_OPEN_STREAM_EXCEPTION_PATH)</span></a></p></li>
+</ul>
+</section>
+<section id="finduselesscontrolflow">
+<h3>FindUselessControlFlow<a class="headerlink" href="#finduselesscontrolflow" title="Link to this heading"></a></h3>
+<p> This detector looks for control flow statements which have no effect.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ucf-useless-control-flow"><span class="std std-ref">UCF: Useless control flow (UCF_USELESS_CONTROL_FLOW)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ucf-useless-control-flow-next-line"><span class="std std-ref">UCF: Useless control flow to next line (UCF_USELESS_CONTROL_FLOW_NEXT_LINE)</span></a></p></li>
+</ul>
+</section>
+<section id="findunreleasedlock">
+<h3>FindUnreleasedLock<a class="headerlink" href="#findunreleasedlock" title="Link to this heading"></a></h3>
+<p> This detector looks for JSR-166 (<code>java.util.concurrent</code>)
+locks which are acquired, but not released on all paths out of the method.&nbsp;
+The detector also detects if a lock is released without even being opened in the first place.
+It is a moderately fast detector.&nbsp; Note that in order to use this
+detector, you need to have the <code>java.util.concurrent</code> package
+in the auxiliary classpath (or be analyzing the package itself).</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#cwo-closed-without-opened"><span class="std std-ref">CWO: Method releases lock without opening it (CWO_CLOSED_WITHOUT_OPENED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ul-unreleased-lock"><span class="std std-ref">UL: Method does not release lock on all paths (UL_UNRELEASED_LOCK)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ul-unreleased-lock-exception-path"><span class="std std-ref">UL: Method does not release lock on all exception paths (UL_UNRELEASED_LOCK_EXCEPTION_PATH)</span></a></p></li>
+</ul>
+</section>
+<section id="findrefcomparison">
+<h3>FindRefComparison<a class="headerlink" href="#findrefcomparison" title="Link to this heading"></a></h3>
+<p> This detector looks for places where two reference values are compared
+with the == or != operator, and the class is of a type (such as <code>java.lang.String</code>)
+where comparing reference values is generally an error.  It is a slow detector.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-doh"><span class="std std-ref">DMI: D’oh! A nonsensical method invocation (DMI_DOH)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ec-array-and-nonarray"><span class="std std-ref">EC: equals() used to compare array and nonarray (EC_ARRAY_AND_NONARRAY)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ec-bad-array-compare"><span class="std std-ref">EC: Invocation of equals() on an array, which is equivalent to == (EC_BAD_ARRAY_COMPARE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ec-incompatible-array-compare"><span class="std std-ref">EC: equals(…) used to compare incompatible arrays (EC_INCOMPATIBLE_ARRAY_COMPARE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ec-null-arg"><span class="std std-ref">EC: Call to equals(null) (EC_NULL_ARG)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ec-unrelated-class-and-interface"><span class="std std-ref">EC: Call to equals() comparing unrelated class and interface (EC_UNRELATED_CLASS_AND_INTERFACE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ec-unrelated-interfaces"><span class="std std-ref">EC: Call to equals() comparing different interface types (EC_UNRELATED_INTERFACES)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ec-unrelated-types"><span class="std std-ref">EC: Call to equals() comparing different types (EC_UNRELATED_TYPES)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ec-unrelated-types-using-pointer-equality"><span class="std std-ref">EC: Using pointer equality to compare different types (EC_UNRELATED_TYPES_USING_POINTER_EQUALITY)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#es-comparing-parameter-string-with-eq"><span class="std std-ref">ES: Comparison of String parameter using == or != (ES_COMPARING_PARAMETER_STRING_WITH_EQ)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#es-comparing-strings-with-eq"><span class="std std-ref">ES: Comparison of String objects using == or != (ES_COMPARING_STRINGS_WITH_EQ)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rc-ref-comparison"><span class="std std-ref">RC: Suspicious reference comparison (RC_REF_COMPARISON)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rc-ref-comparison-bad-practice"><span class="std std-ref">RC: Suspicious reference comparison to constant (RC_REF_COMPARISON_BAD_PRACTICE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rc-ref-comparison-bad-practice-boolean"><span class="std std-ref">RC: Suspicious reference comparison of Boolean values (RC_REF_COMPARISON_BAD_PRACTICE_BOOLEAN)</span></a></p></li>
+</ul>
+</section>
+<section id="findmismatchedwaitornotify">
+<h3>FindMismatchedWaitOrNotify<a class="headerlink" href="#findmismatchedwaitornotify" title="Link to this heading"></a></h3>
+<p> This detector looks for calls to wait(), notify(), or notifyAll()
+which do not appear to be made on an object which is currently locked.&nbsp;
+It is a moderately fast detector.&nbsp; <b>This detector is disabled because
+it is still under development, and produces too many false positives.</b></p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#mwn-mismatched-notify"><span class="std std-ref">MWN: Mismatched notify() (MWN_MISMATCHED_NOTIFY)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#mwn-mismatched-wait"><span class="std std-ref">MWN: Mismatched wait() (MWN_MISMATCHED_WAIT)</span></a></p></li>
+</ul>
+</section>
+<section id="findemptysynchronizedblock">
+<h3>FindEmptySynchronizedBlock<a class="headerlink" href="#findemptysynchronizedblock" title="Link to this heading"></a></h3>
+<p> This detector looks for empty synchronized blocks.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#esync-empty-sync"><span class="std std-ref">ESync: Empty synchronized block (ESync_EMPTY_SYNC)</span></a></p></li>
+</ul>
+</section>
+<section id="findinconsistentsync2">
+<h3>FindInconsistentSync2<a class="headerlink" href="#findinconsistentsync2" title="Link to this heading"></a></h3>
+<p> This detector looks for fields that are accessed in an inconsistent manner
+with respect to locking.  It is a slow detector.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#is2-inconsistent-sync"><span class="std std-ref">IS: Inconsistent synchronization (IS2_INCONSISTENT_SYNC)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#is-field-not-guarded"><span class="std std-ref">IS: Field not guarded against concurrent access (IS_FIELD_NOT_GUARDED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#msf-mutable-servlet-field"><span class="std std-ref">MSF: Mutable servlet field (MSF_MUTABLE_SERVLET_FIELD)</span></a></p></li>
+</ul>
+</section>
+<section id="findlocalselfassignment2">
+<h3>FindLocalSelfAssignment2<a class="headerlink" href="#findlocalselfassignment2" title="Link to this heading"></a></h3>
+<p> This detector looks for self assignments of local variables.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#sa-local-self-assignment"><span class="std std-ref">SA: Self assignment of local variable (SA_LOCAL_SELF_ASSIGNMENT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sa-local-self-assignment-instead-of-field"><span class="std std-ref">SA: Self assignment of local rather than assignment to field (SA_LOCAL_SELF_ASSIGNMENT_INSTEAD_OF_FIELD)</span></a></p></li>
+</ul>
+</section>
+<section id="incompatmask">
+<h3>IncompatMask<a class="headerlink" href="#incompatmask" title="Link to this heading"></a></h3>
+<p> This detector looks for suspicious bitwise logical expressions.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#bit-and"><span class="std std-ref">BIT: Incompatible bit masks (BIT_AND)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bit-and-zz"><span class="std std-ref">BIT: Check to see if ((…) &amp; 0) == 0 (BIT_AND_ZZ)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bit-ior"><span class="std std-ref">BIT: Incompatible bit masks (BIT_IOR)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bit-signed-check"><span class="std std-ref">BIT: Check for sign of bitwise operation (BIT_SIGNED_CHECK)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bit-signed-check-high-bit"><span class="std std-ref">BIT: Check for sign of bitwise operation involving negative number (BIT_SIGNED_CHECK_HIGH_BIT)</span></a></p></li>
+</ul>
+</section>
+<section id="lazyinit">
+<h3>LazyInit<a class="headerlink" href="#lazyinit" title="Link to this heading"></a></h3>
+<p> This detector looks for lazy field initialization where the
+field is not volatile.  It is a moderately fast detector.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#li-lazy-init-static"><span class="std std-ref">LI: Incorrect lazy initialization of static field (LI_LAZY_INIT_STATIC)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#li-lazy-init-update-static"><span class="std std-ref">LI: Incorrect lazy initialization and update of static field (LI_LAZY_INIT_UPDATE_STATIC)</span></a></p></li>
+</ul>
+</section>
+<section id="findjsr166lockmonitorenter">
+<h3>FindJSR166LockMonitorenter<a class="headerlink" href="#findjsr166lockmonitorenter" title="Link to this heading"></a></h3>
+<p> This detector looks for ordinary synchronization performed
+on JSR166 locks.  It is a moderately fast detector.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#jlm-jsr166-lock-monitorenter"><span class="std std-ref">JLM: Synchronization performed on Lock (JLM_JSR166_LOCK_MONITORENTER)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#jlm-jsr166-utilconcurrent-monitorenter"><span class="std std-ref">JLM: Synchronization performed on util.concurrent instance (JLM_JSR166_UTILCONCURRENT_MONITORENTER)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#jml-jsr166-calling-wait-rather-than-await"><span class="std std-ref">JLM: Using monitor style wait methods on util.concurrent abstraction (JML_JSR166_CALLING_WAIT_RATHER_THAN_AWAIT)</span></a></p></li>
+</ul>
+</section>
+<section id="finduncalledprivatemethods">
+<h3>FindUncalledPrivateMethods<a class="headerlink" href="#finduncalledprivatemethods" title="Link to this heading"></a></h3>
+<p> This detector looks for private methods that are never called.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#upm-uncalled-private-method"><span class="std std-ref">UPM: Private method is never called (UPM_UNCALLED_PRIVATE_METHOD)</span></a></p></li>
+</ul>
+</section>
+<section id="uncallablemethodofanonymousclass">
+<h3>UncallableMethodOfAnonymousClass<a class="headerlink" href="#uncallablemethodofanonymousclass" title="Link to this heading"></a></h3>
+<p> This detector looks for anonymous inner classes that define methods
+that are probably intended to but do not override methods in a superclass.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#umac-uncallable-method-of-anonymous-class"><span class="std std-ref">UMAC: Uncallable method defined in anonymous class (UMAC_UNCALLABLE_METHOD_OF_ANONYMOUS_CLASS)</span></a></p></li>
+</ul>
+</section>
+<section id="stringconcatenation">
+<h3>StringConcatenation<a class="headerlink" href="#stringconcatenation" title="Link to this heading"></a></h3>
+<p> This detector looks for String concatenation in loops using +.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#sbsc-use-stringbuffer-concatenation"><span class="std std-ref">SBSC: Method concatenates strings using + in a loop (SBSC_USE_STRINGBUFFER_CONCATENATION)</span></a></p></li>
+</ul>
+</section>
+<section id="invalidjunittest">
+<h3>InvalidJUnitTest<a class="headerlink" href="#invalidjunittest" title="Link to this heading"></a></h3>
+<p> This detector looks for JUnit tests that are malformed.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#iju-bad-suite-method"><span class="std std-ref">IJU: TestCase declares a bad suite method (IJU_BAD_SUITE_METHOD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#iju-no-tests"><span class="std std-ref">IJU: TestCase has no tests (IJU_NO_TESTS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#iju-setup-no-super"><span class="std std-ref">IJU: TestCase defines setUp that doesn’t call super.setUp() (IJU_SETUP_NO_SUPER)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#iju-suite-not-static"><span class="std std-ref">IJU: TestCase implements a non-static suite method (IJU_SUITE_NOT_STATIC)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#iju-teardown-no-super"><span class="std std-ref">IJU: TestCase defines tearDown that doesn’t call super.tearDown() (IJU_TEARDOWN_NO_SUPER)</span></a></p></li>
+</ul>
+</section>
+<section id="badlyoverriddenadapter">
+<h3>BadlyOverriddenAdapter<a class="headerlink" href="#badlyoverriddenadapter" title="Link to this heading"></a></h3>
+<p> This detector looks for code that extends an Adapter class and overrides a Listener
+method with the wrong signature. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#boa-badly-overridden-adapter"><span class="std std-ref">BOA: Class overrides a method implemented in super class Adapter wrongly (BOA_BADLY_OVERRIDDEN_ADAPTER)</span></a></p></li>
+</ul>
+</section>
+<section id="badresultsetaccess">
+<h3>BadResultSetAccess<a class="headerlink" href="#badresultsetaccess" title="Link to this heading"></a></h3>
+<p> This detector looks for calls to getXXX or setXXX methods of a result set where the
+field index is 0. As ResultSet fields start at index 1, this is always a mistake.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#sql-bad-prepared-statement-access"><span class="std std-ref">SQL: Method attempts to access a prepared statement parameter with index 0 (SQL_BAD_PREPARED_STATEMENT_ACCESS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sql-bad-resultset-access"><span class="std std-ref">SQL: Method attempts to access a result set field with index 0 (SQL_BAD_RESULTSET_ACCESS)</span></a></p></li>
+</ul>
+</section>
+<section id="superfluousinstanceof">
+<h3>SuperfluousInstanceOf<a class="headerlink" href="#superfluousinstanceof" title="Link to this heading"></a></h3>
+<p> This detector looks for type checks using the instanceof operator where the determination
+can be done statically. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#sio-superfluous-instanceof"><span class="std std-ref">SIO: Unnecessary type check done using instanceof operator (SIO_SUPERFLUOUS_INSTANCEOF)</span></a></p></li>
+</ul>
+</section>
+<section id="suspiciousthreadinterrupted">
+<h3>SuspiciousThreadInterrupted<a class="headerlink" href="#suspiciousthreadinterrupted" title="Link to this heading"></a></h3>
+<p>
+This detector looks for calls to Thread.interrupted() from a non-static context. If it is called from
+Thread.currentThread().interrupted(), then it is just a useless exercise, just use Thread.interrupted().
+However if it is called on an arbitrary thread object, it is most probably an error, as interrupted()
+is always called on the current thread.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#sti-interrupted-on-currentthread"><span class="std std-ref">STI: Unneeded use of currentThread() call, to call interrupted() (STI_INTERRUPTED_ON_CURRENTTHREAD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sti-interrupted-on-unknownthread"><span class="std std-ref">STI: Static Thread.interrupted() method invoked on thread instance (STI_INTERRUPTED_ON_UNKNOWNTHREAD)</span></a></p></li>
+</ul>
+</section>
+<section id="finddeadlocalstores">
+<h3>FindDeadLocalStores<a class="headerlink" href="#finddeadlocalstores" title="Link to this heading"></a></h3>
+<p>
+This detector looks for assignments to local variables that
+are never subsequently read. It is a moderately fast detector.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#dls-dead-local-increment-in-return"><span class="std std-ref">DLS: Useless increment in return statement (DLS_DEAD_LOCAL_INCREMENT_IN_RETURN)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dls-dead-local-store"><span class="std std-ref">DLS: Dead store to local variable (DLS_DEAD_LOCAL_STORE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dls-dead-local-store-of-null"><span class="std std-ref">DLS: Dead store of null to local variable (DLS_DEAD_LOCAL_STORE_OF_NULL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dls-dead-local-store-shadows-field"><span class="std std-ref">DLS: Dead store to local variable that shadows field (DLS_DEAD_LOCAL_STORE_SHADOWS_FIELD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dls-dead-store-of-class-literal"><span class="std std-ref">DLS: Dead store of class literal (DLS_DEAD_STORE_OF_CLASS_LITERAL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ip-parameter-is-dead-but-overwritten"><span class="std std-ref">IP: A parameter is dead upon entry to a method but overwritten (IP_PARAMETER_IS_DEAD_BUT_OVERWRITTEN)</span></a></p></li>
+</ul>
+</section>
+<section id="findmaskedfields">
+<h3>FindMaskedFields<a class="headerlink" href="#findmaskedfields" title="Link to this heading"></a></h3>
+<p> This detector looks for class level fields that are masked by
+local fields defined in methods.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#mf-class-masks-field"><span class="std std-ref">MF: Class defines field that masks a superclass field (MF_CLASS_MASKS_FIELD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#mf-method-masks-field"><span class="std std-ref">MF: Method defines a variable that obscures a field (MF_METHOD_MASKS_FIELD)</span></a></p></li>
+</ul>
+</section>
+<section id="wrongmapiterator">
+<h3>WrongMapIterator<a class="headerlink" href="#wrongmapiterator" title="Link to this heading"></a></h3>
+<p> This detector looks for accessing the value of a Map entry, using a key that was retrieved from
+a keySet iterator. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#wmi-wrong-map-iterator"><span class="std std-ref">WMI: Inefficient use of keySet iterator instead of entrySet iterator (WMI_WRONG_MAP_ITERATOR)</span></a></p></li>
+</ul>
+</section>
+<section id="instantiatestaticclass">
+<h3>InstantiateStaticClass<a class="headerlink" href="#instantiatestaticclass" title="Link to this heading"></a></h3>
+<p> This detector looks for code that creates objects based on classes that only define static methods.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#isc-instantiate-static-class"><span class="std std-ref">ISC: Needless instantiation of class that only supplies static methods (ISC_INSTANTIATE_STATIC_CLASS)</span></a></p></li>
+</ul>
+</section>
+<section id="runtimeexceptioncapture">
+<h3>RuntimeExceptionCapture<a class="headerlink" href="#runtimeexceptioncapture" title="Link to this heading"></a></h3>
+<p> This detector looks for catch clauses that catch Exception,
+when no code in the block throws Exception. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#rec-catch-exception"><span class="std std-ref">REC: Exception is caught when Exception is not thrown (REC_CATCH_EXCEPTION)</span></a></p></li>
+</ul>
+</section>
+<section id="dontcatchnullpointerexception">
+<h3>DontCatchNullPointerException<a class="headerlink" href="#dontcatchnullpointerexception" title="Link to this heading"></a></h3>
+<p>Nullpointer exceptions should not be caught.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#dcn-nullpointer-exception"><span class="std std-ref">DCN: NullPointerException caught (DCN_NULLPOINTER_EXCEPTION)</span></a></p></li>
+</ul>
+</section>
+<section id="findfloatequality">
+<h3>FindFloatEquality<a class="headerlink" href="#findfloatequality" title="Link to this heading"></a></h3>
+<p> Looks for floating point equality expressions. A fast detector. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#fe-floating-point-equality"><span class="std std-ref">FE: Test for floating point equality (FE_FLOATING_POINT_EQUALITY)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#fe-test-if-equal-to-not-a-number"><span class="std std-ref">FE: Doomed test for equality to NaN (FE_TEST_IF_EQUAL_TO_NOT_A_NUMBER)</span></a></p></li>
+</ul>
+</section>
+<section id="findunsatisfiedobligation">
+<h3>FindUnsatisfiedObligation<a class="headerlink" href="#findunsatisfiedobligation" title="Link to this heading"></a></h3>
+<p>This detector looks for I/O streams and database resources that
+are not cleaned up on all paths out of a method.  This is a slow detector.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#obl-unsatisfied-obligation"><span class="std std-ref">OBL: Method may fail to clean up stream or resource (OBL_UNSATISFIED_OBLIGATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#obl-unsatisfied-obligation-exception-edge"><span class="std std-ref">OBL: Method may fail to clean up stream or resource on checked exception (OBL_UNSATISFIED_OBLIGATION_EXCEPTION_EDGE)</span></a></p></li>
+</ul>
+</section>
+<section id="unnecessarymath">
+<h3>UnnecessaryMath<a class="headerlink" href="#unnecessarymath" title="Link to this heading"></a></h3>
+<p>This detector looks for code that calls java.lang.Math static methods on constant values,
+where the resultant value is a statically known constant. It is faster, and sometimes more
+accurate, to use the constant instead.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#um-unnecessary-math"><span class="std std-ref">UM: Method calls static Math class method on a constant value (UM_UNNECESSARY_MATH)</span></a></p></li>
+</ul>
+</section>
+<section id="redundantinterfaces">
+<h3>RedundantInterfaces<a class="headerlink" href="#redundantinterfaces" title="Link to this heading"></a></h3>
+<p>This detector looks for classes that declare they implement the same interface
+as a super class. This is redundant, if a superclass implements an interface, so does
+the subclass.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ri-redundant-interfaces"><span class="std std-ref">RI: Class implements same interface as superclass (RI_REDUNDANT_INTERFACES)</span></a></p></li>
+</ul>
+</section>
+<section id="multithreadedinstanceaccess">
+<h3>MultithreadedInstanceAccess<a class="headerlink" href="#multithreadedinstanceaccess" title="Link to this heading"></a></h3>
+<p>This detector looks for potential problems in implementing the Struts framework.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#mtia-suspect-servlet-instance-field"><span class="std std-ref">MTIA: Class extends Servlet class and uses instance variables (MTIA_SUSPECT_SERVLET_INSTANCE_FIELD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#mtia-suspect-struts-instance-field"><span class="std std-ref">MTIA: Class extends Struts Action class and uses instance variables (MTIA_SUSPECT_STRUTS_INSTANCE_FIELD)</span></a></p></li>
+</ul>
+</section>
+<section id="baduseofreturnvalue">
+<h3>BadUseOfReturnValue<a class="headerlink" href="#baduseofreturnvalue" title="Link to this heading"></a></h3>
+<p> Looks for cases where the return value of a function is discarded
+after being checked for non-null.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-check-for-positive-indexof"><span class="std std-ref">RV: Method checks to see if result of String.indexOf is positive (RV_CHECK_FOR_POSITIVE_INDEXOF)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-dont-just-null-check-readline"><span class="std std-ref">RV: Method discards result of readLine after checking if it is non-null (RV_DONT_JUST_NULL_CHECK_READLINE)</span></a></p></li>
+</ul>
+</section>
+<section id="methodreturncheck">
+<h3>MethodReturnCheck<a class="headerlink" href="#methodreturncheck" title="Link to this heading"></a></h3>
+<p> This detector looks for calls to methods where the return value
+is suspiciously ignored.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-check-compareto-for-specific-return-value"><span class="std std-ref">RV: Code checks for specific values returned by compareTo (RV_CHECK_COMPARETO_FOR_SPECIFIC_RETURN_VALUE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-exception-not-thrown"><span class="std std-ref">RV: Exception created and dropped rather than thrown (RV_EXCEPTION_NOT_THROWN)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-return-value-ignored"><span class="std std-ref">RV: Method ignores return value (RV_RETURN_VALUE_IGNORED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-return-value-ignored-bad-practice"><span class="std std-ref">RV: Method ignores exceptional return value (RV_RETURN_VALUE_IGNORED_BAD_PRACTICE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-return-value-ignored-inferred"><span class="std std-ref">RV: Method ignores return value, is this OK? (RV_RETURN_VALUE_IGNORED_INFERRED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-return-value-ignored-no-side-effect"><span class="std std-ref">RV: Return value of method without side effect is ignored (RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uc-useless-void-method"><span class="std std-ref">UC: Useless non-empty void method (UC_USELESS_VOID_METHOD)</span></a></p></li>
+</ul>
+</section>
+<section id="idivresultcasttodouble">
+<h3>IDivResultCastToDouble<a class="headerlink" href="#idivresultcasttodouble" title="Link to this heading"></a></h3>
+<p>
+This detector looks for places where the result of integer division is
+cast to double. Often, what was meant was to cast the integer operands
+to double and then perform the division.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#icast-idiv-cast-to-double"><span class="std std-ref">ICAST: Integral division result cast to double or float (ICAST_IDIV_CAST_TO_DOUBLE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#icast-int-cast-to-double-passed-to-ceil"><span class="std std-ref">ICAST: Integral value cast to double and then passed to Math.ceil (ICAST_INT_CAST_TO_DOUBLE_PASSED_TO_CEIL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#icast-int-cast-to-float-passed-to-round"><span class="std std-ref">ICAST: int value cast to float and then passed to Math.round (ICAST_INT_CAST_TO_FLOAT_PASSED_TO_ROUND)</span></a></p></li>
+</ul>
+</section>
+<section id="findbadcast2">
+<h3>FindBadCast2<a class="headerlink" href="#findbadcast2" title="Link to this heading"></a></h3>
+<p>
+This detector looks for bad casts of object references using data flow analysis.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#bc-bad-cast-to-abstract-collection"><span class="std std-ref">BC: Questionable cast to abstract collection (BC_BAD_CAST_TO_ABSTRACT_COLLECTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bc-bad-cast-to-concrete-collection"><span class="std std-ref">BC: Questionable cast to concrete collection (BC_BAD_CAST_TO_CONCRETE_COLLECTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bc-impossible-cast"><span class="std std-ref">BC: Impossible cast (BC_IMPOSSIBLE_CAST)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bc-impossible-downcast"><span class="std std-ref">BC: Impossible downcast (BC_IMPOSSIBLE_DOWNCAST)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bc-impossible-downcast-of-toarray"><span class="std std-ref">BC: Impossible downcast of toArray() result (BC_IMPOSSIBLE_DOWNCAST_OF_TOARRAY)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bc-impossible-instanceof"><span class="std std-ref">BC: instanceof will always return false (BC_IMPOSSIBLE_INSTANCEOF)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bc-unconfirmed-cast"><span class="std std-ref">BC: Unchecked/unconfirmed cast (BC_UNCONFIRMED_CAST)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bc-unconfirmed-cast-of-return-value"><span class="std std-ref">BC: Unchecked/unconfirmed cast of return value from method (BC_UNCONFIRMED_CAST_OF_RETURN_VALUE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bc-vacuous-instanceof"><span class="std std-ref">BC: instanceof will always return true (BC_VACUOUS_INSTANCEOF)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-null-instanceof"><span class="std std-ref">NP: A known null value is checked to see if it is an instance of a type (NP_NULL_INSTANCEOF)</span></a></p></li>
+</ul>
+</section>
+<section id="finduseofnonserializablevalue">
+<h3>FindUseOfNonSerializableValue<a class="headerlink" href="#finduseofnonserializablevalue" title="Link to this heading"></a></h3>
+<p>
+This detector looks for uses of non Serializable objects in contexts that require them to be serializable.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-nonserializable-object-written"><span class="std std-ref">DMI: Non-serializable object written to ObjectOutput (DMI_NONSERIALIZABLE_OBJECT_WRITTEN)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#j2ee-store-of-non-serializable-object-into-session"><span class="std std-ref">J2EE: Store of non-serializable object into HttpSession (J2EE_STORE_OF_NON_SERIALIZABLE_OBJECT_INTO_SESSION)</span></a></p></li>
+</ul>
+</section>
+<section id="badsyntaxforregularexpression">
+<h3>BadSyntaxForRegularExpression<a class="headerlink" href="#badsyntaxforregularexpression" title="Link to this heading"></a></h3>
+<p> This detector looks for regular expressions that have invalid syntax.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#re-bad-syntax-for-regular-expression"><span class="std std-ref">RE: Invalid syntax for regular expression (RE_BAD_SYNTAX_FOR_REGULAR_EXPRESSION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#re-cant-use-file-separator-as-regular-expression"><span class="std std-ref">RE: File.separator used for regular expression (RE_CANT_USE_FILE_SEPARATOR_AS_REGULAR_EXPRESSION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#re-possible-unintended-pattern"><span class="std std-ref">RE: “.” or “|” used for regular expression (RE_POSSIBLE_UNINTENDED_PATTERN)</span></a></p></li>
+</ul>
+</section>
+<section id="varargsproblems">
+<h3>VarArgsProblems<a class="headerlink" href="#varargsproblems" title="Link to this heading"></a></h3>
+<p> Looks for problems with arising from Java 5 varargs.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#va-primitive-array-passed-to-object-vararg"><span class="std std-ref">VA: Primitive array passed to function expecting a variable number of object arguments (VA_PRIMITIVE_ARRAY_PASSED_TO_OBJECT_VARARG)</span></a></p></li>
+</ul>
+</section>
+<section id="findpuzzlers">
+<h3>FindPuzzlers<a class="headerlink" href="#findpuzzlers" title="Link to this heading"></a></h3>
+<p> This detector looks for miscellaneous small errors
+mentioned by Joshua Bloch and Neal Gafter in
+their work on Programming Puzzlers.
+  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#bshift-wrong-add-priority"><span class="std std-ref">BSHIFT: Possible bad parsing of shift operation (BSHIFT_WRONG_ADD_PRIORITY)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bx-boxing-immediately-unboxed"><span class="std std-ref">Bx: Primitive value is boxed and then immediately unboxed (BX_BOXING_IMMEDIATELY_UNBOXED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bx-boxing-immediately-unboxed-to-perform-coercion"><span class="std std-ref">Bx: Primitive value is boxed then unboxed to perform primitive coercion (BX_BOXING_IMMEDIATELY_UNBOXED_TO_PERFORM_COERCION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bx-unboxed-and-coerced-for-ternary-operator"><span class="std std-ref">Bx: Primitive value is unboxed and coerced for ternary operator (BX_UNBOXED_AND_COERCED_FOR_TERNARY_OPERATOR)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#bx-unboxing-immediately-reboxed"><span class="std std-ref">Bx: Boxed value is unboxed and then immediately reboxed (BX_UNBOXING_IMMEDIATELY_REBOXED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dls-dead-local-store-in-return"><span class="std std-ref">DLS: Useless assignment in return statement (DLS_DEAD_LOCAL_STORE_IN_RETURN)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dls-overwritten-increment"><span class="std std-ref">DLS: Overwritten increment (DLS_OVERWRITTEN_INCREMENT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-bad-month"><span class="std std-ref">DMI: Bad constant value for month (DMI_BAD_MONTH)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-entry-sets-may-reuse-entry-objects"><span class="std std-ref">DMI: Adding elements of an entry set may fail due to reuse of Entry objects (DMI_ENTRY_SETS_MAY_REUSE_ENTRY_OBJECTS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-invoking-hashcode-on-array"><span class="std std-ref">DMI: Invocation of hashCode on an array (DMI_INVOKING_HASHCODE_ON_ARRAY)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-invoking-tostring-on-anonymous-array"><span class="std std-ref">USELESS_STRING: Invocation of toString on an unnamed array (DMI_INVOKING_TOSTRING_ON_ANONYMOUS_ARRAY)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-invoking-tostring-on-array"><span class="std std-ref">USELESS_STRING: Invocation of toString on an array (DMI_INVOKING_TOSTRING_ON_ARRAY)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ec-bad-array-compare"><span class="std std-ref">EC: Invocation of equals() on an array, which is equivalent to == (EC_BAD_ARRAY_COMPARE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#icast-bad-shift-amount"><span class="std std-ref">BSHIFT: 32 bit int shifted by an amount not in the range -31..31 (ICAST_BAD_SHIFT_AMOUNT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#icast-integer-multiply-cast-to-long"><span class="std std-ref">ICAST: Result of integer multiplication cast to long (ICAST_INTEGER_MULTIPLY_CAST_TO_LONG)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#icast-questionable-unsigned-right-shift"><span class="std std-ref">BSHIFT: Unsigned right shift cast to short/byte (ICAST_QUESTIONABLE_UNSIGNED_RIGHT_SHIFT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ic-superclass-uses-subclass-during-initialization"><span class="std std-ref">IC: Superclass uses subclass during initialization (IC_SUPERCLASS_USES_SUBCLASS_DURING_INITIALIZATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#iju-assert-method-invoked-from-run-method"><span class="std std-ref">IJU: JUnit assertion in run method will not be noticed by JUnit (IJU_ASSERT_METHOD_INVOKED_FROM_RUN_METHOD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#im-average-computation-could-overflow"><span class="std std-ref">IM: Computation of average could overflow (IM_AVERAGE_COMPUTATION_COULD_OVERFLOW)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#im-bad-check-for-odd"><span class="std std-ref">IM: Check for oddness that won’t work for negative numbers (IM_BAD_CHECK_FOR_ODD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#im-multiplying-result-of-irem"><span class="std std-ref">IM: Integer multiply of result of integer remainder (IM_MULTIPLYING_RESULT_OF_IREM)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#pz-dont-reuse-entry-objects-in-iterators"><span class="std std-ref">PZ: Don’t reuse entry objects in iterators (PZ_DONT_REUSE_ENTRY_OBJECTS_IN_ITERATORS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-negating-result-of-compareto"><span class="std std-ref">RV: Negating the result of compareTo()/compare() (RV_NEGATING_RESULT_OF_COMPARETO)</span></a></p></li>
+</ul>
+</section>
+<section id="intcast2longasinstant">
+<h3>IntCast2LongAsInstant<a class="headerlink" href="#intcast2longasinstant" title="Link to this heading"></a></h3>
+<p> Finds uses of 32-bit values to describe milliseconds since the epoch.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#icast-int-2-long-as-instant"><span class="std std-ref">ICAST: int value converted to long and used as absolute time (ICAST_INT_2_LONG_AS_INSTANT)</span></a></p></li>
+</ul>
+</section>
+<section id="findsleepwithlockheld">
+<h3>FindSleepWithLockHeld<a class="headerlink" href="#findsleepwithlockheld" title="Link to this heading"></a></h3>
+<p>
+   This detector looks for calls to Thread.sleep() made with
+   a lock held.  It is a slow detector.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#swl-sleep-with-lock-held"><span class="std std-ref">SWL: Method calls Thread.sleep() with a lock held (SWL_SLEEP_WITH_LOCK_HELD)</span></a></p></li>
+</ul>
+</section>
+<section id="duplicatebranches">
+<h3>DuplicateBranches<a class="headerlink" href="#duplicatebranches" title="Link to this heading"></a></h3>
+<p> This detector looks for if/else or switch statements that have the
+same code for two branches, thus rendering the test useless. This often
+is caused by copying and pasting the two branches, causing incorrect logic
+for the one branch.</p><p></p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#db-duplicate-branches"><span class="std std-ref">DB: Method uses the same code for two branches (DB_DUPLICATE_BRANCHES)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#db-duplicate-switch-clauses"><span class="std std-ref">DB: Method uses the same code for two switch clauses (DB_DUPLICATE_SWITCH_CLAUSES)</span></a></p></li>
+</ul>
+</section>
+<section id="xmlfactorybypass">
+<h3>XMLFactoryBypass<a class="headerlink" href="#xmlfactorybypass" title="Link to this heading"></a></h3>
+<p> This detector looks for direct allocations of implementations of XML interfaces.
+This ties the code to a specific implementation, rather than using the supplied
+factory pattern to create these objects.</p>
+<p></p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#xfb-xml-factory-bypass"><span class="std std-ref">XFB: Method directly allocates a specific implementation of xml interfaces (XFB_XML_FACTORY_BYPASS)</span></a></p></li>
+</ul>
+</section>
+<section id="confusedinheritance">
+<h3>ConfusedInheritance<a class="headerlink" href="#confusedinheritance" title="Link to this heading"></a></h3>
+<p>
+This detector looks for final classes that declare protected members. As this
+class cannot be derived from, the use of protected access for members is
+incorrect. The access should be changed to public or private to represent
+the correct intention of the field. This was probably caused by a change in
+use for this class, without completely changing all of the class to the new
+paradigm.
+</p>
+<p></p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ci-confused-inheritance"><span class="std std-ref">CI: Class is final but declares protected field (CI_CONFUSED_INHERITANCE)</span></a></p></li>
+</ul>
+</section>
+<section id="questionablebooleanassignment">
+<h3>QuestionableBooleanAssignment<a class="headerlink" href="#questionablebooleanassignment" title="Link to this heading"></a></h3>
+<p>
+This detector looks for simple assignments of literal boolean values to variables in
+conditional expressions.
+</p>
+<p></p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#qba-questionable-boolean-assignment"><span class="std std-ref">QBA: Method assigns boolean literal in boolean expression (QBA_QUESTIONABLE_BOOLEAN_ASSIGNMENT)</span></a></p></li>
+</ul>
+</section>
+<section id="appendingtoanobjectoutputstream">
+<h3>AppendingToAnObjectOutputStream<a class="headerlink" href="#appendingtoanobjectoutputstream" title="Link to this heading"></a></h3>
+<p>Looks for an attempt to append to an object output stream.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#io-appending-to-object-output-stream"><span class="std std-ref">IO: Doomed attempt to append to an object output stream (IO_APPENDING_TO_OBJECT_OUTPUT_STREAM)</span></a></p></li>
+</ul>
+</section>
+<section id="findunrelatedtypesingenericcontainer">
+<h3>FindUnrelatedTypesInGenericContainer<a class="headerlink" href="#findunrelatedtypesingenericcontainer" title="Link to this heading"></a></h3>
+<p> This detector looks at the arguments of calls to generic
+collection methods that receive a <code>java.lang.Object</code>
+to see if the argument's type is related to the collection's
+parameter. Arguments with unrelated class types are never going
+to be in the collection. For example, if <code>foo</code> is a
+<code>List&lt;String&gt;</code> and <code>bar</code> is a
+<code>StringBuffer</code>, the call <code>foo.contains(bar)</code>
+will always return false. This is a fast detector.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-collections-should-not-contain-themselves"><span class="std std-ref">DMI: Collections should not contain themselves (DMI_COLLECTIONS_SHOULD_NOT_CONTAIN_THEMSELVES)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-using-removeall-to-clear-collection"><span class="std std-ref">DMI: Don’t use removeAll to clear a collection (DMI_USING_REMOVEALL_TO_CLEAR_COLLECTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-vacuous-self-collection-call"><span class="std std-ref">DMI: Vacuous call to collections (DMI_VACUOUS_SELF_COLLECTION_CALL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#gc-unchecked-type-in-generic-call"><span class="std std-ref">GC: Unchecked type in generic call (GC_UNCHECKED_TYPE_IN_GENERIC_CALL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#gc-unrelated-types"><span class="std std-ref">GC: No relationship between generic parameter and method argument (GC_UNRELATED_TYPES)</span></a></p></li>
+</ul>
+</section>
+<section id="staticcalendardetector">
+<h3>StaticCalendarDetector<a class="headerlink" href="#staticcalendardetector" title="Link to this heading"></a></h3>
+<p>This detector warns about static fields of type java.util.Calendar or java.text.DateFormat (and subclasses) because
+ Calendars are inherently unsafe for multithreaded use.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#stcal-invoke-on-static-calendar-instance"><span class="std std-ref">STCAL: Call to static Calendar (STCAL_INVOKE_ON_STATIC_CALENDAR_INSTANCE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#stcal-invoke-on-static-date-format-instance"><span class="std std-ref">STCAL: Call to static DateFormat (STCAL_INVOKE_ON_STATIC_DATE_FORMAT_INSTANCE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#stcal-static-calendar-instance"><span class="std std-ref">STCAL: Static Calendar field (STCAL_STATIC_CALENDAR_INSTANCE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#stcal-static-simple-date-format-instance"><span class="std std-ref">STCAL: Static DateFormat (STCAL_STATIC_SIMPLE_DATE_FORMAT_INSTANCE)</span></a></p></li>
+</ul>
+</section>
+<section id="checktypequalifiers">
+<h3>CheckTypeQualifiers<a class="headerlink" href="#checktypequalifiers" title="Link to this heading"></a></h3>
+<p>Check for violations of properties specified by JSR-305
+type qualifier annotations.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#tq-always-value-used-where-never-required"><span class="std std-ref">TQ: Value annotated as carrying a type qualifier used where a value that must not carry that qualifier is required (TQ_ALWAYS_VALUE_USED_WHERE_NEVER_REQUIRED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#tq-comparing-values-with-incompatible-type-qualifiers"><span class="std std-ref">TQ: Comparing values with incompatible type qualifiers (TQ_COMPARING_VALUES_WITH_INCOMPATIBLE_TYPE_QUALIFIERS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#tq-explicit-unknown-source-value-reaches-always-sink"><span class="std std-ref">TQ: Value required to have type qualifier, but marked as unknown (TQ_EXPLICIT_UNKNOWN_SOURCE_VALUE_REACHES_ALWAYS_SINK)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#tq-explicit-unknown-source-value-reaches-never-sink"><span class="std std-ref">TQ: Value required to not have type qualifier, but marked as unknown (TQ_EXPLICIT_UNKNOWN_SOURCE_VALUE_REACHES_NEVER_SINK)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#tq-maybe-source-value-reaches-always-sink"><span class="std std-ref">TQ: Value that might not carry a type qualifier is always used in a way requires that type qualifier (TQ_MAYBE_SOURCE_VALUE_REACHES_ALWAYS_SINK)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#tq-maybe-source-value-reaches-never-sink"><span class="std std-ref">TQ: Value that might carry a type qualifier is always used in a way prohibits it from having that type qualifier (TQ_MAYBE_SOURCE_VALUE_REACHES_NEVER_SINK)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#tq-never-value-used-where-always-required"><span class="std std-ref">TQ: Value annotated as never carrying a type qualifier used where value carrying that qualifier is required (TQ_NEVER_VALUE_USED_WHERE_ALWAYS_REQUIRED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#tq-unknown-value-used-where-always-strictly-required"><span class="std std-ref">TQ: Value without a type qualifier used where a value is required to have that qualifier (TQ_UNKNOWN_VALUE_USED_WHERE_ALWAYS_STRICTLY_REQUIRED)</span></a></p></li>
+</ul>
+</section>
+<section id="crosssitescripting">
+<h3>CrossSiteScripting<a class="headerlink" href="#crosssitescripting" title="Link to this heading"></a></h3>
+<p> This detector looks for obvious/blatant cases of cross site scripting vulnerabilities.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#hrs-request-parameter-to-cookie"><span class="std std-ref">HRS: HTTP cookie formed from untrusted input (HRS_REQUEST_PARAMETER_TO_COOKIE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#hrs-request-parameter-to-http-header"><span class="std std-ref">HRS: HTTP Response splitting vulnerability (HRS_REQUEST_PARAMETER_TO_HTTP_HEADER)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#pt-absolute-path-traversal"><span class="std std-ref">PT: Absolute path traversal in servlet (PT_ABSOLUTE_PATH_TRAVERSAL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#pt-relative-path-traversal"><span class="std std-ref">PT: Relative path traversal in servlet (PT_RELATIVE_PATH_TRAVERSAL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#xss-request-parameter-to-jsp-writer"><span class="std std-ref">XSS: JSP reflected cross site scripting vulnerability (XSS_REQUEST_PARAMETER_TO_JSP_WRITER)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#xss-request-parameter-to-send-error"><span class="std std-ref">XSS: Servlet reflected cross site scripting vulnerability in error page (XSS_REQUEST_PARAMETER_TO_SEND_ERROR)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#xss-request-parameter-to-servlet-writer"><span class="std std-ref">XSS: Servlet reflected cross site scripting vulnerability (XSS_REQUEST_PARAMETER_TO_SERVLET_WRITER)</span></a></p></li>
+</ul>
+</section>
+<section id="dontignoreresultofputifabsent">
+<h3>DontIgnoreResultOfPutIfAbsent<a class="headerlink" href="#dontignoreresultofputifabsent" title="Link to this heading"></a></h3>
+<p>Checks that if the result of putIfAbsent is ignored,
+  the value passed as the second argument is not reused. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#rv-return-value-of-putifabsent-ignored"><span class="std std-ref">RV: Return value of putIfAbsent ignored, value passed to putIfAbsent reused (RV_RETURN_VALUE_OF_PUTIFABSENT_IGNORED)</span></a></p></li>
+</ul>
+</section>
+<section id="readofinstancefieldinmethodinvokedbyconstructorinsuperclass">
+<h3>ReadOfInstanceFieldInMethodInvokedByConstructorInSuperclass<a class="headerlink" href="#readofinstancefieldinmethodinvokedbyconstructorinsuperclass" title="Link to this heading"></a></h3>
+<p>Checks for methods invoked from constructors for superclasses.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ur-uninit-read-called-from-super-constructor"><span class="std std-ref">UR: Uninitialized read of field method called from constructor of superclass (UR_UNINIT_READ_CALLED_FROM_SUPER_CONSTRUCTOR)</span></a></p></li>
+</ul>
+</section>
+<section id="atomicityproblem">
+<h3>AtomicityProblem<a class="headerlink" href="#atomicityproblem" title="Link to this heading"></a></h3>
+<p> Finds sequences of operations (e.g., get/put) on a concurrent abstraction
+    that will not be executed atomically.
+    </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#at-operation-sequence-on-concurrent-abstraction"><span class="std std-ref">AT: Sequence of calls to concurrent abstraction may not be atomic (AT_OPERATION_SEQUENCE_ON_CONCURRENT_ABSTRACTION)</span></a></p></li>
+</ul>
+</section>
+<section id="resourceinmultiplethreadsdetector">
+<h3>ResourceInMultipleThreadsDetector<a class="headerlink" href="#resourceinmultiplethreadsdetector" title="Link to this heading"></a></h3>
+<p> Finds non-atomic typed resources that are used in multiple threads without proper synchronization.
+    </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#at-unsafe-resource-access-in-thread"><span class="std std-ref">AT: Operation on resource is not safe in a multithreaded context (AT_UNSAFE_RESOURCE_ACCESS_IN_THREAD)</span></a></p></li>
+</ul>
+</section>
+<section id="defaultencodingdetector">
+<h3>DefaultEncodingDetector<a class="headerlink" href="#defaultencodingdetector" title="Link to this heading"></a></h3>
+<p> Checks for calls to methods which perform a byte to String (or String to byte) conversion using the user's default
+ platform encoding. This can cause the application behavior to vary between platforms.  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#dm-default-encoding"><span class="std std-ref">Dm: Reliance on default encoding (DM_DEFAULT_ENCODING)</span></a></p></li>
+</ul>
+</section>
+<section id="checkrelaxingnullnessannotation">
+<h3>CheckRelaxingNullnessAnnotation<a class="headerlink" href="#checkrelaxingnullnessannotation" title="Link to this heading"></a></h3>
+<p>Checks that overriding methods do not relax @Nonnull (made @CheckForNull) on return values
+or @CheckForNull (made @Nonnull) on parameters.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#np-method-parameter-tightens-annotation"><span class="std std-ref">NP: Method tightens nullness annotation on parameter (NP_METHOD_PARAMETER_TIGHTENS_ANNOTATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#np-method-return-relaxing-annotation"><span class="std std-ref">NP: Method relaxes nullness annotation on return value (NP_METHOD_RETURN_RELAXING_ANNOTATION)</span></a></p></li>
+</ul>
+</section>
+<section id="dontassertinstanceofintests">
+<h3>DontAssertInstanceofInTests<a class="headerlink" href="#dontassertinstanceofintests" title="Link to this heading"></a></h3>
+<p>Detector for patterns in JUnit tests where the type of an object
+   is checked by asserting the instanceof operator.</p>
+<p>
+   This should be avoided as the ClassCastException that would result
+   from an improper cast may provide more information regarding the
+   cause of the error than a "false is not true" message which would
+   result from asserting the result of the instanceof operator.
+</p>
+<p>It is a fast detector</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#jua-dont-assert-instanceof-in-tests"><span class="std std-ref">JUA:  Asserting value of instanceof in tests is not recommended.  (JUA_DONT_ASSERT_INSTANCEOF_IN_TESTS)</span></a></p></li>
+</ul>
+</section>
+<section id="findbadendofstreamcheck">
+<h3>FindBadEndOfStreamCheck<a class="headerlink" href="#findbadendofstreamcheck" title="Link to this heading"></a></h3>
+<p>Detector for patterns where the return value of java.io.FileInputStream.read() or
+   java.io.FileReader.read() is converted before checking against -1.</p>
+<p>
+   Both methods return an int. If this int is converted to byte (in the case of
+   FileInputStream.read()) then -1 and the byte 0xFF become indistinguishable.
+   If it is converted to char (in the case of FileReader.read()) then -1 becomes
+   0xFFFF which is Character.MAX_VALUE since characters are unsigned in Java.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#eos-bad-end-of-stream-check"><span class="std std-ref">EOS: Data read is converted before comparison to -1 (EOS_BAD_END_OF_STREAM_CHECK)</span></a></p></li>
+</ul>
+</section>
+<section id="reflectionincreaseaccessibility">
+<h3>ReflectionIncreaseAccessibility<a class="headerlink" href="#reflectionincreaseaccessibility" title="Link to this heading"></a></h3>
+<p>Detector for public methods instantiating a class they get in their parameter.</p>
+<p>
+   An attacker may invoke this method with a class that has no public constructor.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#reflc-reflection-may-increase-accessibility-of-class"><span class="std std-ref">REFLC: Public method uses reflection to create a class it gets in its parameter which could increase the accessibility of any class (REFLC_REFLECTION_MAY_INCREASE_ACCESSIBILITY_OF_CLASS)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#reflf-reflection-may-increase-accessibility-of-field"><span class="std std-ref">REFLF: Public method uses reflection to modify a field it gets in its parameter which could increase the accessibility of any class (REFLF_REFLECTION_MAY_INCREASE_ACCESSIBILITY_OF_FIELD)</span></a></p></li>
+</ul>
+</section>
+<section id="findoverridablemethodcall">
+<h3>FindOverridableMethodCall<a class="headerlink" href="#findoverridablemethodcall" title="Link to this heading"></a></h3>
+<p>
+   Detector for patterns where a constructor, a clone(), or a readObject() method
+   calls an overridable method.
+</p>
+<p>
+   Calling an overridable method from a constructor may result in the use of
+   uninitialized data. Calling such method from a clone(), or readObject() method
+   is insecure.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#mc-overridable-method-call-in-clone"><span class="std std-ref">MC: An overridable method is called from the clone() method. (MC_OVERRIDABLE_METHOD_CALL_IN_CLONE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#mc-overridable-method-call-in-constructor"><span class="std std-ref">MC: An overridable method is called from a constructor (MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#mc-overridable-method-call-in-read-object"><span class="std std-ref">MC: An overridable method is called from the readObject method. (MC_OVERRIDABLE_METHOD_CALL_IN_READ_OBJECT)</span></a></p></li>
+</ul>
+</section>
+<section id="constructorthrow">
+<h3>ConstructorThrow<a class="headerlink" href="#constructorthrow" title="Link to this heading"></a></h3>
+<p> Finds constructors that throw exceptions.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ct-constructor-throw"><span class="std std-ref">CT: Be wary of letting constructors throw exceptions. (CT_CONSTRUCTOR_THROW)</span></a></p></li>
+</ul>
+</section>
+<section id="findinstancelockonsharedstaticdata">
+<h3>FindInstanceLockOnSharedStaticData<a class="headerlink" href="#findinstancelockonsharedstaticdata" title="Link to this heading"></a></h3>
+<p>
+  Detector for patterns where a shared static data is modified by either an instance level non-static synchronized
+  method, or inside a synchronized block, which used a non-static lock object.
+</p>
+<p>
+   Programs must not use instance locks to protect static shared data because instance locks are ineffective
+   when two or more instances of the class are created.
+   Consequently, failure to use a static lock object leaves the shared state unprotected against concurrent access.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ssd-do-not-use-instance-lock-on-shared-static-data"><span class="std std-ref">SSD: Instance level lock was used on a shared static data (SSD_DO_NOT_USE_INSTANCE_LOCK_ON_SHARED_STATIC_DATA)</span></a></p></li>
+</ul>
+</section>
+<section id="dontusefloatsasloopcounters">
+<h3>DontUseFloatsAsLoopCounters<a class="headerlink" href="#dontusefloatsasloopcounters" title="Link to this heading"></a></h3>
+<p>Checks for floats in loop counters.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#fl-floats-as-loop-counters"><span class="std std-ref">FL: Do not use floating-point variables as loop counters (FL_FLOATS_AS_LOOP_COUNTERS)</span></a></p></li>
+</ul>
+</section>
+<section id="throwingexceptions">
+<h3>ThrowingExceptions<a class="headerlink" href="#throwingexceptions" title="Link to this heading"></a></h3>
+<p> This detector looks for methods throwing RuntimeException and methods
+that have Exception or Throwable in their throws clause. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#throws-method-throws-clause-basic-exception"><span class="std std-ref">THROWS: Method lists Exception in its throws clause, but it could be more specific. (THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#throws-method-throws-clause-throwable"><span class="std std-ref">THROWS: Method lists Throwable in its throws clause, but it could be more specific. (THROWS_METHOD_THROWS_CLAUSE_THROWABLE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#throws-method-throws-runtimeexception"><span class="std std-ref">THROWS: Method intentionally throws RuntimeException. (THROWS_METHOD_THROWS_RUNTIMEEXCEPTION)</span></a></p></li>
+</ul>
+</section>
+<section id="permissionssuper">
+<h3>PermissionsSuper<a class="headerlink" href="#permissionssuper" title="Link to this heading"></a></h3>
+<p>Checks method getPermissions() of classes implementing interface
+   java.security.SecureClassLoader. The methods must always call
+   super.getPermissions() to get the initial value of the object
+   which they return at the end.
+  </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#perm-super-not-called-in-getpermissions"><span class="std std-ref">PERM: Custom class loader does not call its superclass’s getPermissions() (PERM_SUPER_NOT_CALLED_IN_GETPERMISSIONS)</span></a></p></li>
+</ul>
+</section>
+<section id="findpotentialsecuritycheckbasedonuntrustedsource">
+<h3>FindPotentialSecurityCheckBasedOnUntrustedSource<a class="headerlink" href="#findpotentialsecuritycheckbasedonuntrustedsource" title="Link to this heading"></a></h3>
+<p>Looks for potential security checks on an untrusted source before entering a
+   doPrivileged block.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#usc-potential-security-check-based-on-untrusted-source"><span class="std std-ref">USC: Potential security check based on untrusted source. (USC_POTENTIAL_SECURITY_CHECK_BASED_ON_UNTRUSTED_SOURCE)</span></a></p></li>
+</ul>
+</section>
+<section id="findassertionswithsideeffects">
+<h3>FindAssertionsWithSideEffects<a class="headerlink" href="#findassertionswithsideeffects" title="Link to this heading"></a></h3>
+<p>Finds assertions with side effects.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ase-assertion-with-side-effect"><span class="std std-ref">ASE: Expression in assertion may produce a side effect (ASE_ASSERTION_WITH_SIDE_EFFECT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#ase-assertion-with-side-effect-method"><span class="std std-ref">ASE: Method invoked in assertion may produce a side effect (ASE_ASSERTION_WITH_SIDE_EFFECT_METHOD)</span></a></p></li>
+</ul>
+</section>
+<section id="findpublicattributes">
+<h3>FindPublicAttributes<a class="headerlink" href="#findpublicattributes" title="Link to this heading"></a></h3>
+<p>This detector looks for public attributes that are also written by the methods of the class.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#pa-public-array-attribute"><span class="std std-ref">PA: Array-type field is public (PA_PUBLIC_ARRAY_ATTRIBUTE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#pa-public-mutable-object-attribute"><span class="std std-ref">PA: Mutable object-type field is public (PA_PUBLIC_MUTABLE_OBJECT_ATTRIBUTE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#pa-public-primitive-attribute"><span class="std std-ref">PA: Primitive field is public (PA_PUBLIC_PRIMITIVE_ATTRIBUTE)</span></a></p></li>
+</ul>
+</section>
+<section id="findvulnerablesecuritycheckmethods">
+<h3>FindVulnerableSecurityCheckMethods<a class="headerlink" href="#findvulnerablesecuritycheckmethods" title="Link to this heading"></a></h3>
+<p>
+Methods that perform security checks should be prevented from being overridden, so they must be declared as
+private or final. Otherwise, these methods can be compromised when a malicious subclass overrides them
+and omits the checks.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#vsc-vulnerable-security-check-methods"><span class="std std-ref">VSC: Non-Private and non-final security check methods are vulnerable (VSC_VULNERABLE_SECURITY_CHECK_METHODS)</span></a></p></li>
+</ul>
+</section>
+<section id="findargumentassertions">
+<h3>FindArgumentAssertions<a class="headerlink" href="#findargumentassertions" title="Link to this heading"></a></h3>
+<p>Finds assertions that validate public method arguments.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#aa-assertion-of-arguments"><span class="std std-ref">AA: Assertion is used to validate an argument of a public method (AA_ASSERTION_OF_ARGUMENTS)</span></a></p></li>
+</ul>
+</section>
+<section id="unnecessaryenvusage">
+<h3>UnnecessaryEnvUsage<a class="headerlink" href="#unnecessaryenvusage" title="Link to this heading"></a></h3>
+<p>Checks for calls of System.getenv(), where the variable has an equivalent
+  Java property too.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#env-use-property-instead-of-env"><span class="std std-ref">ENV: It is preferable to use portable Java property instead of environment variable. (ENV_USE_PROPERTY_INSTEAD_OF_ENV)</span></a></p></li>
+</ul>
+</section>
+<section id="multipleinstantiationsofsingletons">
+<h3>MultipleInstantiationsOfSingletons<a class="headerlink" href="#multipleinstantiationsofsingletons" title="Link to this heading"></a></h3>
+<p> This detector looks for violations of the idioms for writing
+classes using singleton design pattern. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#sing-singleton-getter-not-synchronized"><span class="std std-ref">SING: Instance-getter method of class using singleton design pattern is not synchronized. (SING_SINGLETON_GETTER_NOT_SYNCHRONIZED)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sing-singleton-has-nonprivate-constructor"><span class="std std-ref">SING: Class using singleton design pattern has non-private constructor. (SING_SINGLETON_HAS_NONPRIVATE_CONSTRUCTOR)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sing-singleton-implements-cloneable"><span class="std std-ref">SING: Class using singleton design pattern directly implements Cloneable interface. (SING_SINGLETON_IMPLEMENTS_CLONEABLE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sing-singleton-implements-clone-method"><span class="std std-ref">SING: Class using singleton design pattern implements clone() method without being an unconditional CloneNotSupportedException-thrower. (SING_SINGLETON_IMPLEMENTS_CLONE_METHOD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sing-singleton-implements-serializable"><span class="std std-ref">SING: Class using singleton design pattern directly or indirectly implements Serializable interface. (SING_SINGLETON_IMPLEMENTS_SERIALIZABLE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#sing-singleton-indirectly-implements-cloneable"><span class="std std-ref">SING: Class using singleton design pattern indirectly implements Cloneable interface. (SING_SINGLETON_INDIRECTLY_IMPLEMENTS_CLONEABLE)</span></a></p></li>
+</ul>
+</section>
+<section id="findincreasedaccessibilityofmethods">
+<h3>FindIncreasedAccessibilityOfMethods<a class="headerlink" href="#findincreasedaccessibilityofmethods" title="Link to this heading"></a></h3>
+<p>Finds classes where the accessibility of the overridden or hidden method was increased.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#iaom-do-not-increase-method-accessibility"><span class="std std-ref">IAOM: Accessibility of the overridden or hidden method was increased. (IAOM_DO_NOT_INCREASE_METHOD_ACCESSIBILITY)</span></a></p></li>
+</ul>
+</section>
+<section id="sharedvariableatomicitydetector">
+<h3>SharedVariableAtomicityDetector<a class="headerlink" href="#sharedvariableatomicitydetector" title="Link to this heading"></a></h3>
+<p>
+  Looks for variables where the atomicity is not guaranteed,
+  where the synchronization is lacking for a field which is used in multiple methods.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#at-nonatomic-64bit-primitive"><span class="std std-ref">AT: This write of this 64-bit primitive variable may not be atomic (AT_NONATOMIC_64BIT_PRIMITIVE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#at-nonatomic-operations-on-shared-variable"><span class="std std-ref">AT: Operation on shared variable is not atomic (AT_NONATOMIC_OPERATIONS_ON_SHARED_VARIABLE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#at-stale-thread-write-of-primitive"><span class="std std-ref">AT: This write of this shared primitive variable may not be visible to other threads (AT_STALE_THREAD_WRITE_OF_PRIMITIVE)</span></a></p></li>
+</ul>
+</section>
+<section id="findhiddenmethod">
+<h3>FindHiddenMethod<a class="headerlink" href="#findhiddenmethod" title="Link to this heading"></a></h3>
+<p>
+  Looks for hiding of static, non-private methods by the subclass.
+  It has exceptions for main method, constructor, inner classes, and auto generated methods.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#hsm-hiding-method"><span class="std std-ref">HSM: Method hiding should be avoided. (HSM_HIDING_METHOD)</span></a></p></li>
+</ul>
+</section>
+<section id="unsafedetector">
+<h3>UnsafeDetector<a class="headerlink" href="#unsafedetector" title="Link to this heading"></a></h3>
+<p>Looks for uses of the Unsafe class.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#uns-unsafe-call"><span class="std std-ref">UNS: Call to Unsafe. (UNS_UNSAFE_CALL)</span></a></p></li>
+</ul>
+</section>
+<section id="findimpropersynchronization">
+<h3>FindImproperSynchronization<a class="headerlink" href="#findimpropersynchronization" title="Link to this heading"></a></h3>
+<p>Finds bad synchronizations on accessible lock objects and lock objects with accessible backing collections.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#usbc-unsafe-synchronization-with-accessible-backing-collection"><span class="std std-ref">USBC: Do not synchronize on a collection view, when the backing collection is accessible through methods (USBC_UNSAFE_SYNCHRONIZATION_WITH_ACCESSIBLE_BACKING_COLLECTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#usbc-unsafe-synchronization-with-backing-collection"><span class="std std-ref">USBC: Do not synchronize on a collection view when the backing collection is accessible (USBC_UNSAFE_SYNCHRONIZATION_WITH_BACKING_COLLECTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#usbc-unsafe-synchronization-with-inheritable-backing-collection"><span class="std std-ref">USBC: Do not synchronize on a collection view, when the backing collection is made accessible through class extension (USBC_UNSAFE_SYNCHRONIZATION_WITH_INHERITABLE_BACKING_COLLECTION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uso-unsafe-accessible-object-synchronization"><span class="std std-ref">USO: Use private final lock objects in synchronization blocks when the lock is accessible (USO_UNSAFE_ACCESSIBLE_OBJECT_SYNCHRONIZATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uso-unsafe-exposed-object-synchronization"><span class="std std-ref">USO: Do not expose inherited lock objects through methods by updating or returning them (USO_UNSAFE_EXPOSED_OBJECT_SYNCHRONIZATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uso-unsafe-inheritable-object-synchronization"><span class="std std-ref">USO: Use private final lock objects in synchronization blocks, when class can be extended (USO_UNSAFE_INHERITABLE_OBJECT_SYNCHRONIZATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uso-unsafe-method-synchronization"><span class="std std-ref">USO: Instead of synchronized methods, use private final lock objects with block synchronization (USO_UNSAFE_METHOD_SYNCHRONIZATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uso-unsafe-object-synchronization"><span class="std std-ref">USO: Use private final lock objects in synchronization blocks (USO_UNSAFE_OBJECT_SYNCHRONIZATION)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#uso-unsafe-static-method-synchronization"><span class="std std-ref">USO: Instead of static synchronized methods, use private final lock objects with block synchronization (USO_UNSAFE_STATIC_METHOD_SYNCHRONIZATION)</span></a></p></li>
+</ul>
+</section>
+</section>
+<section id="disabled-detectors">
+<h2>Disabled detectors<a class="headerlink" href="#disabled-detectors" title="Link to this heading"></a></h2>
+<p>These detectors are off by default:</p>
+<section id="emptyzipfileentry">
+<h3>EmptyZipFileEntry<a class="headerlink" href="#emptyzipfileentry" title="Link to this heading"></a></h3>
+<p> This looks for creation of empty ZIP file entries. It is a moderately fast detector.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#am-creates-empty-jar-file-entry"><span class="std std-ref">AM: Creates an empty jar file entry (AM_CREATES_EMPTY_JAR_FILE_ENTRY)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#am-creates-empty-zip-file-entry"><span class="std std-ref">AM: Creates an empty zip file entry (AM_CREATES_EMPTY_ZIP_FILE_ENTRY)</span></a></p></li>
+</ul>
+</section>
+<section id="calltounsupportedmethod">
+<h3>CallToUnsupportedMethod<a class="headerlink" href="#calltounsupportedmethod" title="Link to this heading"></a></h3>
+<p> This detector looks for calls to methods that are unsupported.<ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#dmi-unsupported-method"><span class="std std-ref">Dm: Call to unsupported method (DMI_UNSUPPORTED_METHOD)</span></a></p></li>
+</ul>
+</section>
+<section id="covariantarrayassignment">
+<h3>CovariantArrayAssignment<a class="headerlink" href="#covariantarrayassignment" title="Link to this heading"></a></h3>
+<p> This detector looks for covariant array assignments like Object[] array = new String[10] which may cause ArrayStoreException at runtime.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#caa-covariant-array-element-store"><span class="std std-ref">CAA: Possibly incompatible element is stored in covariant array (CAA_COVARIANT_ARRAY_ELEMENT_STORE)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#caa-covariant-array-field"><span class="std std-ref">CAA: Covariant array assignment to a field (CAA_COVARIANT_ARRAY_FIELD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#caa-covariant-array-local"><span class="std std-ref">CAA: Covariant array assignment to a local variable (CAA_COVARIANT_ARRAY_LOCAL)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#caa-covariant-array-return"><span class="std std-ref">CAA: Covariant array is returned from the method (CAA_COVARIANT_ARRAY_RETURN)</span></a></p></li>
+</ul>
+</section>
+<section id="inefficientinitializationinsideloop">
+<h3>InefficientInitializationInsideLoop<a class="headerlink" href="#inefficientinitializationinsideloop" title="Link to this heading"></a></h3>
+<p> This detector looks for objects initialized within loop which can be moved outside for better performance.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#iil-elements-get-length-in-loop"><span class="std std-ref">IIL: NodeList.getLength() called in a loop (IIL_ELEMENTS_GET_LENGTH_IN_LOOP)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#iil-pattern-compile-in-loop"><span class="std std-ref">IIL: Method calls Pattern.compile in a loop (IIL_PATTERN_COMPILE_IN_LOOP)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#iil-pattern-compile-in-loop-indirect"><span class="std std-ref">IIL: Method compiles the regular expression in a loop (IIL_PATTERN_COMPILE_IN_LOOP_INDIRECT)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#iil-prepare-statement-in-loop"><span class="std std-ref">IIL: Method calls prepareStatement in a loop (IIL_PREPARE_STATEMENT_IN_LOOP)</span></a></p></li>
+</ul>
+</section>
+<section id="inefficientindexof">
+<h3>InefficientIndexOf<a class="headerlink" href="#inefficientindexof" title="Link to this heading"></a></h3>
+<p> This detector looks for code that uses String.indexOf(String) or String.lastIndexOf(String),
+passing a constant string of length 1. It is recommended to use the more efficient integer implementations.
+A fast detector.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#iio-inefficient-index-of"><span class="std std-ref">IIO: Inefficient use of String.indexOf(String) (IIO_INEFFICIENT_INDEX_OF)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#iio-inefficient-last-index-of"><span class="std std-ref">IIO: Inefficient use of String.lastIndexOf(String) (IIO_INEFFICIENT_LAST_INDEX_OF)</span></a></p></li>
+</ul>
+</section>
+<section id="inefficienttoarray">
+<h3>InefficientToArray<a class="headerlink" href="#inefficienttoarray" title="Link to this heading"></a></h3>
+<p> This detector looks for code that converts Collections to arrays
+using the toArray() method that takes a prototype array, passing
+an array argument which is zero-length.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ita-inefficient-to-array"><span class="std std-ref">ITA: Method uses toArray() with zero-length array argument (ITA_INEFFICIENT_TO_ARRAY)</span></a></p></li>
+</ul>
+</section>
+<section id="badappletconstructor">
+<h3>BadAppletConstructor<a class="headerlink" href="#badappletconstructor" title="Link to this heading"></a></h3>
+<p>
+This detector looks for Applet constructors that call methods in the parent
+Applet that rely on the Applet stub. Since this stub isn't initialized until just
+before the init() method, these methods will fail in the constructor.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#bac-bad-applet-constructor"><span class="std std-ref">BAC: Bad Applet Constructor relies on uninitialized AppletStub (BAC_BAD_APPLET_CONSTRUCTOR)</span></a></p></li>
+</ul>
+</section>
+<section id="findcirculardependencies">
+<h3>FindCircularDependencies<a class="headerlink" href="#findcirculardependencies" title="Link to this heading"></a></h3>
+<p>This detector looks for circular dependencies among classes. </p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#cd-circular-dependency"><span class="std std-ref">CD: Test for circular dependencies among classes (CD_CIRCULAR_DEPENDENCY)</span></a></p></li>
+</ul>
+</section>
+<section id="publicsemaphores">
+<h3>PublicSemaphores<a class="headerlink" href="#publicsemaphores" title="Link to this heading"></a></h3>
+<p>This detector looks for public classes that synchronize and use wait(), notify() or notifyAll()
+on <b>this</b>. This exposes a synchronization implementation as a public artifact of the class.
+Clients of the class may use an instance of the class as its own synchronizing object, and cause
+havoc to the base implementation.
+</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ps-public-semaphores"><span class="std std-ref">PS: Class exposes synchronization and semaphores in its public interface (PS_PUBLIC_SEMAPHORES)</span></a></p></li>
+</ul>
+</section>
+<section id="inefficientmemberaccess">
+<h3>InefficientMemberAccess<a class="headerlink" href="#inefficientmemberaccess" title="Link to this heading"></a></h3>
+<p> This detector looks for internal classes that write to member variables of the
+owning class, when that member variable is private. In this case, a special compiler
+generated accessor method needs to be used to write to this variable. Relaxing the
+visibility to protected will allow the field to be directly written.</p>
+<p></p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#ima-inefficient-member-access"><span class="std std-ref">IMA: Method accesses a private member variable of owning class (IMA_INEFFICIENT_MEMBER_ACCESS)</span></a></p></li>
+</ul>
+</section>
+<section id="uselesssubclassmethod">
+<h3>UselessSubclassMethod<a class="headerlink" href="#uselesssubclassmethod" title="Link to this heading"></a></h3>
+<p>
+This detector looks for subclasses that implement methods defined in the super
+class, that only pass the parameters untouched to the parent class method.
+These methods can just be removed.
+</p>
+<p></p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#usm-useless-abstract-method"><span class="std std-ref">USM: Abstract Method is already defined in implemented interface (USM_USELESS_ABSTRACT_METHOD)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#usm-useless-subclass-method"><span class="std std-ref">USM: Method superfluously delegates to parent class method (USM_USELESS_SUBCLASS_METHOD)</span></a></p></li>
+</ul>
+</section>
+<section id="checkexpectedwarnings">
+<h3>CheckExpectedWarnings<a class="headerlink" href="#checkexpectedwarnings" title="Link to this heading"></a></h3>
+<p>Checks @ExpectedWarning and @NoWarning annotations.
+This detector is used only for testing SpotBugs.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#fb-missing-expected-warning"><span class="std std-ref">FB: Missing expected or desired warning from SpotBugs (FB_MISSING_EXPECTED_WARNING)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#fb-unexpected-warning"><span class="std std-ref">FB: Unexpected/undesired warning from SpotBugs (FB_UNEXPECTED_WARNING)</span></a></p></li>
+</ul>
+</section>
+<section id="dontreusepublicidentifiers">
+<h3>DontReusePublicIdentifiers<a class="headerlink" href="#dontreusepublicidentifiers" title="Link to this heading"></a></h3>
+<p>Checks for reuse of public identifiers, public utility classes, interfaces, or
+ packages in the Java Standard Library.</p><ul class="simple">
+<li><p><a class="reference internal" href="bugDescriptions.html#pi-do-not-reuse-public-identifiers-class-names"><span class="std std-ref">PI: Do not reuse public identifiers from JSL as class name (PI_DO_NOT_REUSE_PUBLIC_IDENTIFIERS_CLASS_NAMES)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#pi-do-not-reuse-public-identifiers-field-names"><span class="std std-ref">PI: Do not reuse public identifiers from JSL as field name (PI_DO_NOT_REUSE_PUBLIC_IDENTIFIERS_FIELD_NAMES)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#pi-do-not-reuse-public-identifiers-local-variable-names"><span class="std std-ref">PI: Do not reuse public identifiers from JSL as method name (PI_DO_NOT_REUSE_PUBLIC_IDENTIFIERS_LOCAL_VARIABLE_NAMES)</span></a></p></li>
+<li><p><a class="reference internal" href="bugDescriptions.html#pi-do-not-reuse-public-identifiers-method-names"><span class="std std-ref">PI: Do not reuse public identifiers from JSL as method name (PI_DO_NOT_REUSE_PUBLIC_IDENTIFIERS_METHOD_NAMES)</span></a></p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="bugDescriptions.html" class="btn btn-neutral float-left" title="Bug descriptions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="migration.html" class="btn btn-neutral float-right" title="Guide for migration from SpotBugs 3.1 to 4.0" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2022, spotbugs community.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

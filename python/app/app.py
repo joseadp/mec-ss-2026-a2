@@ -1,187 +1,65 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from flask import Flask, render_template, g, request, redirect, url_for,  make_response
-import logging, psycopg2
+import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from flask import Flask
+from datetime import timedelta
+import logging
 
+# Initialize Flask app
 app = Flask(__name__)
+# Signs the session cookie (used by flash messages). Loaded from .env via docker-compose.
+app.secret_key = os.environ.get('FLASK_SECRET_KEY')
+if not app.secret_key:
+    raise RuntimeError("FLASK_SECRET_KEY is not set. Create a .env file in the project root (see .env.example).")
 
+# Session cookie: not readable by JavaScript, not sent on cross-site POSTs,
+# and "Remember me" sessions expire after 7 days.
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE='Lax',
+    PERMANENT_SESSION_LIFETIME=timedelta(days=7),
+)
 
+from utils.auth import get_csrf_token
+app.jinja_env.globals['csrf_token'] = get_csrf_token
 
+# Initialize logger
+handler = logging.StreamHandler()
+handler.setLevel(logging.DEBUG)
+formatter = logging.Formatter('%(asctime)s [%(levelname)s] %(name)s:  %(message)s')
+handler.setFormatter(formatter)
 
-@app.route("/")
-def home():
-    return render_template("index.html");
+logger = logging.getLogger('logger')
+logger.setLevel(logging.DEBUG)
+logger.addHandler(handler)
 
+# Register Blueprints (Controllers)
+from controllers.home_controller import home_bp
+from controllers.signup_controller import signup_bp
+from controllers.part1_controller import part1_bp
+from controllers.part2_controller import part2_bp
+from controllers.part3_controller import part3_bp
+from controllers.addbook_controller import addbook_bp
+from controllers.demo_controller import demo_bp
+from controllers.twofa_controller import twofa_bp
 
+app.register_blueprint(home_bp)
+app.register_blueprint(signup_bp)
+app.register_blueprint(part1_bp)
+app.register_blueprint(part2_bp)
+app.register_blueprint(part3_bp)
+app.register_blueprint(addbook_bp)
+app.register_blueprint(demo_bp)
+app.register_blueprint(twofa_bp)
 
-@app.route("/part1.html", methods=['GET'])
-def login():
+# Make logger available to controllers
+app.logger = logger
 
-
-    return render_template("part1.html");
-
-
-@app.route("/part1_vulnerable", methods=['GET', 'POST'])
-def part1_vulnerable():
-    logger.info("---- part1_vulnerable ----")
-
-    if request.method == 'GET':
-        password = request.args.get('v_password') 
-        username = request.args.get('v_username') 
-        remember = request.args.get('v_remember') 
-    else:
-        password = request.form['v_password']
-        username = request.form['v_username']
-        remember = request.form['v_remember']
-        
-    
-
-    logger.info("v_password  -> " + password);
-    logger.info("v_username  -> " + username);
-    logger.info("v_remember  -> " + remember);
-
-
-    return "/part1_vulnerable "
-
-
-@app.route("/part1_correct", methods=['GET', 'POST'])
-def part1_correct():
-    
-
-
-    return "/part1_correct"
-
-
-
-@app.route("/part2.html", methods=['GET'])
-def part2():
-
-
-
-    return render_template("part2.html");
-
-
-@app.route("/part2_vulnerable", methods=['GET', 'POST'])
-def part2_vulnerable():
-    
-   
-
-    return "/part2_vulnerable"
-
-
-@app.route("/part2_correct", methods=['GET', 'POST'])
-def part2_correct():
-    
-
-    return "/part2_correct"
-
-
-
-
-
-
-@app.route("/part3.html", methods=['GET'])
-def part3():
-
-
-    return render_template("part3.html");
-
-
-@app.route("/part3_vulnerable", methods=['GET', 'POST'])
-def part3_vulnerable():
-    
-   
-
-    return "/part3_vulnerable"
-
-
-@app.route("/part3_correct", methods=['GET', 'POST'])
-def part3_correct():
-    
-
-    return "/part3_correct"
-
-
-@app.route("/demo", methods=['GET', 'POST'])
-def demo():
-    logger.info("\n DEMO \n");   
-
-    conn = get_db()
-    cur = conn.cursor()
-
-    logger.info("---- users  ----")
-    cur.execute("SELECT * FROM users")
-    rows = cur.fetchall()
-
-    for row in rows:
-        logger.info(row)
-
-    for row in rows:
-        logger.info(row)
-
-    logger.info("---- messages ----")
-    cur.execute("SELECT * FROM messages")
-    rows = cur.fetchall()
- 
-    for row in rows:
-        logger.info(row)
-
-    logger.info("---- books ----")
-    cur.execute("SELECT * FROM books")
-    rows = cur.fetchall()
- 
-    for row in rows:
-        logger.info(row)
-
-    conn.close ()
-    logger.info("\n---------------------\n\n") 
-
-    return "/demo"
-
-
-##########################################################
-## DATABASE ACCESS
-##########################################################
-
-def get_db():
-    db = psycopg2.connect(user = "ddss-database-assignment-2",
-                password = "ddss-database-assignment-2",
-                host = "db",
-                port = "5432",
-                database = "ddss-database-assignment-2")
-    return db
-
-
-
-
-
-##########################################################
-## MAIN
-##########################################################
 if __name__ == "__main__":
     logging.basicConfig(filename="log_file.log")
-
-    logger = logging.getLogger('logger')
-    logger.setLevel(logging.DEBUG)
-    ch = logging.StreamHandler()
-    ch.setLevel(logging.DEBUG)
-
-    # create formatter
-    formatter = logging.Formatter('%(asctime)s [%(levelname)s] %(name)s:  %(message)s')
-
-    # add formatter to ch
-    ch.setFormatter(formatter)
-
-    # add ch to logger
-    logger.addHandler(ch)
-
     logger.info("\n---------------------\n\n")
-
     app.run(host="0.0.0.0", debug=True, threaded=True)
-
-
-
-
-

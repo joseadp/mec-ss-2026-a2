@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DDSS PA2 - Set up two-factor authentication</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        {% include "_nav.html" %}
+        <div align="center">
+            <h1>Design and Development of Secure Software</h1>
+            <h2>Two-factor authentication</h2>
+
+            {% if enabled %}
+                <p style="color: green">Two-factor authentication is enabled for <b>{{ session.user }}</b>.
+                    The correct login now asks for a code from your authenticator app.</p>
+            {% else %}
+                <p style="width: 420px">
+                    1. Scan this QR code with an authenticator app
+                    (Microsoft Authenticator, Google Authenticator, ...).<br>
+                    2. Enter the 6-digit code it shows to turn on 2FA.
+                </p>
+                {% if qr %}
+                    <img src="{{ qr }}" alt="QR code for the authenticator app">
+                    <p>Can't scan it? Enter this key in the app: <code>{{ secret }}</code></p>
+                {% endif %}
+
+                <form method="post" action="/setup_2fa" autocomplete="off">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <label>Code</label>
+                    <input type="text" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+                    <button type="submit">Enable 2FA</button>
+                </form>
+            {% endif %}
+
+            {% if message %}
+                <!-- Autoescaped by Jinja -->
+                <p style="width: 420px; color: {% if enabled %}green{% else %}red{% endif %}">{{ message }}</p>
+            {% endif %}
+
+        </div>
+    </body>
+</html>

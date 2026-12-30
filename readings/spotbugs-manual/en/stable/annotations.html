@@ -1,0 +1,277 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annotations &mdash; spotbugs 4.10.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=38071685" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=caf6e356"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Guide for migration from SpotBugs 3.1 to 4.0" href="migration.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="spotbugs" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/annotations.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            spotbugs
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#requirements">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installing.html">Installing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running SpotBugs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Using the SpotBugs GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eclipse.html">Using the SpotBugs Eclipse plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ant.html">Using the SpotBugs Ant task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maven.html">Using the SpotBugs Maven Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gradle.html">Using the SpotBugs Gradle Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter.html">Filter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysisprops.html">Analysis Properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="effort.html">Effort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="implement-plugin.html">Implement SpotBugs plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-plugin-on-sonarqube.html">Use SpotBugs Plugin on SonarQube</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">SpotBugs FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">SpotBugs Links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bugDescriptions.html">Bug descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detectors.html">Detectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Guide for migration from SpotBugs 3.1 to 4.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html#guide-for-migration-from-findbugs-3-0-to-spotbugs-3-1">Guide for migration from FindBugs 3.0 to SpotBugs 3.1</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Annotations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-checkfornull">edu.umd.cs.findbugs.annotations.CheckForNull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-checkreturnvalue">edu.umd.cs.findbugs.annotations.CheckReturnValue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-cleanupobligation">edu.umd.cs.findbugs.annotations.CleanupObligation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-createsobligation">edu.umd.cs.findbugs.annotations.CreatesObligation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-defaultannotation">edu.umd.cs.findbugs.annotations.DefaultAnnotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-defaultannotationforfields">edu.umd.cs.findbugs.annotations.DefaultAnnotationForFields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-defaultannotationformethods">edu.umd.cs.findbugs.annotations.DefaultAnnotationForMethods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-defaultannotationforparameters">edu.umd.cs.findbugs.annotations.DefaultAnnotationForParameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-desirenowarning-deprecated">edu.umd.cs.findbugs.annotations.DesireNoWarning (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-desirewarning-deprecated">edu.umd.cs.findbugs.annotations.DesireWarning (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-dischargesobligation">edu.umd.cs.findbugs.annotations.DischargesObligation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-expectwarning-deprecated">edu.umd.cs.findbugs.annotations.ExpectWarning (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-nonnull">edu.umd.cs.findbugs.annotations.NonNull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-nowarning-deprecated">edu.umd.cs.findbugs.annotations.NoWarning (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-nullable">edu.umd.cs.findbugs.annotations.Nullable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-overridemustinvoke">edu.umd.cs.findbugs.annotations.OverrideMustInvoke</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-possiblynull-deprecated">edu.umd.cs.findbugs.annotations.PossiblyNull (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-returnvaluesarenonnullbydefault">edu.umd.cs.findbugs.annotations.ReturnValuesAreNonnullByDefault</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-suppressfbwarnings">edu.umd.cs.findbugs.annotations.SuppressFBWarnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-suppresswarnings-deprecated">edu.umd.cs.findbugs.annotations.SuppressWarnings (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-unknownnullness">edu.umd.cs.findbugs.annotations.UnknownNullness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-cleanupobligation-deprecated">edu.umd.cs.findbugs.annotations.CleanupObligation (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-createsobligation-deprecated">edu.umd.cs.findbugs.annotations.CreatesObligation (Deprecated)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edu-umd-cs-findbugs-annotations-dischargesobligation-deprecated">edu.umd.cs.findbugs.annotations.DischargesObligation (Deprecated)</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">spotbugs</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Annotations</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/annotations.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="annotations">
+<h1>Annotations<a class="headerlink" href="#annotations" title="Link to this heading"></a></h1>
+<p>SpotBugs supports several annotations to express the developer’s intent so that SpotBugs can issue warnings more appropriately.
+Annotations for SpotBugs.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- for Maven --&gt;</span>
+<span class="nt">&lt;dependency&gt;</span>
+<span class="w">  </span><span class="nt">&lt;groupId&gt;</span>com.github.spotbugs<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;artifactId&gt;</span>spotbugs-annotations<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;version&gt;</span>4.10.5<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;optional&gt;</span>true<span class="nt">&lt;/optional&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+</pre></div>
+</div>
+<div class="highlight-groovy notranslate"><div class="highlight"><pre><span></span><span class="c1">// for Gradle</span>
+<span class="n">compileOnly</span><span class="w"> </span><span class="s1">'com.github.spotbugs:spotbugs-annotations:4.10.5'</span>
+</pre></div>
+</div>
+<section id="edu-umd-cs-findbugs-annotations-checkfornull">
+<h2>edu.umd.cs.findbugs.annotations.CheckForNull<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-checkfornull" title="Link to this heading"></a></h2>
+<p>The annotated element might be null, and uses of the element should check for null.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-checkreturnvalue">
+<h2>edu.umd.cs.findbugs.annotations.CheckReturnValue<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-checkreturnvalue" title="Link to this heading"></a></h2>
+<p>This annotation is used to denote a method whose return value should always be checked when invoking the method.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-cleanupobligation">
+<h2>edu.umd.cs.findbugs.annotations.CleanupObligation<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-cleanupobligation" title="Link to this heading"></a></h2>
+<p>Mark a class or interface as a resource type requiring cleanup.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-createsobligation">
+<h2>edu.umd.cs.findbugs.annotations.CreatesObligation<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-createsobligation" title="Link to this heading"></a></h2>
+<p>Mark a constructor or method as creating a resource which requires cleanup.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-defaultannotation">
+<h2>edu.umd.cs.findbugs.annotations.DefaultAnnotation<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-defaultannotation" title="Link to this heading"></a></h2>
+<p>Indicates that all members of the class or package should be annotated with the default value of the supplied annotation class.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-defaultannotationforfields">
+<h2>edu.umd.cs.findbugs.annotations.DefaultAnnotationForFields<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-defaultannotationforfields" title="Link to this heading"></a></h2>
+<p>Indicates that all members of the class or package should be annotated with the default value of the supplied annotation class.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-defaultannotationformethods">
+<h2>edu.umd.cs.findbugs.annotations.DefaultAnnotationForMethods<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-defaultannotationformethods" title="Link to this heading"></a></h2>
+<p>Indicates that all members of the class or package should be annotated with the default value of the supplied annotation class.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-defaultannotationforparameters">
+<h2>edu.umd.cs.findbugs.annotations.DefaultAnnotationForParameters<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-defaultannotationforparameters" title="Link to this heading"></a></h2>
+<p>Indicates that all members of the class or package should be annotated with the default value of the supplied annotation class.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-desirenowarning-deprecated">
+<h2>edu.umd.cs.findbugs.annotations.DesireNoWarning (Deprecated)<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-desirenowarning-deprecated" title="Link to this heading"></a></h2>
+<p>The annotation based approach is useless for lambdas.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-desirewarning-deprecated">
+<h2>edu.umd.cs.findbugs.annotations.DesireWarning (Deprecated)<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-desirewarning-deprecated" title="Link to this heading"></a></h2>
+<p>The annotation based approach is useless for lambdas.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-dischargesobligation">
+<h2>edu.umd.cs.findbugs.annotations.DischargesObligation<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-dischargesobligation" title="Link to this heading"></a></h2>
+<p>Mark a method as cleaning up a resource.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-expectwarning-deprecated">
+<h2>edu.umd.cs.findbugs.annotations.ExpectWarning (Deprecated)<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-expectwarning-deprecated" title="Link to this heading"></a></h2>
+<p>The annotation based approach is useless for lambdas.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-nonnull">
+<h2>edu.umd.cs.findbugs.annotations.NonNull<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-nonnull" title="Link to this heading"></a></h2>
+<p>The annotated element must not be null.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-nowarning-deprecated">
+<h2>edu.umd.cs.findbugs.annotations.NoWarning (Deprecated)<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-nowarning-deprecated" title="Link to this heading"></a></h2>
+<p>The annotation based approach is useless for lambdas.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-nullable">
+<h2>edu.umd.cs.findbugs.annotations.Nullable<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-nullable" title="Link to this heading"></a></h2>
+<p>The annotated element could be null under some circumstances.
+This is treated the same way as not being annotated.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-overridemustinvoke">
+<h2>edu.umd.cs.findbugs.annotations.OverrideMustInvoke<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-overridemustinvoke" title="Link to this heading"></a></h2>
+<p>Used to annotate a method that, if overridden, must (or should) be invoked by an invocation on super in the overriding method.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-possiblynull-deprecated">
+<h2>edu.umd.cs.findbugs.annotations.PossiblyNull (Deprecated)<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-possiblynull-deprecated" title="Link to this heading"></a></h2>
+<p>Use <cite>CheckForNull</cite> instead.
+The name of which more clearly indicates that not only could the value be null,
+but that good coding practice requires that the value be checked for null.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-returnvaluesarenonnullbydefault">
+<h2>edu.umd.cs.findbugs.annotations.ReturnValuesAreNonnullByDefault<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-returnvaluesarenonnullbydefault" title="Link to this heading"></a></h2>
+<p>This annotation can be applied to a package, class or method to indicate that the methods in that element have nonnull return
+values by default unless there is: An explicit nullness annotation The method overrides a method in a superclass
+(in which case the annotation of the corresponding parameter in the superclass applies) there is a default annotation applied
+to a more tightly nested element.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-suppressfbwarnings">
+<h2>edu.umd.cs.findbugs.annotations.SuppressFBWarnings<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-suppressfbwarnings" title="Link to this heading"></a></h2>
+<p>Used to suppress SpotBugs warnings.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-suppresswarnings-deprecated">
+<h2>edu.umd.cs.findbugs.annotations.SuppressWarnings (Deprecated)<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-suppresswarnings-deprecated" title="Link to this heading"></a></h2>
+<p>Use <cite>SuppressFBWarnings</cite> instead.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-unknownnullness">
+<h2>edu.umd.cs.findbugs.annotations.UnknownNullness<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-unknownnullness" title="Link to this heading"></a></h2>
+<p>Used to indicate that the nullness of element is unknown, or may vary in unknown ways in subclasses.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-cleanupobligation-deprecated">
+<h2>edu.umd.cs.findbugs.annotations.CleanupObligation (Deprecated)<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-cleanupobligation-deprecated" title="Link to this heading"></a></h2>
+<p>Mark a class or interface as a resource type requiring cleanup.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-createsobligation-deprecated">
+<h2>edu.umd.cs.findbugs.annotations.CreatesObligation (Deprecated)<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-createsobligation-deprecated" title="Link to this heading"></a></h2>
+<p>Mark a constructor or method as creating a resource which requires cleanup.
+The marked method must be a member of a class marked with the CleanupObligation annotation.</p>
+</section>
+<section id="edu-umd-cs-findbugs-annotations-dischargesobligation-deprecated">
+<h2>edu.umd.cs.findbugs.annotations.DischargesObligation (Deprecated)<a class="headerlink" href="#edu-umd-cs-findbugs-annotations-dischargesobligation-deprecated" title="Link to this heading"></a></h2>
+<p>Mark a method as cleaning up a resource. The marked method must be a member of a class marked with the CleanupObligation annotation.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="migration.html" class="btn btn-neutral float-left" title="Guide for migration from SpotBugs 3.1 to 4.0" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2022, spotbugs community.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

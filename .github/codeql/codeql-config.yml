@@ -1,0 +1,9 @@
+name: "Assignment 2 CodeQL config"
+
+# Restrict analysis to the application; readings/ is course material.
+paths:
+  - python
+
+# Security queries beyond the default suite, for comparison with Semgrep.
+queries:
+  - uses: security-extended
